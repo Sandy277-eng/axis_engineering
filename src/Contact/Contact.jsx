@@ -274,7 +274,7 @@ export default function ContactPage() {
                           onChange={(e) => setCountryCode(e.target.value)}
                           style={styles.countrySelect}
                         >
-                          <option value="+91">🇮🇳 IN +91</option>
+                          <option value="+91">IN +91</option>
                           <option value="+44">🇬🇧 UK +44</option>
                           <option value="+1">🇺🇸 US +1</option>
                           <option value="+49">🇩🇪 DE +49</option>

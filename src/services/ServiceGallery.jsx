@@ -156,7 +156,7 @@ export default function ServiceGallery() {
   });
 
   useEffect(() => {
-    document.title = "Service Gallery (2026) | Axis Engineering Solutions — Detron Technical Center";
+    document.title = "Service Gallery | Axis Engineering Solutions — Detron Technical Center";
     window.scrollTo(0, 0);
   }, []);
 
@@ -312,7 +312,7 @@ export default function ServiceGallery() {
 
       {/* ─── MIDDLE TOP SERVICE BRAND BADGE ─── */}
       <div style={styles.brandButtonContainer}>
-        <div style={styles.brandButton}>SERVICE GALLERY (2026)</div>
+        <div style={styles.brandButton}>SERVICE GALLERY</div>
       </div>
 
       {/* ─── 2. AXIS ENGINEERING DETAILS & SERVICE CAPABILITIES ─── */}
@@ -352,7 +352,7 @@ export default function ServiceGallery() {
               </div>
               <h3 style={styles.featureTitle}>Sub-Micron Metrology &amp; Runout</h3>
               <p style={styles.featureText}>
-                Calibrated Class-00 granite surface plate inspections, radial and axial runout verification within 0.003 mm, perpendicularity validation with granite master squares, and ISO test reporting.
+                Calibrated Class granite surface plate inspections, radial and axial runout verification within 0.003 mm, perpendicularity validation with granite master squares, and ISO test reporting.
               </p>
               <div style={styles.featureFooter}>
                 <SvgIcon name="check" size={14} color="#E30613" />
@@ -364,7 +364,7 @@ export default function ServiceGallery() {
               <div style={styles.iconCircle}>
                 <SvgIcon name="cpu" size={24} color="#E30613" />
               </div>
-              <h3 style={styles.featureTitle}>CNC Interfacing &amp; Integration</h3>
+              <h3 style={styles.featureTitle}>System CNC controller</h3>
               <p style={styles.featureText}>
                 Turnkey electrical and mechanical integration with Fanuc, Siemens Sinumerik, Mitsubishi, and Heidenhain controllers, including drive tuning, optical encoder alignment, and PLC M-code programming.
               </p>
@@ -378,7 +378,7 @@ export default function ServiceGallery() {
               <div style={styles.iconCircle}>
                 <SvgIcon name="layers" size={24} color="#E30613" />
               </div>
-              <h3 style={styles.featureTitle}>Custom Workholding Fixtures</h3>
+              <h3 style={styles.featureTitle}>Designing and manufacturing of Fixtures</h3>
               <p style={styles.featureText}>
                 Design and manufacture of bespoke hydraulic, pneumatic, and manual clamping fixtures, support tailstocks, and trunnion assemblies engineered around component geometry at our Chennai plant.
               </p>

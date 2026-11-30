@@ -843,8 +843,8 @@ export default function HomePage() {
             INDIA'S TRUSTED PARTNER FOR CNC ROTARY TABLE SOLUTIONS
           </span>
           <h1 style={styles.heroTitle} className="hero-fade-in">
-            CNC ROTARY TABLES &amp; <br />
-            <span style={styles.heroRedHighlight}>WORKHOLDING SOLUTIONS</span>
+            ONE POINT SOLUTION FOR ROTARY TABLE &amp; <br />
+            <span style={styles.heroRedHighlight}>ROTARY TILTING TABLE</span>
           </h1>
           <p style={styles.heroDescription} className="hero-fade-in">
             From 4th axis and 5th axis CNC rotary tables to direct drive systems
@@ -1612,26 +1612,29 @@ const styles = {
   heroTextOverlay: {
     position: "relative",
     zIndex: 10,
-    maxWidth: "950px",
+    maxWidth: "1180px",
+    width: "100%",
+    boxSizing: "border-box",
     textAlign: "center",
     padding: "20px",
     marginTop: "60px",
     textShadow: "0 2px 10px rgba(0,0,0,0.9)",
   },
   heroBadge: {
-    fontSize: "11px",
+    fontSize: "13.5px",
     fontWeight: "900",
     letterSpacing: "2px",
     color: "#E30613",
-    backgroundColor: "rgba(0, 0, 0, 0.8)",
-    padding: "8px 16px",
-    borderLeft: "3px solid #E30613",
-    borderRadius: "2px",
+    backgroundColor: "rgba(0, 0, 0, 0.85)",
+    padding: "10px 22px",
+    borderLeft: "4px solid #E30613",
+    borderRadius: "3px",
     display: "inline-block",
-    marginBottom: "16px",
+    marginBottom: "20px",
+    boxShadow: "0 4px 20px rgba(0, 0, 0, 0.5)",
   },
   heroTitle: {
-    fontSize: "48px",
+    fontSize: "41px",
     fontWeight: "900",
     color: "#ffffff",
     margin: "10px 0 20px 0",

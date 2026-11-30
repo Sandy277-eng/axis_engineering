@@ -9,6 +9,8 @@ export default function Header({ activePage, scrollToProducts }) {
   const [activeCategory, setActiveCategory] = useState(null);
   const [activeSeriesIndex, setActiveSeriesIndex] = useState(null);
   const dropdownRef = useRef(null);
+  const megaMenuRef = useRef(null);
+  const [dropdownOffsetLeft, setDropdownOffsetLeft] = useState(0);
   const leaveTimeoutRef = useRef(null);
 
   // Gallery Dropdown State
@@ -82,6 +84,19 @@ export default function Header({ activePage, scrollToProducts }) {
       }
     };
   }, []);
+
+  useEffect(() => {
+    if (showMegaMenu && megaMenuRef.current) {
+      const rect = megaMenuRef.current.getBoundingClientRect();
+      const viewportWidth = window.innerWidth;
+      if (rect.right > viewportWidth - 16) {
+        const overflow = rect.right - (viewportWidth - 16);
+        setDropdownOffsetLeft(prev => prev - overflow);
+      }
+    } else {
+      setDropdownOffsetLeft(0);
+    }
+  }, [showMegaMenu, activeCategory, activeSeriesIndex]);
 
   // Flatten all products for searching
   const allProductsList = useMemo(() => {
@@ -680,6 +695,219 @@ export default function Header({ activePage, scrollToProducts }) {
             </Link>
           )}
 
+          {/* PRODUCT RANGE WITH CASCADING MULTI-LEVEL DROPDOWN */}
+          <div
+            style={{ position: 'relative', display: 'flex', alignItems: 'center' }}
+            onMouseEnter={handleMouseEnterMenu}
+            onMouseLeave={handleMouseLeaveMenu}
+          >
+            <Link 
+              to="/products/detron" 
+              onClick={() => setShowMegaMenu(prev => !prev)}
+              style={showMegaMenu ? styles.navLinkOpenTab : (activePage === 'detron' ? styles.navLinkActive : styles.navLink)}
+            >
+              <span>{activePage === 'home' ? 'PRODUCT RANGE' : 'DETRON PRODUCTS'}</span>
+              <svg
+                width="9"
+                height="5"
+                viewBox="0 0 10 6"
+                fill="none"
+                style={{
+                  marginLeft: '6px',
+                  transition: 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
+                  transform: showMegaMenu ? 'rotate(180deg)' : 'rotate(0deg)'
+                }}
+              >
+                <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </Link>
+
+            {/* CASCADING 3-STAGE FLYOUT MENU (EXPANDS PROGRESSIVELY TO THE RIGHT) */}
+            {showMegaMenu && (
+              <div 
+                ref={megaMenuRef}
+                style={{
+                  ...styles.cascadingDropdown,
+                  left: `${dropdownOffsetLeft}px`
+                }}
+                onMouseEnter={handleMouseEnterMenu}
+                onMouseLeave={handleMouseLeaveMenu}
+              >
+                <style>{`
+                  .cascading-cat-item {
+                    transition: background-color 0.15s ease, color 0.15s ease;
+                  }
+                  .cascading-cat-item:hover, .cascading-cat-item.active {
+                    background-color: #E30613 !important;
+                    color: #ffffff !important;
+                  }
+                  .cascading-cat-item:hover span, .cascading-cat-item.active span {
+                    color: #ffffff !important;
+                  }
+                  .cascading-series-item {
+                    transition: all 0.15s ease;
+                  }
+                  .cascading-series-item:hover, .cascading-series-item.active {
+                    background-color: #f1f5f9 !important;
+                    color: #E30613 !important;
+                    font-weight: 700 !important;
+                  }
+                  .cascading-series-item:hover .series-arrow, .cascading-series-item.active .series-arrow {
+                    opacity: 1 !important;
+                    transform: translateX(2px);
+                  }
+                  .cascading-product-card {
+                    transition: all 0.15s ease;
+                  }
+                  .cascading-product-card:hover {
+                    background-color: #f8fafc !important;
+                    border-color: #cbd5e1 !important;
+                    transform: translateY(-1px);
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+                  }
+                  .cascading-product-card:hover .product-card-title {
+                    color: #E30613 !important;
+                  }
+                `}</style>
+
+                {/* Panel 1 (Stage 1): Main Categories (Image 1) */}
+                <div style={styles.dropdownCol1}>
+                  <div style={styles.panelHeader}>CATEGORIES</div>
+                  {PRODUCT_MENU_CATEGORIES.map(cat => {
+                    const isActive = activeCategory === cat.id;
+                    return (
+                      <div
+                        key={cat.id}
+                        onMouseEnter={() => {
+                          setActiveCategory(cat.id);
+                          setActiveSeriesIndex(null);
+                        }}
+                        onClick={() => {
+                          navigate(cat.link);
+                          setShowMegaMenu(false);
+                          setActiveCategory(null);
+                          setActiveSeriesIndex(null);
+                        }}
+                        className={`cascading-cat-item ${isActive ? 'active' : ''}`}
+                        style={{
+                          ...styles.catItem,
+                          backgroundColor: isActive ? '#E30613' : 'transparent',
+                          color: isActive ? '#ffffff' : '#1e293b'
+                        }}
+                      >
+                        <span style={{ flex: 1 }}>{cat.title}</span>
+                        {cat.hasArrow && (
+                          <span style={{ fontSize: '9px', marginLeft: '10px', color: isActive ? '#ffffff' : '#94a3b8', transition: 'all 0.15s ease' }}>
+                            ▶
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Panel 2 (Stage 2): Series / Subcategories (Image 2) - Pops to the LEFT */}
+                {activeCategory && activeSeriesList.length > 0 && (
+                  <div style={styles.dropdownCol2Flyout}>
+                    <div style={styles.panelHeader}>SERIES / LINEUP</div>
+                    <div style={styles.scrollableContent}>
+                      {activeSeriesList.map((s, idx) => {
+                        const isSeriesActive = activeSeriesIndex === idx;
+                        return (
+                          <div
+                            key={idx}
+                            onMouseEnter={() => setActiveSeriesIndex(idx)}
+                            onClick={() => {
+                              navigate(s.link);
+                              setShowMegaMenu(false);
+                              setActiveCategory(null);
+                              setActiveSeriesIndex(null);
+                            }}
+                            className={`cascading-series-item ${isSeriesActive ? 'active' : ''}`}
+                            style={{
+                              ...styles.seriesItem,
+                              backgroundColor: isSeriesActive ? '#f1f5f9' : 'transparent',
+                              color: isSeriesActive ? '#E30613' : '#334155',
+                              fontWeight: isSeriesActive ? '700' : '500'
+                            }}
+                          >
+                            <span style={{ flex: 1 }}>{s.name}</span>
+                            <span 
+                              className="series-arrow" 
+                              style={{ 
+                                fontSize: '9px', 
+                                color: '#E30613', 
+                                opacity: isSeriesActive ? 1 : 0,
+                                transition: 'all 0.15s ease',
+                                marginLeft: '10px'
+                              }}
+                            >
+                              ▶
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {/* Panel 3 (Stage 3): Specific Product Models (Image 3) - Pops to the LEFT of Series */}
+                {activeCategory && activeSeriesIndex !== null && activeProductList.length > 0 && (
+                  <div style={styles.dropdownCol3Flyout}>
+                    <div style={styles.productPanelHeader}>
+                      <div style={{ display: 'flex', flexDirection: 'column' }}>
+                        <span style={styles.productPanelTitle}>{selectedSeriesData?.name || 'Products'}</span>
+                        <span style={styles.productPanelSubtitle}>{activeProductList.length} Models Available</span>
+                      </div>
+                      <Link
+                        to={selectedSeriesData?.link || selectedCategoryData?.link}
+                        onClick={() => {
+                          setShowMegaMenu(false);
+                          setActiveCategory(null);
+                          setActiveSeriesIndex(null);
+                        }}
+                        style={styles.viewAllSeriesLink}
+                      >
+                        View All &gt;
+                      </Link>
+                    </div>
+
+                    <div style={styles.productsScrollableGrid}>
+                      {activeProductList.map((prod, pIdx) => (
+                        <div
+                          key={pIdx}
+                          onClick={() => {
+                            navigate(`/products/detron/${prod.categoryId}/${encodeURIComponent(prod.name)}`);
+                            setShowMegaMenu(false);
+                            setActiveCategory(null);
+                            setActiveSeriesIndex(null);
+                          }}
+                          className="cascading-product-card"
+                          style={styles.productCard}
+                        >
+                          <div style={styles.productCardImgWrap}>
+                            <img
+                              src={prod.image}
+                              alt={prod.name}
+                              style={styles.productCardImg}
+                              onError={(e) => { e.target.src = '/images/detron.jpeg'; }}
+                            />
+                          </div>
+                          <div style={styles.productCardInfo}>
+                            <span className="product-card-title" style={styles.productCardTitle}>{prod.name}</span>
+                            {prod.badge && (
+                              <span style={styles.productCardBadge}>{prod.badge}</span>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
           {/* GALLERY DROPDOWN (SERVICE GALLERY 2026, TECHNICAL SEMINAR, EXHIBITIONS) */}
           <div
             style={{ position: 'relative', display: 'flex', alignItems: 'center' }}
@@ -777,9 +1005,9 @@ export default function Header({ activePage, scrollToProducts }) {
                 <div style={styles.galleryDropdownCard}>
                   <div style={styles.galleryDropdownHeader}>GALLERY &amp; EVENTS</div>
 
-                  {/* 1. Service Gallery (2026) */}
+                  {/* 1. Service Gallery */}
                   <Link
-                    to="/gallery/service-gallery-2026"
+                    to="/gallery/service-gallery"
                     className="gallery-drop-item"
                     onClick={handleCloseGalleryImmediately}
                   >
@@ -793,9 +1021,8 @@ export default function Header({ activePage, scrollToProducts }) {
                     <div style={{ flexGrow: 1, minWidth: 0 }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
                         <span className="gallery-item-title" style={styles.galleryItemTitle}>
-                          Service Gallery (2026)
+                          Service Gallery
                         </span>
-                        <span style={styles.galleryBadgeActive}>2026</span>
                       </div>
                       <span style={styles.galleryItemSubtitle}>
                         Workshop &amp; Metrology Lab Photo Records
@@ -857,202 +1084,6 @@ export default function Header({ activePage, scrollToProducts }) {
                     <span className="gallery-item-arrow" style={styles.galleryItemArrow}>&gt;</span>
                   </Link>
                 </div>
-              </div>
-            )}
-          </div>
-
-          {/* PRODUCT RANGE WITH CASCADING MULTI-LEVEL DROPDOWN */}
-          <div
-            style={{ position: 'relative', display: 'flex', alignItems: 'center' }}
-            onMouseEnter={handleMouseEnterMenu}
-            onMouseLeave={handleMouseLeaveMenu}
-          >
-            <Link 
-              to="/products/detron" 
-              onClick={() => setShowMegaMenu(prev => !prev)}
-              style={showMegaMenu ? styles.navLinkOpenTab : (activePage === 'detron' ? styles.navLinkActive : styles.navLink)}
-            >
-              {activePage === 'home' ? 'PRODUCT RANGE' : 'DETRON PRODUCTS'}
-            </Link>
-
-            {/* CASCADING 3-STAGE FLYOUT MENU (EXPANDS PROGRESSIVELY TO THE LEFT) */}
-            {showMegaMenu && (
-              <div 
-                style={styles.cascadingDropdown}
-                onMouseEnter={handleMouseEnterMenu}
-                onMouseLeave={handleMouseLeaveMenu}
-              >
-                <style>{`
-                  .cascading-cat-item {
-                    transition: background-color 0.15s ease, color 0.15s ease;
-                  }
-                  .cascading-cat-item:hover, .cascading-cat-item.active {
-                    background-color: #E30613 !important;
-                    color: #ffffff !important;
-                  }
-                  .cascading-cat-item:hover span, .cascading-cat-item.active span {
-                    color: #ffffff !important;
-                  }
-                  .cascading-series-item {
-                    transition: all 0.15s ease;
-                  }
-                  .cascading-series-item:hover, .cascading-series-item.active {
-                    background-color: #f1f5f9 !important;
-                    color: #E30613 !important;
-                    font-weight: 700 !important;
-                  }
-                  .cascading-series-item:hover .series-arrow, .cascading-series-item.active .series-arrow {
-                    opacity: 1 !important;
-                    transform: translateX(-2px);
-                  }
-                  .cascading-product-card {
-                    transition: all 0.15s ease;
-                  }
-                  .cascading-product-card:hover {
-                    background-color: #f8fafc !important;
-                    border-color: #cbd5e1 !important;
-                    transform: translateY(-1px);
-                    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-                  }
-                  .cascading-product-card:hover .product-card-title {
-                    color: #E30613 !important;
-                  }
-                `}</style>
-
-                {/* Panel 1 (Stage 1): Main Categories (Image 1) */}
-                <div style={styles.dropdownCol1}>
-                  <div style={styles.panelHeader}>CATEGORIES</div>
-                  {PRODUCT_MENU_CATEGORIES.map(cat => {
-                    const isActive = activeCategory === cat.id;
-                    return (
-                      <div
-                        key={cat.id}
-                        onMouseEnter={() => {
-                          setActiveCategory(cat.id);
-                          setActiveSeriesIndex(null);
-                        }}
-                        onClick={() => {
-                          navigate(cat.link);
-                          setShowMegaMenu(false);
-                          setActiveCategory(null);
-                          setActiveSeriesIndex(null);
-                        }}
-                        className={`cascading-cat-item ${isActive ? 'active' : ''}`}
-                        style={{
-                          ...styles.catItem,
-                          backgroundColor: isActive ? '#E30613' : 'transparent',
-                          color: isActive ? '#ffffff' : '#1e293b'
-                        }}
-                      >
-                        {cat.hasArrow && (
-                          <span style={{ fontSize: '9px', marginRight: '10px', color: isActive ? '#ffffff' : '#94a3b8', transition: 'all 0.15s ease' }}>
-                            ◀
-                          </span>
-                        )}
-                        <span style={{ flex: 1 }}>{cat.title}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                {/* Panel 2 (Stage 2): Series / Subcategories (Image 2) - Pops to the LEFT */}
-                {activeCategory && activeSeriesList.length > 0 && (
-                  <div style={styles.dropdownCol2Flyout}>
-                    <div style={styles.panelHeader}>SERIES / LINEUP</div>
-                    <div style={styles.scrollableContent}>
-                      {activeSeriesList.map((s, idx) => {
-                        const isSeriesActive = activeSeriesIndex === idx;
-                        return (
-                          <div
-                            key={idx}
-                            onMouseEnter={() => setActiveSeriesIndex(idx)}
-                            onClick={() => {
-                              navigate(s.link);
-                              setShowMegaMenu(false);
-                              setActiveCategory(null);
-                              setActiveSeriesIndex(null);
-                            }}
-                            className={`cascading-series-item ${isSeriesActive ? 'active' : ''}`}
-                            style={{
-                              ...styles.seriesItem,
-                              backgroundColor: isSeriesActive ? '#f1f5f9' : 'transparent',
-                              color: isSeriesActive ? '#E30613' : '#334155',
-                              fontWeight: isSeriesActive ? '700' : '500'
-                            }}
-                          >
-                            <span 
-                              className="series-arrow" 
-                              style={{ 
-                                fontSize: '9px', 
-                                color: '#E30613', 
-                                opacity: isSeriesActive ? 1 : 0,
-                                transition: 'all 0.15s ease',
-                                marginRight: '10px'
-                              }}
-                            >
-                              ◀
-                            </span>
-                            <span style={{ flex: 1 }}>{s.name}</span>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-
-                {/* Panel 3 (Stage 3): Specific Product Models (Image 3) - Pops to the LEFT of Series */}
-                {activeCategory && activeSeriesIndex !== null && activeProductList.length > 0 && (
-                  <div style={styles.dropdownCol3Flyout}>
-                    <div style={styles.productPanelHeader}>
-                      <div style={{ display: 'flex', flexDirection: 'column' }}>
-                        <span style={styles.productPanelTitle}>{selectedSeriesData?.name || 'Products'}</span>
-                        <span style={styles.productPanelSubtitle}>{activeProductList.length} Models Available</span>
-                      </div>
-                      <Link
-                        to={selectedSeriesData?.link || selectedCategoryData?.link}
-                        onClick={() => {
-                          setShowMegaMenu(false);
-                          setActiveCategory(null);
-                          setActiveSeriesIndex(null);
-                        }}
-                        style={styles.viewAllSeriesLink}
-                      >
-                        View All &gt;
-                      </Link>
-                    </div>
-
-                    <div style={styles.productsScrollableGrid}>
-                      {activeProductList.map((prod, pIdx) => (
-                        <div
-                          key={pIdx}
-                          onClick={() => {
-                            navigate(`/products/detron/${prod.categoryId}/${encodeURIComponent(prod.name)}`);
-                            setShowMegaMenu(false);
-                            setActiveCategory(null);
-                            setActiveSeriesIndex(null);
-                          }}
-                          className="cascading-product-card"
-                          style={styles.productCard}
-                        >
-                          <div style={styles.productCardImgWrap}>
-                            <img
-                              src={prod.image}
-                              alt={prod.name}
-                              style={styles.productCardImg}
-                              onError={(e) => { e.target.src = '/images/detron.jpeg'; }}
-                            />
-                          </div>
-                          <div style={styles.productCardInfo}>
-                            <span className="product-card-title" style={styles.productCardTitle}>{prod.name}</span>
-                            {prod.badge && (
-                              <span style={styles.productCardBadge}>{prod.badge}</span>
-                            )}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
               </div>
             )}
           </div>
@@ -1280,11 +1311,11 @@ const styles = {
     margin: '2px 0 0 0'
   },
 
-  /* CASCADING MULTI-LEVEL DROPDOWN (PROGRESSIVE LEFTWARD EXPANSION) */
+  /* CASCADING MULTI-LEVEL DROPDOWN (PROGRESSIVE RIGHTWARD EXPANSION) */
   cascadingDropdown: {
     position: 'absolute',
     top: '100%',
-    right: 0,
+    left: 0,
     paddingTop: '8px',
     display: 'flex',
     flexDirection: 'row',
@@ -1311,7 +1342,7 @@ const styles = {
     flexDirection: 'column',
     overflowY: 'auto',
     maxHeight: '440px',
-    order: 0 // Base panel on the right
+    order: 1 // Base panel on the left
   },
   catItem: {
     padding: '11px 16px',
@@ -1334,8 +1365,9 @@ const styles = {
     flexDirection: 'column',
     overflow: 'hidden',
     maxHeight: '440px',
-    marginRight: '6px',
-    order: -1 // Appears to the LEFT of Col 1
+    marginLeft: '6px',
+    marginRight: 0,
+    order: 2 // Appears to the RIGHT of Col 1
   },
   scrollableContent: {
     flex: 1,
@@ -1361,8 +1393,9 @@ const styles = {
     flexDirection: 'column',
     overflow: 'hidden',
     maxHeight: '440px',
-    marginRight: '6px',
-    order: -2 // Appears to the LEFT of Col 2
+    marginLeft: '6px',
+    marginRight: 0,
+    order: 3 // Appears to the RIGHT of Col 2
   },
   productPanelHeader: {
     padding: '11px 16px',

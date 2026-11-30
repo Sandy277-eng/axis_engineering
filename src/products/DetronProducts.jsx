@@ -84,7 +84,7 @@ const PRODUCTS = [
     id: 'rcf-series',
     titleTop: 'Roller Gear Cam',
     titleBottom: 'RCF Series',
-    desc: 'Zero-backlash roller gear cam drive tilting rotary tables delivering ultra-precise indexing, high rigidity, and maximum CNC machine envelope savings.',
+    desc: 'Backlast roller gear cam drive tilting rotary tables delivering ultra-precise indexing, high rigidity, and maximum CNC machine envelope savings.',
     img: '/images/products_detron/5th_axis.png',
     features: [
       {
@@ -93,7 +93,7 @@ const PRODUCTS = [
             <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
           </svg>
         ),
-        title: 'Zero Backlash',
+        title: 'Backlast',
         sub: 'Patented roller gear cam drive'
       },
       {
@@ -121,7 +121,7 @@ const PRODUCTS = [
     id: 'rcx-series',
     titleTop: 'Roller Gear Cam',
     titleBottom: 'RCX Series',
-    desc: 'Zero-backlash roller gear cam drive 4th axis rotary tables delivering ultra-fast indexing up to 83.3 RPM, high cutting rigidity, and permanent wear-free accuracy.',
+    desc: 'Backlast roller gear cam drive 4th axis rotary tables delivering ultra-fast indexing up to 83.3 RPM, high cutting rigidity, and permanent wear-free accuracy.',
     img: '/images/products_detron/4th_axis.png',
     features: [
       {
@@ -139,7 +139,7 @@ const PRODUCTS = [
             <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
           </svg>
         ),
-        title: 'Zero Backlash',
+        title: 'Backlast',
         sub: 'Preloaded dual lead cam'
       },
       {
@@ -596,7 +596,7 @@ export default function DetronProducts() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px', fontWeight: '700', color: '#ffffff' }}>
                 <span style={{ color: '#E30613', fontWeight: '900', fontSize: '15px' }}>✓</span>
-                <span>Dual-Lead Worm & Zero-Backlash Roller Cam Drives</span>
+                <span>Dual-Lead Worm & Backlast Roller Cam Drives</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px', fontWeight: '700', color: '#ffffff' }}>
                 <span style={{ color: '#E30613', fontWeight: '900', fontSize: '15px' }}>✓</span>
