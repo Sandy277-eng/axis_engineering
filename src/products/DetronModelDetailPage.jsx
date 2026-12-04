@@ -308,10 +308,10 @@ export default function DetronModelDetailPage() {
           transform: scale(1.07);
         }
         .related-card:hover .related-card-bottom {
-          background: #E30613;
+          background: #f1f5f9;
         }
         .related-card:hover .related-card-title {
-          color: #ffffff;
+          color: #0f172a;
         }
       `}</style>
 

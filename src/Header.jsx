@@ -2,76 +2,270 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { PRODUCT_DATABASE } from './products/productData';
 
+// Crisp inline vector SVG icons — zero Unicode emojis
+function HeaderSvgIcon({ name, size = 16, color = 'currentColor', strokeWidth = 1.9, style = {} }) {
+  const icons = {
+    phone: (
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+    ),
+    globe: (
+      <>
+        <circle cx="12" cy="12" r="10" />
+        <line x1="2" y1="12" x2="22" y2="12" />
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+      </>
+    ),
+    search: (
+      <>
+        <circle cx="11" cy="11" r="7" />
+        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+      </>
+    ),
+    home: (
+      <>
+        <path d="M3 10.5L12 3l9 7.5" />
+        <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5" />
+      </>
+    ),
+    layers: (
+      <>
+        <polygon points="12 2 2 7 12 12 22 7 12 2" />
+        <polyline points="2 12 12 17 22 12" />
+        <polyline points="2 17 12 22 22 17" />
+      </>
+    ),
+    cpu: (
+      <>
+        <rect x="4" y="4" width="16" height="16" rx="2" />
+        <rect x="9" y="9" width="6" height="6" />
+        <line x1="9" y1="1" x2="9" y2="4" /><line x1="15" y1="1" x2="15" y2="4" />
+        <line x1="9" y1="20" x2="9" y2="23" /><line x1="15" y1="20" x2="15" y2="23" />
+        <line x1="20" y1="9" x2="23" y2="9" /><line x1="20" y1="14" x2="23" y2="14" />
+        <line x1="1" y1="9" x2="4" y2="9" /><line x1="1" y1="14" x2="4" y2="14" />
+      </>
+    ),
+    shield: (
+      <>
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <polyline points="9 12 11 14 15 10" />
+      </>
+    ),
+    award: (
+      <>
+        <circle cx="12" cy="8" r="6" />
+        <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+      </>
+    ),
+    building: (
+      <>
+        <path d="M3 21h18" />
+        <path d="M5 21V7l8-4v18" />
+        <path d="M19 21V11l-6-4" />
+        <line x1="9" y1="9" x2="9" y2="9.01" />
+        <line x1="9" y1="13" x2="9" y2="13.01" />
+        <line x1="9" y1="17" x2="9" y2="17.01" />
+      </>
+    ),
+    wrench: (
+      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+    ),
+    grid: (
+      <>
+        <rect x="3" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="14" width="7" height="7" rx="1" />
+        <rect x="3" y="14" width="7" height="7" rx="1" />
+      </>
+    ),
+    rotary: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="12" r="3" />
+        <line x1="12" y1="3" x2="12" y2="9" />
+        <line x1="12" y1="15" x2="12" y2="21" />
+      </>
+    ),
+    cam: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <polyline points="12 7 12 12 16 14" />
+      </>
+    ),
+    tilt: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M7 17L17 7" />
+        <path d="M7 7h4v4" />
+      </>
+    ),
+    pallet: (
+      <>
+        <rect x="3" y="4" width="8" height="7" rx="1" />
+        <rect x="13" y="4" width="8" height="7" rx="1" />
+        <rect x="3" y="13" width="8" height="7" rx="1" />
+        <rect x="13" y="13" width="8" height="7" rx="1" />
+      </>
+    ),
+    gear: (
+      <>
+        <circle cx="12" cy="12" r="3" />
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+      </>
+    ),
+    zap: (
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+    ),
+    image: (
+      <>
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+        <circle cx="8.5" cy="8.5" r="1.5" />
+        <polyline points="21 15 16 10 5 21" />
+      </>
+    ),
+    presentation: (
+      <>
+        <rect x="2" y="3" width="20" height="14" rx="2" />
+        <line x1="8" y1="21" x2="16" y2="21" />
+        <line x1="12" y1="17" x2="12" y2="21" />
+      </>
+    ),
+    sensor: (
+      <>
+        <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+        <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+        <line x1="12" y1="20" x2="12.01" y2="20" />
+        <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+      </>
+    ),
+    industry: (
+      <>
+        <path d="M2 20h20" />
+        <path d="M4 20V9l5 3V9l5 3V5l6 4v11" />
+      </>
+    ),
+    mail: (
+      <>
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+        <polyline points="22,6 12,13 2,6" />
+      </>
+    ),
+    chat: (
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    ),
+    mapPin: (
+      <>
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+        <circle cx="12" cy="10" r="3" />
+      </>
+    ),
+    download: (
+      <>
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="7 10 12 15 17 10" />
+        <line x1="12" y1="15" x2="12" y2="3" />
+      </>
+    ),
+    chevronDown: (
+      <path d="M4 9l8 8 8-8" />
+    ),
+    chevronRight: (
+      <polyline points="9 18 15 12 9 6" />
+    ),
+    chevronLeft: (
+      <polyline points="15 18 9 12 15 6" />
+    ),
+    users: (
+      <>
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+      </>
+    )
+  };
+
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      style={{ display: 'inline-block', verticalAlign: 'middle', flexShrink: 0, ...style }}
+    >
+      {icons[name] || null}
+    </svg>
+  );
+}
+
+const CATEGORY_ICON_MAP = {
+  all: 'grid',
+  '4-axis': 'rotary',
+  'rcx-series': 'cam',
+  '5-axis': 'tilt',
+  'rcf-series': 'tilt',
+  'auto-pallet-changer': 'pallet',
+  accessories: 'gear',
+  'intelligent-control': 'cpu',
+  'special-application': 'zap',
+};
+
 export default function Header({ activePage, scrollToProducts }) {
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
-  const [showMegaMenu, setShowMegaMenu] = useState(false);
+
+  // Unified dropdown panel state: 'about' | 'gallery' | 'products' | 'fixtures' | null
+  const [openMenu, setOpenMenu] = useState(null);
+  const [activeSubPanel, setActiveSubPanel] = useState(null); // e.g., 'core-tech' | 'smart-sensors'
+
+  // Cascading Product MegaMenu states
   const [activeCategory, setActiveCategory] = useState(null);
   const [activeSeriesIndex, setActiveSeriesIndex] = useState(null);
   const dropdownRef = useRef(null);
+  const megaMenuParentRef = useRef(null);
   const megaMenuRef = useRef(null);
   const [dropdownOffsetLeft, setDropdownOffsetLeft] = useState(0);
   const leaveTimeoutRef = useRef(null);
 
-  // Gallery Dropdown State
-  const [showGalleryMenu, setShowGalleryMenu] = useState(false);
-  const galleryLeaveTimeoutRef = useRef(null);
-
-  const handleMouseEnterGallery = () => {
-    if (galleryLeaveTimeoutRef.current) {
-      clearTimeout(galleryLeaveTimeoutRef.current);
-      galleryLeaveTimeoutRef.current = null;
-    }
-    setShowMegaMenu(false);
-    setShowGalleryMenu(true);
-  };
-
-  const handleMouseLeaveGallery = () => {
-    if (galleryLeaveTimeoutRef.current) {
-      clearTimeout(galleryLeaveTimeoutRef.current);
-    }
-    galleryLeaveTimeoutRef.current = setTimeout(() => {
-      setShowGalleryMenu(false);
-    }, 280);
-  };
-
-  const handleCloseGalleryImmediately = () => {
-    if (galleryLeaveTimeoutRef.current) {
-      clearTimeout(galleryLeaveTimeoutRef.current);
-      galleryLeaveTimeoutRef.current = null;
-    }
-    setShowGalleryMenu(false);
-  };
-
-  const handleMouseEnterMenu = () => {
+  const handleOpenPanel = (panelName) => {
     if (leaveTimeoutRef.current) {
       clearTimeout(leaveTimeoutRef.current);
       leaveTimeoutRef.current = null;
     }
-    handleCloseGalleryImmediately();
-    setShowMegaMenu(true);
+    if (openMenu !== panelName) {
+      setActiveSubPanel(null);
+      if (panelName !== 'products') {
+        setActiveCategory(null);
+        setActiveSeriesIndex(null);
+      }
+    }
+    setOpenMenu(panelName);
   };
 
-  const handleMouseLeaveMenu = () => {
+  const handleScheduleClose = () => {
     if (leaveTimeoutRef.current) {
       clearTimeout(leaveTimeoutRef.current);
     }
     leaveTimeoutRef.current = setTimeout(() => {
-      setShowMegaMenu(false);
+      setOpenMenu(null);
+      setActiveSubPanel(null);
       setActiveCategory(null);
       setActiveSeriesIndex(null);
-    }, 280);
+    }, 240);
   };
 
-  const handleCloseMenuImmediately = () => {
+  const handleCloseImmediately = () => {
     if (leaveTimeoutRef.current) {
       clearTimeout(leaveTimeoutRef.current);
       leaveTimeoutRef.current = null;
     }
-    setShowMegaMenu(false);
+    setOpenMenu(null);
+    setActiveSubPanel(null);
     setActiveCategory(null);
     setActiveSeriesIndex(null);
-    handleCloseGalleryImmediately();
   };
 
   useEffect(() => {
@@ -79,31 +273,63 @@ export default function Header({ activePage, scrollToProducts }) {
       if (leaveTimeoutRef.current) {
         clearTimeout(leaveTimeoutRef.current);
       }
-      if (galleryLeaveTimeoutRef.current) {
-        clearTimeout(galleryLeaveTimeoutRef.current);
-      }
     };
   }, []);
 
+  // Viewport safety clamp for 3-stage PRODUCT RANGE flyout
   useEffect(() => {
-    if (showMegaMenu && megaMenuRef.current) {
-      const rect = megaMenuRef.current.getBoundingClientRect();
+    if (openMenu === 'products' && megaMenuRef.current && megaMenuParentRef.current) {
+      const parentRect = megaMenuParentRef.current.getBoundingClientRect();
+      const menuWidth = megaMenuRef.current.offsetWidth;
       const viewportWidth = window.innerWidth;
-      if (rect.right > viewportWidth - 16) {
-        const overflow = rect.right - (viewportWidth - 16);
-        setDropdownOffsetLeft(prev => prev - overflow);
+      const projectedRight = parentRect.left + menuWidth;
+      if (projectedRight > viewportWidth - 16) {
+        setDropdownOffsetLeft(viewportWidth - 16 - projectedRight);
+      } else {
+        setDropdownOffsetLeft(0);
       }
     } else {
       setDropdownOffsetLeft(0);
     }
-  }, [showMegaMenu, activeCategory, activeSeriesIndex]);
+  }, [openMenu, activeCategory, activeSeriesIndex]);
+
+  // Smooth navigation handler that handles in-page hash scrolling & route switching cleanly
+  const handleDropdownNavigation = (targetPath, options = {}) => {
+    handleCloseImmediately();
+    if (options.triggerSplash) {
+      window.dispatchEvent(new CustomEvent('showAxisSplash'));
+    }
+    if (options.onAction) {
+      options.onAction();
+      return;
+    }
+    if (!targetPath) return;
+
+    if (targetPath.startsWith('http') || targetPath.startsWith('tel:') || targetPath.startsWith('mailto:')) {
+      window.open(targetPath, targetPath.startsWith('http') ? '_blank' : '_self', 'noopener,noreferrer');
+      return;
+    }
+
+    const [routePart, hashPart] = targetPath.split('#');
+    const targetRoute = routePart || '/';
+    const currentPath = window.location.pathname;
+
+    if (hashPart && currentPath === targetRoute) {
+      const el = document.getElementById(hashPart);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
+    navigate(targetPath);
+  };
 
   // Flatten all products for searching
   const allProductsList = useMemo(() => {
     const list = [];
     const seenProds = new Set();
     Object.entries(PRODUCT_DATABASE).forEach(([catId, catObj]) => {
-      if (catId === 'special-applications') return; // skip alias
+      if (catId === 'special-applications') return;
       catObj.items.forEach(sizeItem => {
         sizeItem.products.forEach(prod => {
           const uniqueKey = `${catId}_${prod.name}`;
@@ -128,8 +354,6 @@ export default function Header({ activePage, scrollToProducts }) {
   const filteredSuggestions = useMemo(() => {
     const rawQuery = searchQuery.trim().toLowerCase();
     if (!rawQuery) return [];
-    
-    // Alphanumeric query without special chars
     const cleanQuery = rawQuery.replace(/[^a-z0-9]/g, '');
 
     return allProductsList.filter(prod => {
@@ -138,7 +362,7 @@ export default function Header({ activePage, scrollToProducts }) {
       const descLower = prod.description.toLowerCase();
       const sizeLower = prod.size.toLowerCase();
       const catLower = prod.categoryTitle.toLowerCase();
-      
+
       const cleanName = nameLower.replace(/[^a-z0-9]/g, '');
       const cleanBadge = badgeLower.replace(/[^a-z0-9]/g, '');
 
@@ -154,19 +378,19 @@ export default function Header({ activePage, scrollToProducts }) {
     }).slice(0, 10);
   }, [searchQuery, allProductsList]);
 
-  // Click outside to close dropdown
   useEffect(() => {
     function handleClickOutside(event) {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
         setSearchQuery('');
       }
     }
-    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener('mousedown', handleClickOutside);
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
 
+  // ─── DATA: PRODUCT MEGA MENU ───
   const PRODUCT_MENU_CATEGORIES = [
     {
       id: 'all',
@@ -574,54 +798,396 @@ export default function Header({ activePage, scrollToProducts }) {
     }
   ];
 
+  // ─── DATA: ABOUT CASCADING MENU ───
+  const ABOUT_MENU_ITEMS = [
+    {
+      id: 'company-profile',
+      icon: 'building',
+      title: 'Company Profile',
+      subtitle: 'Established 2014 • Chennai & Coimbatore Hubs',
+      to: '/about'
+    },
+    {
+      id: 'detron-alliance',
+      icon: 'globe',
+      title: 'Detron Global Alliance',
+      subtitle: 'Sole Authorized Partner — Detron Taiwan',
+      to: '/about'
+    },
+    {
+      id: 'core-tech',
+      icon: 'cpu',
+      title: 'Core Technology',
+      subtitle: 'Rotary Indexing, DDR, Cam & CNC Interfacing',
+      to: '/products/detron',
+      subItems: [
+        {
+          icon: 'rotary',
+          title: 'Dual-Lead Worm Indexing',
+          subtitle: 'Zero-backlash adjustment & rigid clamping',
+          to: '/products/detron/4-axis'
+        },
+        {
+          icon: 'cam',
+          title: 'Roller Gear Cam (RCX / RCF)',
+          subtitle: 'High-speed 83.3 RPM wear-free precision',
+          to: '/products/detron/rcx-series'
+        },
+        {
+          icon: 'zap',
+          title: 'Direct Drive (DDR) Integration',
+          subtitle: 'Ultra-fast torque motor rotary platforms',
+          to: '/products/detron/special-application'
+        },
+        {
+          icon: 'cpu',
+          title: 'Multi-Controller Interfacing',
+          subtitle: 'FANUC, Mitsubishi, Siemens & Heidenhain',
+          to: '/products/detron/intelligent-control'
+        },
+        {
+          icon: 'shield',
+          title: 'Sub-Micron Granite Metrology',
+          subtitle: 'Class-00 surface plate & laser calibration',
+          to: '/gallery/service-gallery'
+        }
+      ]
+    },
+    {
+      id: 'quality-policy',
+      icon: 'shield',
+      title: 'Quality Policy & Best Practices',
+      subtitle: 'CAD Standards, On-Time Delivery & Testing',
+      to: '/#home-quality'
+    },
+    {
+      id: 'engineering-team',
+      icon: 'users',
+      title: 'Lifecycle Service & Support',
+      subtitle: 'Overhaul, Preventive AMC & Pan-India Dispatch',
+      to: '/gallery/service-gallery'
+    }
+  ];
+
+  // ─── DATA: CUSTOM FIXTURES CASCADING MENU ───
+  const FIXTURE_MENU_ITEMS = [
+    {
+      id: 'fixture-overview',
+      icon: 'wrench',
+      title: 'Fixture Solutions Overview',
+      subtitle: 'Hydraulic & Manual Workholding Architecture',
+      to: '/products/fixtures'
+    },
+    {
+      id: 'smart-sensors',
+      icon: 'sensor',
+      title: 'Smart Sensor Fixturing',
+      subtitle: 'Seating Verification & Robotic Readiness',
+      to: '/products/fixtures',
+      subItems: [
+        {
+          icon: 'shield',
+          title: 'Part-Seating Confirmation',
+          subtitle: 'Pneumatic air-gap & hydraulic pressure checks',
+          to: '/products/fixtures'
+        },
+        {
+          icon: 'sensor',
+          title: 'Part-Presence Sensing',
+          subtitle: 'Automated machine cycle-start safety interlocks',
+          to: '/products/fixtures'
+        },
+        {
+          icon: 'gear',
+          title: 'Datum Wash Systems',
+          subtitle: 'Automated chip flushing for ±0.01 mm repeatability',
+          to: '/products/fixtures'
+        },
+        {
+          icon: 'pallet',
+          title: 'Robotic Load / Unload Ready',
+          subtitle: 'Seamless gantry & pallet cell integration',
+          to: '/products/fixtures'
+        }
+      ]
+    },
+    {
+      id: 'target-industries',
+      icon: 'industry',
+      title: 'Target Industries',
+      subtitle: 'Automotive, Aerospace, Mining, Energy & Power',
+      to: '/products/fixtures#industries'
+    },
+    {
+      id: 'in-house-mfg',
+      icon: 'building',
+      title: 'In-House CAD & Build',
+      subtitle: 'Ambattur Facility • Design, Trial & Validation',
+      to: '/products/fixtures#manufacturing'
+    },
+    {
+      id: 'request-fixture',
+      icon: 'mail',
+      title: 'Request Custom Fixture Quote',
+      subtitle: 'Send component drawings & machining specs',
+      to: '/contact'
+    }
+  ];
+
   const selectedCategoryData = activeCategory ? PRODUCT_MENU_CATEGORIES.find(c => c.id === activeCategory) : null;
   const activeSeriesList = selectedCategoryData?.series || [];
   const selectedSeriesData = (activeSeriesIndex !== null && activeSeriesList[activeSeriesIndex]) ? activeSeriesList[activeSeriesIndex] : null;
   const activeProductList = selectedSeriesData?.products || [];
 
+  const activeAboutSub = ABOUT_MENU_ITEMS.find(item => item.id === activeSubPanel && item.subItems);
+  const activeFixtureSub = FIXTURE_MENU_ITEMS.find(item => item.id === activeSubPanel && item.subItems);
+
+  const isGalleryActive = ['services', 'gallery', 'seminar', 'exhibitions'].includes(activePage);
+
   return (
-    <div style={styles.fixedHeaderGroup} onMouseLeave={() => setShowMegaMenu(false)}>
+    <div style={styles.fixedHeaderGroup} onMouseLeave={handleScheduleClose}>
+      <style>{`
+        @keyframes axisNavReveal {
+          0% {
+            opacity: 0;
+            transform: translateY(10px) scale(0.985);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+        }
+        @keyframes axisFlyoutRight {
+          0% {
+            opacity: 0;
+            transform: translateX(-8px);
+          }
+          100% {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+        @keyframes axisFlyoutLeft {
+          0% {
+            opacity: 0;
+            transform: translateX(8px);
+          }
+          100% {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+        .axis-panel-reveal {
+          animation: axisNavReveal 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .axis-flyout-right {
+          animation: axisFlyoutRight 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .axis-flyout-left {
+          animation: axisFlyoutLeft 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .axis-nav-trigger {
+          position: relative;
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          cursor: pointer;
+          text-decoration: none;
+          font-family: var(--font-sans, 'Inter', sans-serif);
+          font-size: 11.5px;
+          font-weight: 700;
+          letter-spacing: 0.055em;
+          padding: 7px 9px;
+          border-radius: 5px;
+          color: #0f172a;
+          background: none;
+          border: none;
+          transition: color 0.2s ease, background-color 0.2s ease;
+          white-space: nowrap;
+        }
+        .axis-nav-trigger::after {
+          content: '';
+          position: absolute;
+          left: 9px;
+          right: 9px;
+          bottom: 2px;
+          height: 2px;
+          background-color: #E30613;
+          border-radius: 2px;
+          transform: scaleX(0);
+          transform-origin: center;
+          transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .axis-nav-trigger:hover,
+        .axis-nav-trigger.open,
+        .axis-nav-trigger.active {
+          color: #E30613 !important;
+          background-color: rgba(227, 6, 19, 0.05);
+        }
+        .axis-nav-trigger:hover::after,
+        .axis-nav-trigger.open::after,
+        .axis-nav-trigger.active::after {
+          transform: scaleX(1);
+        }
+        .axis-drop-item {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding: 10px 12px;
+          border-radius: 6px;
+          text-decoration: none;
+          border: 1px solid transparent;
+          box-sizing: border-box;
+          cursor: pointer;
+          transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease;
+        }
+        .axis-drop-item:hover,
+        .axis-drop-item.sub-active {
+          background-color: #f8fafc;
+          border-color: #e2e8f0;
+          transform: translateX(3px);
+          box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+        .axis-drop-item.left-dir:hover,
+        .axis-drop-item.left-dir.sub-active {
+          transform: translateX(-3px);
+        }
+        .axis-drop-item:hover .axis-drop-title,
+        .axis-drop-item.sub-active .axis-drop-title {
+          color: #E30613 !important;
+        }
+        .axis-drop-item:hover .axis-drop-icon-box,
+        .axis-drop-item.sub-active .axis-drop-icon-box {
+          background-color: #E30613 !important;
+          color: #ffffff !important;
+          border-color: #E30613 !important;
+          transform: scale(1.04);
+        }
+        .axis-drop-item:hover .axis-drop-arrow,
+        .axis-drop-item.sub-active .axis-drop-arrow {
+          opacity: 1 !important;
+          color: #E30613 !important;
+          transform: translateX(2px);
+        }
+        .axis-drop-item.left-dir:hover .axis-drop-arrow,
+        .axis-drop-item.left-dir.sub-active .axis-drop-arrow {
+          transform: translateX(-2px);
+        }
+        .search-suggestion-item {
+          transition: background-color 0.18s ease;
+        }
+        .search-suggestion-item:hover {
+          background-color: #f8fafc !important;
+        }
+        .search-suggestion-item:hover .search-item-name {
+          color: #E30613 !important;
+        }
+        .cascading-cat-item {
+          transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+        }
+        .cascading-cat-item:hover, .cascading-cat-item.active {
+          background-color: #fef2f2 !important;
+          color: #E30613 !important;
+          border-left-color: #E30613 !important;
+        }
+        .cascading-cat-item:hover .cat-icon-wrap, .cascading-cat-item.active .cat-icon-wrap {
+          background-color: #E30613 !important;
+          color: #ffffff !important;
+          border-color: #E30613 !important;
+        }
+        .cascading-series-item {
+          transition: all 0.16s ease;
+        }
+        .cascading-series-item:hover, .cascading-series-item.active {
+          background-color: #f8fafc !important;
+          color: #E30613 !important;
+          font-weight: 700 !important;
+        }
+        .cascading-series-item:hover .series-arrow, .cascading-series-item.active .series-arrow {
+          opacity: 1 !important;
+          transform: translateX(2px);
+        }
+        .cascading-product-card {
+          transition: all 0.18s ease;
+        }
+        .cascading-product-card:hover {
+          background-color: #f8fafc !important;
+          border-color: #cbd5e1 !important;
+          transform: translateY(-1px);
+          box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+        .cascading-product-card:hover .product-card-title {
+          color: #E30613 !important;
+        }
+        .axis-contact-cta {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background-color: #0f172a;
+          color: #ffffff;
+          text-decoration: none;
+          border: 1px solid #0f172a;
+          padding: 7px 14px;
+          border-radius: 4px;
+          cursor: pointer;
+          font-family: var(--font-sans, 'Inter', sans-serif);
+          font-weight: 700;
+          font-size: 11px;
+          letter-spacing: 0.06em;
+          transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+          white-space: nowrap;
+        }
+        .axis-contact-cta:hover,
+        .axis-contact-cta.open {
+          background-color: #1e293b;
+          border-color: #E30613;
+          box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+        }
+      `}</style>
+
+      {/* ─── TOP BAR ─── */}
       <div style={styles.topBar}>
         <div style={styles.topBarLeft}>
-          <span style={styles.contactItem}>🕿 <strong>+91 90032 24117 / +91 98849 12280 / +91 98946 96637</strong></span>
           <span style={styles.contactItem}>
-            🌐 <Link to="/contact" style={styles.topContactLink} onMouseEnter={() => setShowMegaMenu(false)}>CONTACT US</Link>
+            <HeaderSvgIcon name="phone" size={12} color="#E30613" strokeWidth={2.2} style={{ marginRight: '6px' }} />
+            <strong style={{ fontVariantNumeric: 'tabular-nums', letterSpacing: '0.02em' }}>
+              +91 90032 24117 / +91 98849 12280 / +91 98946 96637
+            </strong>
+          </span>
+          <span style={styles.contactItem}>
+            <HeaderSvgIcon name="globe" size={12} color="#94a3b8" strokeWidth={2} style={{ marginRight: '5px' }} />
+            <Link to="/contact" style={styles.topContactLink} onMouseEnter={handleCloseImmediately}>
+              CONTACT US
+            </Link>
           </span>
         </div>
         <div style={styles.topBarRight}>
-          <Link to="/about" style={styles.topAboutLink} onMouseEnter={() => setShowMegaMenu(false)}>ABOUT</Link>
+          <Link to="/about" style={styles.topAboutLink} onMouseEnter={handleCloseImmediately}>
+            ABOUT
+          </Link>
           <div style={{ position: 'relative' }} ref={dropdownRef}>
-            <div style={styles.searchBox} onMouseEnter={() => setShowMegaMenu(false)}>
+            <div style={styles.searchBox} onMouseEnter={handleCloseImmediately}>
               <input
                 type="text"
-                placeholder="Search products..."
+                placeholder="Search models..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 style={styles.searchInput}
               />
-              <button style={styles.searchBtn}>🛒</button>
+              <button type="button" aria-label="Search products" style={styles.searchBtn}>
+                <HeaderSvgIcon name="search" size={12} color="#94a3b8" strokeWidth={2.2} />
+              </button>
             </div>
 
             {filteredSuggestions.length > 0 && (
               <div style={styles.suggestionDropdown}>
-                <style>{`
-                  .search-suggestion-item {
-                    transition: background-color 0.2s;
-                  }
-                  .search-suggestion-item:hover {
-                    background-color: #E30613 !important;
-                  }
-                  .search-suggestion-item:hover span {
-                    color: #ffffff !important;
-                  }
-                `}</style>
                 {filteredSuggestions.map((suggestion, idx) => (
                   <div
                     key={idx}
                     onClick={() => {
                       navigate(`/products/detron/${suggestion.categoryId}/${encodeURIComponent(suggestion.name)}`);
                       setSearchQuery('');
-                      setShowMegaMenu(false);
+                      handleCloseImmediately();
                     }}
                     className="search-suggestion-item"
                     style={styles.suggestionItem}
@@ -633,7 +1199,7 @@ export default function Header({ activePage, scrollToProducts }) {
                       onError={(e) => { e.target.src = '/images/detron.jpeg'; }}
                     />
                     <div style={styles.suggestionDetails}>
-                      <span style={styles.suggestionName}>{suggestion.name}</span>
+                      <span className="search-item-name" style={styles.suggestionName}>{suggestion.name}</span>
                       <span style={styles.suggestionCat}>{suggestion.categoryTitle}</span>
                     </div>
                   </div>
@@ -644,8 +1210,9 @@ export default function Header({ activePage, scrollToProducts }) {
         </div>
       </div>
 
+      {/* ─── MAIN HERO NAVBAR ─── */}
       <header style={styles.mainHeader}>
-        <div style={styles.dualLogoGroup} onMouseEnter={() => setShowMegaMenu(false)}>
+        <div style={styles.dualLogoGroup} onMouseEnter={handleCloseImmediately}>
           <Link to="/" style={styles.logoLink}>
             <img
               src="/logo_axis/logo%20axis.jpg.jpeg"
@@ -664,115 +1231,244 @@ export default function Header({ activePage, scrollToProducts }) {
         </div>
 
         <nav style={styles.navMenu}>
-          {activePage === 'home' ? (
-            <>
-              {/* HOME */}
-              <Link
-                to="/"
-                style={styles.navLinkActive}
-                onMouseEnter={handleCloseMenuImmediately}
-                onClick={() => {
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-              >
-                HOME
-              </Link>
-              <button
-                onClick={scrollToProducts}
-                style={styles.navLinkBtn}
-                onMouseEnter={handleCloseMenuImmediately}
-              >
-                DISCOVER AXIS
-              </button>
-            </>
-          ) : (
-            <Link
-              to="/"
-              style={styles.navLink}
-              onMouseEnter={handleCloseMenuImmediately}
-            >
-              HOME
-            </Link>
-          )}
-
-          {/* PRODUCT RANGE WITH CASCADING MULTI-LEVEL DROPDOWN */}
-          <div
-            style={{ position: 'relative', display: 'flex', alignItems: 'center' }}
-            onMouseEnter={handleMouseEnterMenu}
-            onMouseLeave={handleMouseLeaveMenu}
+          {/* 1. HOME (NO DROPDOWN — Triggers Intro Splash & Top of Home Screen) */}
+          <Link
+            to="/"
+            className={`axis-nav-trigger ${activePage === 'home' ? 'active' : ''}`}
+            onMouseEnter={handleCloseImmediately}
+            onClick={() => handleDropdownNavigation('/', { triggerSplash: true })}
           >
-            <Link 
-              to="/products/detron" 
-              onClick={() => setShowMegaMenu(prev => !prev)}
-              style={showMegaMenu ? styles.navLinkOpenTab : (activePage === 'detron' ? styles.navLinkActive : styles.navLink)}
+            <span>HOME</span>
+          </Link>
+
+          {/* 2. ABOUT PANEL WITH 2-STAGE CASCADING DROPDOWN */}
+          <div
+            style={styles.navPanelWrap}
+            onMouseEnter={() => handleOpenPanel('about')}
+            onMouseLeave={handleScheduleClose}
+          >
+            <Link
+              to="/about"
+              className={`axis-nav-trigger ${openMenu === 'about' ? 'open' : ''} ${activePage === 'about' ? 'active' : ''}`}
+              onClick={() => handleCloseImmediately()}
+            >
+              <span>ABOUT</span>
+              <HeaderSvgIcon
+                name="chevronDown"
+                size={10}
+                strokeWidth={2.4}
+                style={{
+                  transition: 'transform 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
+                  transform: openMenu === 'about' ? 'rotate(180deg)' : 'rotate(0deg)'
+                }}
+              />
+            </Link>
+
+            {openMenu === 'about' && (
+              <div style={styles.cascadingRowLeft} className="axis-panel-reveal">
+                <div style={styles.dropdownCardWide}>
+                  <div style={styles.dropdownEyebrow}>AXIS ENGINEERING SOLUTIONS</div>
+                  {ABOUT_MENU_ITEMS.map((item) => {
+                    const isSubOpen = activeSubPanel === item.id;
+                    return (
+                      <div
+                        key={item.id}
+                        className={`axis-drop-item ${isSubOpen ? 'sub-active' : ''}`}
+                        onMouseEnter={() => setActiveSubPanel(item.subItems ? item.id : null)}
+                        onClick={() => handleDropdownNavigation(item.to)}
+                      >
+                        <div className="axis-drop-icon-box" style={styles.itemIconBox}>
+                          <HeaderSvgIcon name={item.icon} size={17} />
+                        </div>
+                        <div style={styles.itemTextWrap}>
+                          <span className="axis-drop-title" style={styles.itemTitle}>{item.title}</span>
+                          <span style={styles.itemSubtitle}>{item.subtitle}</span>
+                        </div>
+                        <span
+                          className="axis-drop-arrow"
+                          style={{
+                            ...styles.itemArrow,
+                            opacity: item.subItems ? 0.75 : 0
+                          }}
+                        >
+                          <HeaderSvgIcon name="chevronRight" size={14} strokeWidth={2.2} />
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Stage 2 Right Flyout for Core Technology */}
+                {activeAboutSub && (
+                  <div style={styles.flyoutCardRight} className="axis-flyout-right">
+                    <div style={styles.dropdownEyebrow}>CORE ENGINEERING TECHNOLOGIES</div>
+                    {activeAboutSub.subItems.map((sub, sIdx) => (
+                      <div
+                        key={sIdx}
+                        className="axis-drop-item"
+                        onClick={() => handleDropdownNavigation(sub.to)}
+                      >
+                        <div className="axis-drop-icon-box" style={styles.itemIconBox}>
+                          <HeaderSvgIcon name={sub.icon} size={16} />
+                        </div>
+                        <div style={styles.itemTextWrap}>
+                          <span className="axis-drop-title" style={styles.itemTitle}>{sub.title}</span>
+                          <span style={styles.itemSubtitle}>{sub.subtitle}</span>
+                        </div>
+                        <span className="axis-drop-arrow" style={styles.itemArrow}>
+                          <HeaderSvgIcon name="chevronRight" size={14} strokeWidth={2.2} />
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* 3. DISCOVER AXIS (NO DROPDOWN) */}
+          <button
+            type="button"
+            className="axis-nav-trigger"
+            onMouseEnter={handleCloseImmediately}
+            onClick={(e) => {
+              handleCloseImmediately();
+              if (activePage === 'home' && scrollToProducts) {
+                scrollToProducts(e);
+              } else {
+                navigate('/#home-highlights');
+              }
+            }}
+          >
+            <span>DISCOVER AXIS</span>
+          </button>
+
+          {/* 4. GALLERY DROPDOWN PANEL */}
+          <div
+            style={styles.navPanelWrap}
+            onMouseEnter={() => handleOpenPanel('gallery')}
+            onMouseLeave={handleScheduleClose}
+          >
+            <Link
+              to="/gallery/service-gallery"
+              className={`axis-nav-trigger ${openMenu === 'gallery' ? 'open' : ''} ${isGalleryActive ? 'active' : ''}`}
+              onClick={() => handleCloseImmediately()}
+            >
+              <span>GALLERY</span>
+              <HeaderSvgIcon
+                name="chevronDown"
+                size={10}
+                strokeWidth={2.4}
+                style={{
+                  transition: 'transform 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
+                  transform: openMenu === 'gallery' ? 'rotate(180deg)' : 'rotate(0deg)'
+                }}
+              />
+            </Link>
+
+            {openMenu === 'gallery' && (
+              <div style={styles.dropdownCenterAnchored} className="axis-panel-reveal">
+                <div style={styles.dropdownCardWide}>
+                  <div style={styles.dropdownEyebrow}>GALLERY &amp; TECHNICAL EVENTS</div>
+
+                  <Link
+                    to="/gallery/service-gallery"
+                    className="axis-drop-item"
+                    onClick={handleCloseImmediately}
+                  >
+                    <div className="axis-drop-icon-box" style={styles.itemIconBox}>
+                      <HeaderSvgIcon name="image" size={17} />
+                    </div>
+                    <div style={styles.itemTextWrap}>
+                      <span className="axis-drop-title" style={styles.itemTitle}>Service Gallery</span>
+                      <span style={styles.itemSubtitle}>Workshop Overhaul &amp; Metrology Records</span>
+                    </div>
+                    <span className="axis-drop-arrow" style={styles.itemArrow}>
+                      <HeaderSvgIcon name="chevronRight" size={14} strokeWidth={2.2} />
+                    </span>
+                  </Link>
+
+                  <Link
+                    to="/gallery/technical-seminar"
+                    className="axis-drop-item"
+                    onClick={handleCloseImmediately}
+                  >
+                    <div className="axis-drop-icon-box" style={styles.itemIconBox}>
+                      <HeaderSvgIcon name="presentation" size={17} />
+                    </div>
+                    <div style={styles.itemTextWrap}>
+                      <div style={styles.itemTitleRow}>
+                        <span className="axis-drop-title" style={styles.itemTitle}>Technical Seminar</span>
+                        <span style={styles.badgeSoon}>COMING SOON</span>
+                      </div>
+                      <span style={styles.itemSubtitle}>Engineering Masterclasses &amp; Integration</span>
+                    </div>
+                    <span className="axis-drop-arrow" style={styles.itemArrow}>
+                      <HeaderSvgIcon name="chevronRight" size={14} strokeWidth={2.2} />
+                    </span>
+                  </Link>
+
+                  <Link
+                    to="/gallery/exhibitions"
+                    className="axis-drop-item"
+                    onClick={handleCloseImmediately}
+                  >
+                    <div className="axis-drop-icon-box" style={styles.itemIconBox}>
+                      <HeaderSvgIcon name="award" size={17} />
+                    </div>
+                    <div style={styles.itemTextWrap}>
+                      <div style={styles.itemTitleRow}>
+                        <span className="axis-drop-title" style={styles.itemTitle}>Exhibitions</span>
+                        <span style={styles.badgeSoon}>COMING SOON</span>
+                      </div>
+                      <span style={styles.itemSubtitle}>IMTEX, Engimach &amp; Machine Tool Expos</span>
+                    </div>
+                    <span className="axis-drop-arrow" style={styles.itemArrow}>
+                      <HeaderSvgIcon name="chevronRight" size={14} strokeWidth={2.2} />
+                    </span>
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* 5. PRODUCT RANGE PANEL WITH 3-STAGE CASCADING DROPDOWN */}
+          <div
+            ref={megaMenuParentRef}
+            style={styles.navPanelWrap}
+            onMouseEnter={() => handleOpenPanel('products')}
+            onMouseLeave={handleScheduleClose}
+          >
+            <Link
+              to="/products/detron"
+              onClick={() => handleCloseImmediately()}
+              className={`axis-nav-trigger ${openMenu === 'products' ? 'open' : ''} ${activePage === 'detron' ? 'active' : ''}`}
             >
               <span>{activePage === 'home' ? 'PRODUCT RANGE' : 'DETRON PRODUCTS'}</span>
-              <svg
-                width="9"
-                height="5"
-                viewBox="0 0 10 6"
-                fill="none"
+              <HeaderSvgIcon
+                name="chevronDown"
+                size={10}
+                strokeWidth={2.4}
                 style={{
-                  marginLeft: '6px',
-                  transition: 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
-                  transform: showMegaMenu ? 'rotate(180deg)' : 'rotate(0deg)'
+                  transition: 'transform 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
+                  transform: openMenu === 'products' ? 'rotate(180deg)' : 'rotate(0deg)'
                 }}
-              >
-                <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              />
             </Link>
 
-            {/* CASCADING 3-STAGE FLYOUT MENU (EXPANDS PROGRESSIVELY TO THE RIGHT) */}
-            {showMegaMenu && (
-              <div 
+            {openMenu === 'products' && (
+              <div
                 ref={megaMenuRef}
                 style={{
                   ...styles.cascadingDropdown,
-                  left: `${dropdownOffsetLeft}px`
+                  left: `${dropdownOffsetLeft}px`,
+                  transition: 'left 0.2s cubic-bezier(0.16, 1, 0.3, 1)'
                 }}
-                onMouseEnter={handleMouseEnterMenu}
-                onMouseLeave={handleMouseLeaveMenu}
+                className="axis-panel-reveal"
               >
-                <style>{`
-                  .cascading-cat-item {
-                    transition: background-color 0.15s ease, color 0.15s ease;
-                  }
-                  .cascading-cat-item:hover, .cascading-cat-item.active {
-                    background-color: #E30613 !important;
-                    color: #ffffff !important;
-                  }
-                  .cascading-cat-item:hover span, .cascading-cat-item.active span {
-                    color: #ffffff !important;
-                  }
-                  .cascading-series-item {
-                    transition: all 0.15s ease;
-                  }
-                  .cascading-series-item:hover, .cascading-series-item.active {
-                    background-color: #f1f5f9 !important;
-                    color: #E30613 !important;
-                    font-weight: 700 !important;
-                  }
-                  .cascading-series-item:hover .series-arrow, .cascading-series-item.active .series-arrow {
-                    opacity: 1 !important;
-                    transform: translateX(2px);
-                  }
-                  .cascading-product-card {
-                    transition: all 0.15s ease;
-                  }
-                  .cascading-product-card:hover {
-                    background-color: #f8fafc !important;
-                    border-color: #cbd5e1 !important;
-                    transform: translateY(-1px);
-                    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-                  }
-                  .cascading-product-card:hover .product-card-title {
-                    color: #E30613 !important;
-                  }
-                `}</style>
-
-                {/* Panel 1 (Stage 1): Main Categories (Image 1) */}
+                {/* Stage 1: Categories */}
                 <div style={styles.dropdownCol1}>
-                  <div style={styles.panelHeader}>CATEGORIES</div>
+                  <div style={styles.panelHeader}>PRODUCT CATEGORIES</div>
                   {PRODUCT_MENU_CATEGORIES.map(cat => {
                     const isActive = activeCategory === cat.id;
                     return (
@@ -782,33 +1478,33 @@ export default function Header({ activePage, scrollToProducts }) {
                           setActiveCategory(cat.id);
                           setActiveSeriesIndex(null);
                         }}
-                        onClick={() => {
-                          navigate(cat.link);
-                          setShowMegaMenu(false);
-                          setActiveCategory(null);
-                          setActiveSeriesIndex(null);
-                        }}
+                        onClick={() => handleDropdownNavigation(cat.link)}
                         className={`cascading-cat-item ${isActive ? 'active' : ''}`}
                         style={{
                           ...styles.catItem,
-                          backgroundColor: isActive ? '#E30613' : 'transparent',
-                          color: isActive ? '#ffffff' : '#1e293b'
+                          borderLeft: isActive ? '3px solid #E30613' : '3px solid transparent'
                         }}
                       >
+                        <span className="cat-icon-wrap" style={styles.catIconWrap}>
+                          <HeaderSvgIcon name={CATEGORY_ICON_MAP[cat.id] || 'grid'} size={14} />
+                        </span>
                         <span style={{ flex: 1 }}>{cat.title}</span>
                         {cat.hasArrow && (
-                          <span style={{ fontSize: '9px', marginLeft: '10px', color: isActive ? '#ffffff' : '#94a3b8', transition: 'all 0.15s ease' }}>
-                            ▶
-                          </span>
+                          <HeaderSvgIcon
+                            name="chevronRight"
+                            size={13}
+                            color={isActive ? '#E30613' : '#94a3b8'}
+                            strokeWidth={2.2}
+                          />
                         )}
                       </div>
                     );
                   })}
                 </div>
 
-                {/* Panel 2 (Stage 2): Series / Subcategories (Image 2) - Pops to the LEFT */}
+                {/* Stage 2: Series / Lineup */}
                 {activeCategory && activeSeriesList.length > 0 && (
-                  <div style={styles.dropdownCol2Flyout}>
+                  <div style={styles.dropdownCol2Flyout} className="axis-flyout-right">
                     <div style={styles.panelHeader}>SERIES / LINEUP</div>
                     <div style={styles.scrollableContent}>
                       {activeSeriesList.map((s, idx) => {
@@ -817,32 +1513,27 @@ export default function Header({ activePage, scrollToProducts }) {
                           <div
                             key={idx}
                             onMouseEnter={() => setActiveSeriesIndex(idx)}
-                            onClick={() => {
-                              navigate(s.link);
-                              setShowMegaMenu(false);
-                              setActiveCategory(null);
-                              setActiveSeriesIndex(null);
-                            }}
+                            onClick={() => handleDropdownNavigation(s.link)}
                             className={`cascading-series-item ${isSeriesActive ? 'active' : ''}`}
                             style={{
                               ...styles.seriesItem,
-                              backgroundColor: isSeriesActive ? '#f1f5f9' : 'transparent',
-                              color: isSeriesActive ? '#E30613' : '#334155',
+                              backgroundColor: isSeriesActive ? '#f8fafc' : 'transparent',
+                              color: isSeriesActive ? '#E30613' : '#1e293b',
                               fontWeight: isSeriesActive ? '700' : '500'
                             }}
                           >
                             <span style={{ flex: 1 }}>{s.name}</span>
-                            <span 
-                              className="series-arrow" 
-                              style={{ 
-                                fontSize: '9px', 
-                                color: '#E30613', 
+                            <span
+                              className="series-arrow"
+                              style={{
+                                color: '#E30613',
                                 opacity: isSeriesActive ? 1 : 0,
-                                transition: 'all 0.15s ease',
-                                marginLeft: '10px'
+                                transition: 'all 0.16s ease',
+                                marginLeft: '10px',
+                                display: 'inline-flex'
                               }}
                             >
-                              ▶
+                              <HeaderSvgIcon name="chevronRight" size={13} strokeWidth={2.3} />
                             </span>
                           </div>
                         );
@@ -851,24 +1542,22 @@ export default function Header({ activePage, scrollToProducts }) {
                   </div>
                 )}
 
-                {/* Panel 3 (Stage 3): Specific Product Models (Image 3) - Pops to the LEFT of Series */}
+                {/* Stage 3: Specific Product Models */}
                 {activeCategory && activeSeriesIndex !== null && activeProductList.length > 0 && (
-                  <div style={styles.dropdownCol3Flyout}>
+                  <div style={styles.dropdownCol3Flyout} className="axis-flyout-right">
                     <div style={styles.productPanelHeader}>
                       <div style={{ display: 'flex', flexDirection: 'column' }}>
                         <span style={styles.productPanelTitle}>{selectedSeriesData?.name || 'Products'}</span>
-                        <span style={styles.productPanelSubtitle}>{activeProductList.length} Models Available</span>
+                        <span style={{ ...styles.productPanelSubtitle, fontVariantNumeric: 'tabular-nums' }}>
+                          {activeProductList.length} Models Available
+                        </span>
                       </div>
                       <Link
                         to={selectedSeriesData?.link || selectedCategoryData?.link}
-                        onClick={() => {
-                          setShowMegaMenu(false);
-                          setActiveCategory(null);
-                          setActiveSeriesIndex(null);
-                        }}
+                        onClick={handleCloseImmediately}
                         style={styles.viewAllSeriesLink}
                       >
-                        View All &gt;
+                        View All &rsaquo;
                       </Link>
                     </div>
 
@@ -876,12 +1565,7 @@ export default function Header({ activePage, scrollToProducts }) {
                       {activeProductList.map((prod, pIdx) => (
                         <div
                           key={pIdx}
-                          onClick={() => {
-                            navigate(`/products/detron/${prod.categoryId}/${encodeURIComponent(prod.name)}`);
-                            setShowMegaMenu(false);
-                            setActiveCategory(null);
-                            setActiveSeriesIndex(null);
-                          }}
+                          onClick={() => handleDropdownNavigation(`/products/detron/${prod.categoryId}/${encodeURIComponent(prod.name)}`)}
                           className="cascading-product-card"
                           style={styles.productCard}
                         >
@@ -908,199 +1592,104 @@ export default function Header({ activePage, scrollToProducts }) {
             )}
           </div>
 
-          {/* GALLERY DROPDOWN (SERVICE GALLERY 2026, TECHNICAL SEMINAR, EXHIBITIONS) */}
+          {/* 6. CUSTOM FIXTURES PANEL WITH LEFTWARD CASCADING DROPDOWN */}
           <div
-            style={{ position: 'relative', display: 'flex', alignItems: 'center' }}
-            onMouseEnter={handleMouseEnterGallery}
-            onMouseLeave={handleMouseLeaveGallery}
+            style={styles.navPanelWrap}
+            onMouseEnter={() => handleOpenPanel('fixtures')}
+            onMouseLeave={handleScheduleClose}
           >
-            <div
-              role="button"
-              tabIndex={0}
-              onClick={() => {
-                setShowGalleryMenu(prev => !prev);
-                setShowMegaMenu(false);
-              }}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') {
-                  setShowGalleryMenu(prev => !prev);
-                  setShowMegaMenu(false);
-                }
-              }}
-              style={
-                showGalleryMenu
-                  ? styles.navLinkOpenTab
-                  : ((activePage === 'services' || activePage === 'gallery' || activePage === 'seminar' || activePage === 'exhibitions')
-                    ? styles.navLinkActive
-                    : styles.navLink)
-              }
+            <Link
+              to="/products/fixtures"
+              className={`axis-nav-trigger ${openMenu === 'fixtures' ? 'open' : ''} ${activePage === 'fixtures' ? 'active' : ''}`}
+              onClick={() => handleCloseImmediately()}
             >
-              <span>GALLERY</span>
-              <svg
-                width="9"
-                height="5"
-                viewBox="0 0 10 6"
-                fill="none"
+              <span>CUSTOM FIXTURES</span>
+              <HeaderSvgIcon
+                name="chevronDown"
+                size={10}
+                strokeWidth={2.4}
                 style={{
-                  marginLeft: '6px',
-                  transition: 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
-                  transform: showGalleryMenu ? 'rotate(180deg)' : 'rotate(0deg)'
+                  transition: 'transform 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
+                  transform: openMenu === 'fixtures' ? 'rotate(180deg)' : 'rotate(0deg)'
                 }}
-              >
-                <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </div>
+              />
+            </Link>
 
-            {/* GALLERY DROPDOWN MENU */}
-            {showGalleryMenu && (
-              <div
-                style={styles.galleryDropdown}
-                onMouseEnter={handleMouseEnterGallery}
-                onMouseLeave={handleMouseLeaveGallery}
-              >
-                <style>{`
-                  @keyframes galleryDropdownAnim {
-                    0% {
-                      opacity: 0;
-                      transform: translateY(8px);
-                    }
-                    100% {
-                      opacity: 1;
-                      transform: translateY(0);
-                    }
-                  }
-                  .gallery-drop-item {
-                    display: flex;
-                    align-items: center;
-                    gap: 12px;
-                    padding: 11px 13px;
-                    border-radius: 6px;
-                    text-decoration: none;
-                    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-                    border: 1px solid transparent;
-                    box-sizing: border-box;
-                  }
-                  .gallery-drop-item:hover {
-                    background-color: #f8fafc;
-                    border-color: #e2e8f0;
-                    transform: translateX(3px);
-                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-                  }
-                  .gallery-drop-item:hover .gallery-item-title {
-                    color: #E30613 !important;
-                  }
-                  .gallery-drop-item:hover .gallery-item-icon-box {
-                    background-color: #E30613 !important;
-                    color: #ffffff !important;
-                    border-color: #E30613 !important;
-                    transform: scale(1.04);
-                  }
-                  .gallery-drop-item:hover .gallery-item-arrow {
-                    opacity: 1 !important;
-                    transform: translateX(2px);
-                    color: #E30613 !important;
-                  }
-                `}</style>
-
-                <div style={styles.galleryDropdownCard}>
-                  <div style={styles.galleryDropdownHeader}>GALLERY &amp; EVENTS</div>
-
-                  {/* 1. Service Gallery */}
-                  <Link
-                    to="/gallery/service-gallery"
-                    className="gallery-drop-item"
-                    onClick={handleCloseGalleryImmediately}
-                  >
-                    <div className="gallery-item-icon-box" style={styles.galleryItemIconBox}>
-                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                        <circle cx="8.5" cy="8.5" r="1.5" />
-                        <polyline points="21 15 16 10 5 21" />
-                      </svg>
-                    </div>
-                    <div style={{ flexGrow: 1, minWidth: 0 }}>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-                        <span className="gallery-item-title" style={styles.galleryItemTitle}>
-                          Service Gallery
+            {openMenu === 'fixtures' && (
+              <div style={styles.cascadingRowRight} className="axis-panel-reveal">
+                {/* Stage 2 Left Flyout for Smart Sensors */}
+                {activeFixtureSub && (
+                  <div style={styles.flyoutCardLeft} className="axis-flyout-left">
+                    <div style={styles.dropdownEyebrow}>SMART WORKHOLDING FEATURES</div>
+                    {activeFixtureSub.subItems.map((sub, sIdx) => (
+                      <div
+                        key={sIdx}
+                        className="axis-drop-item left-dir"
+                        onClick={() => handleDropdownNavigation(sub.to)}
+                      >
+                        <div className="axis-drop-icon-box" style={styles.itemIconBox}>
+                          <HeaderSvgIcon name={sub.icon} size={16} />
+                        </div>
+                        <div style={styles.itemTextWrap}>
+                          <span className="axis-drop-title" style={styles.itemTitle}>{sub.title}</span>
+                          <span style={styles.itemSubtitle}>{sub.subtitle}</span>
+                        </div>
+                        <span className="axis-drop-arrow" style={styles.itemArrow}>
+                          <HeaderSvgIcon name="chevronRight" size={14} strokeWidth={2.2} />
                         </span>
                       </div>
-                      <span style={styles.galleryItemSubtitle}>
-                        Workshop &amp; Metrology Lab Photo Records
-                      </span>
-                    </div>
-                    <span className="gallery-item-arrow" style={styles.galleryItemArrow}>&gt;</span>
-                  </Link>
+                    ))}
+                  </div>
+                )}
 
-                  {/* 2. Technical Seminar */}
-                  <Link
-                    to="/gallery/technical-seminar"
-                    className="gallery-drop-item"
-                    onClick={handleCloseGalleryImmediately}
-                  >
-                    <div className="gallery-item-icon-box" style={styles.galleryItemIconBox}>
-                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <rect x="2" y="3" width="20" height="14" rx="2" />
-                        <line x1="8" y1="21" x2="16" y2="21" />
-                        <line x1="12" y1="17" x2="12" y2="21" />
-                      </svg>
-                    </div>
-                    <div style={{ flexGrow: 1, minWidth: 0 }}>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-                        <span className="gallery-item-title" style={styles.galleryItemTitle}>
-                          Technical Seminar
-                        </span>
-                        <span style={styles.galleryBadgeSoon}>COMING SOON</span>
+                <div style={styles.dropdownCardWide}>
+                  <div style={styles.dropdownEyebrow}>WORKHOLDING &amp; FIXTURE SYSTEMS</div>
+                  {FIXTURE_MENU_ITEMS.map((item) => {
+                    const isSubOpen = activeSubPanel === item.id;
+                    return (
+                      <div
+                        key={item.id}
+                        className={`axis-drop-item ${item.subItems ? 'left-dir' : ''} ${isSubOpen ? 'sub-active' : ''}`}
+                        onMouseEnter={() => setActiveSubPanel(item.subItems ? item.id : null)}
+                        onClick={() => handleDropdownNavigation(item.to)}
+                      >
+                        {item.subItems && (
+                          <span
+                            className="axis-drop-arrow"
+                            style={{ ...styles.itemArrow, opacity: 0.75, marginRight: '-2px' }}
+                          >
+                            <HeaderSvgIcon name="chevronLeft" size={14} strokeWidth={2.2} />
+                          </span>
+                        )}
+                        <div className="axis-drop-icon-box" style={styles.itemIconBox}>
+                          <HeaderSvgIcon name={item.icon} size={17} />
+                        </div>
+                        <div style={styles.itemTextWrap}>
+                          <span className="axis-drop-title" style={styles.itemTitle}>{item.title}</span>
+                          <span style={styles.itemSubtitle}>{item.subtitle}</span>
+                        </div>
+                        {!item.subItems && (
+                          <span className="axis-drop-arrow" style={styles.itemArrow}>
+                            <HeaderSvgIcon name="chevronRight" size={14} strokeWidth={2.2} />
+                          </span>
+                        )}
                       </div>
-                      <span style={styles.galleryItemSubtitle}>
-                        Engineering Masterclasses &amp; Integration
-                      </span>
-                    </div>
-                    <span className="gallery-item-arrow" style={styles.galleryItemArrow}>&gt;</span>
-                  </Link>
-
-                  {/* 3. Exhibitions */}
-                  <Link
-                    to="/gallery/exhibitions"
-                    className="gallery-drop-item"
-                    onClick={handleCloseGalleryImmediately}
-                  >
-                    <div className="gallery-item-icon-box" style={styles.galleryItemIconBox}>
-                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <circle cx="12" cy="8" r="6" />
-                        <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
-                      </svg>
-                    </div>
-                    <div style={{ flexGrow: 1, minWidth: 0 }}>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-                        <span className="gallery-item-title" style={styles.galleryItemTitle}>
-                          Exhibitions
-                        </span>
-                        <span style={styles.galleryBadgeSoon}>COMING SOON</span>
-                      </div>
-                      <span style={styles.galleryItemSubtitle}>
-                        IMTEX, Engimach &amp; Machine Tool Expos
-                      </span>
-                    </div>
-                    <span className="gallery-item-arrow" style={styles.galleryItemArrow}>&gt;</span>
-                  </Link>
+                    );
+                  })}
                 </div>
               </div>
             )}
           </div>
 
-          <Link 
-            to="/products/fixtures" 
-            style={activePage === 'fixtures' ? styles.navLinkActive : styles.navLink}
-            onMouseEnter={handleCloseMenuImmediately}
+          {/* 7. CONTACT PANEL (NO DROPDOWN — Direct link to Contact Panel) */}
+          <Link
+            to="/contact"
+            className="axis-contact-cta"
+            onMouseEnter={handleCloseImmediately}
+            onClick={() => handleCloseImmediately()}
           >
-            CUSTOM FIXTURES
-          </Link>
-          <Link 
-            to="/contact" 
-            style={styles.contactHeaderBtn}
-            onMouseEnter={handleCloseMenuImmediately}
-          >
-            CONTACT PANEL &gt;
+            <span>CONTACT PANEL</span>
+            <HeaderSvgIcon name="chevronRight" size={12} strokeWidth={2.5} />
           </Link>
         </nav>
       </header>
@@ -1125,69 +1714,125 @@ const styles = {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
-    borderBottom: '1px solid #1c1c1c'
+    borderBottom: '1px solid #1c1c1c',
+    fontFamily: "var(--font-sans, 'Inter', sans-serif)"
   },
   topBarLeft: { display: 'flex', gap: '18px', alignItems: 'center' },
   topBarRight: { display: 'flex', gap: '16px', alignItems: 'center' },
-  contactItem: { color: '#f8fafc' },
-  topContactLink: { color: '#ffffff', fontWeight: '700', fontSize: '11px', textDecoration: 'underline' },
-  topAboutLink: { color: '#ffffff', textDecoration: 'none', fontWeight: '700', fontSize: '11px', letterSpacing: '0.5px', cursor: 'pointer' },
-  searchBox: { display: 'flex', alignItems: 'center', backgroundColor: '#171717', padding: '3px 6px', borderRadius: '2px', border: '1px solid #333' },
-  searchInput: { background: 'none', border: 'none', color: '#fff', fontSize: '11px', outline: 'none', width: '110px' },
-  searchBtn: { background: 'none', border: 'none', cursor: 'pointer', fontSize: '11px', color: '#fff' },
-  mainHeader: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 28px', backgroundColor: 'rgba(255, 255, 255, 0.98)', boxShadow: '0 2px 10px rgba(0,0,0,0.15)', position: 'relative', zIndex: 10001 },
-  
-  dualLogoGroup: { display: 'flex', alignItems: 'center', gap: '16px' },
+  contactItem: { color: '#f8fafc', display: 'inline-flex', alignItems: 'center' },
+  topContactLink: { color: '#ffffff', fontWeight: '700', fontSize: '11px', textDecoration: 'underline', letterSpacing: '0.04em' },
+  topAboutLink: { color: '#ffffff', textDecoration: 'none', fontWeight: '700', fontSize: '11px', letterSpacing: '0.06em', cursor: 'pointer' },
+  searchBox: { display: 'flex', alignItems: 'center', backgroundColor: '#171717', padding: '4px 8px', borderRadius: '3px', border: '1px solid #333' },
+  searchInput: { background: 'none', border: 'none', color: '#fff', fontSize: '11px', outline: 'none', width: '125px', fontFamily: 'inherit' },
+  searchBtn: { background: 'none', border: 'none', cursor: 'pointer', padding: '0 2px', display: 'inline-flex', alignItems: 'center' },
+
+  mainHeader: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: '8px 24px',
+    backgroundColor: 'rgba(255, 255, 255, 0.98)',
+    backdropFilter: 'blur(8px)',
+    boxShadow: '0 2px 12px rgba(15, 23, 42, 0.12)',
+    position: 'relative',
+    zIndex: 10001
+  },
+
+  dualLogoGroup: { display: 'flex', alignItems: 'center', gap: '14px', flexShrink: 0 },
   logoLink: { display: 'flex', alignItems: 'center' },
   logoImage: { height: '32px', width: 'auto', objectFit: 'contain' },
   logoImageDetron: { height: '28px', width: 'auto', objectFit: 'contain' },
   logoDivider: { height: '24px', width: '1px', backgroundColor: '#cbd5e1' },
 
-  navMenu: { display: 'flex', alignItems: 'center', gap: '22px' },
-  navLink: { textDecoration: 'none', color: '#0f172a', fontWeight: '700', fontSize: '12px', letterSpacing: '0.3px', transition: 'all 0.2s', padding: '6px 12px', border: '1px solid transparent' },
-  navLinkActive: { textDecoration: 'none', color: '#E30613', fontWeight: '800', fontSize: '12px', letterSpacing: '0.3px', padding: '6px 12px', border: '1px solid transparent' },
-  navLinkBtn: { background: 'none', border: 'none', color: '#0f172a', fontWeight: '700', fontSize: '12px', letterSpacing: '0.3px', cursor: 'pointer', padding: '6px 12px', fontFamily: 'inherit' },
-  contactHeaderBtn: { backgroundColor: '#000000', color: '#ffffff', textDecoration: 'none', border: 'none', padding: '6px 14px', borderRadius: '2px', cursor: 'pointer', fontWeight: '700', fontSize: '11px' },
-  
-  /* GALLERY DROPDOWN STYLES */
-  galleryDropdown: {
+  navMenu: { display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'nowrap' },
+  navPanelWrap: { position: 'relative', display: 'flex', alignItems: 'center' },
+
+  /* UNIFIED DROPDOWN CONTAINERS */
+  dropdownCenterAnchored: {
     position: 'absolute',
     top: '100%',
     left: '50%',
     transform: 'translateX(-50%)',
-    paddingTop: '8px',
+    paddingTop: '10px',
     zIndex: 12500,
     textAlign: 'left'
   },
-  galleryDropdownCard: {
-    width: '320px',
+  cascadingRowLeft: {
+    position: 'absolute',
+    top: '100%',
+    left: 0,
+    paddingTop: '10px',
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    zIndex: 12500,
+    textAlign: 'left'
+  },
+  cascadingRowRight: {
+    position: 'absolute',
+    top: '100%',
+    right: 0,
+    paddingTop: '10px',
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    zIndex: 12500,
+    textAlign: 'left'
+  },
+  dropdownCardWide: {
+    width: '340px',
     backgroundColor: '#ffffff',
     border: '1px solid #e2e8f0',
     borderTop: '3px solid #E30613',
     borderRadius: '8px',
-    boxShadow: '0 20px 40px -4px rgba(15, 23, 42, 0.16), 0 8px 16px -2px rgba(15, 23, 42, 0.08)',
+    boxShadow: '0 20px 44px -6px rgba(15, 23, 42, 0.18), 0 8px 18px -2px rgba(15, 23, 42, 0.08)',
     display: 'flex',
     flexDirection: 'column',
-    overflow: 'hidden',
     padding: '8px',
-    boxSizing: 'border-box',
-    animation: 'galleryDropdownAnim 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards'
+    boxSizing: 'border-box'
   },
-  galleryDropdownHeader: {
-    padding: '8px 12px 6px',
+  flyoutCardRight: {
+    width: '320px',
+    backgroundColor: '#ffffff',
+    border: '1px solid #e2e8f0',
+    borderTop: '3px solid #0f172a',
+    borderRadius: '8px',
+    boxShadow: '0 20px 44px -6px rgba(15, 23, 42, 0.18), 0 8px 18px -2px rgba(15, 23, 42, 0.08)',
+    display: 'flex',
+    flexDirection: 'column',
+    padding: '8px',
+    marginLeft: '8px',
+    boxSizing: 'border-box'
+  },
+  flyoutCardLeft: {
+    width: '320px',
+    backgroundColor: '#ffffff',
+    border: '1px solid #e2e8f0',
+    borderTop: '3px solid #0f172a',
+    borderRadius: '8px',
+    boxShadow: '0 20px 44px -6px rgba(15, 23, 42, 0.18), 0 8px 18px -2px rgba(15, 23, 42, 0.08)',
+    display: 'flex',
+    flexDirection: 'column',
+    padding: '8px',
+    marginRight: '8px',
+    boxSizing: 'border-box'
+  },
+  dropdownEyebrow: {
+    padding: '7px 12px 7px',
     fontSize: '10px',
     fontWeight: '800',
-    letterSpacing: '1px',
-    color: '#94a3b8',
+    letterSpacing: '0.09em',
+    color: '#64748b',
     textTransform: 'uppercase',
     borderBottom: '1px solid #f1f5f9',
-    marginBottom: '4px'
+    marginBottom: '4px',
+    fontFamily: "var(--font-sans, 'Inter', sans-serif)"
   },
-  galleryItemIconBox: {
+  itemIconBox: {
     width: '36px',
     height: '36px',
     borderRadius: '6px',
-    backgroundColor: '#f1f5f9',
+    backgroundColor: '#f8fafc',
     border: '1px solid #e2e8f0',
     color: '#0f172a',
     display: 'flex',
@@ -1196,35 +1841,45 @@ const styles = {
     flexShrink: 0,
     transition: 'all 0.18s cubic-bezier(0.16, 1, 0.3, 1)'
   },
-  galleryItemTitle: {
+  itemTextWrap: {
+    flexGrow: 1,
+    minWidth: 0
+  },
+  itemTitleRow: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: '8px'
+  },
+  itemTitle: {
     fontSize: '13px',
-    fontWeight: '700',
+    fontWeight: '600',
     color: '#0f172a',
     lineHeight: '1.3',
-    transition: 'color 0.18s ease'
+    letterSpacing: '-0.01em',
+    transition: 'color 0.18s ease',
+    display: 'block'
   },
-  galleryItemSubtitle: {
-    fontSize: '11px',
-    color: '#64748b',
+  itemSubtitle: {
+    fontSize: '11.5px',
+    fontWeight: '400',
+    color: '#475569',
     display: 'block',
     marginTop: '2px',
-    lineHeight: '1.35',
+    lineHeight: '1.4',
     whiteSpace: 'nowrap',
     overflow: 'hidden',
     textOverflow: 'ellipsis'
   },
-  galleryBadgeActive: {
-    fontSize: '9.5px',
-    fontWeight: '800',
-    color: '#15803d',
-    backgroundColor: '#f0fdf4',
-    border: '1px solid #bbf7d0',
-    padding: '2px 7px',
-    borderRadius: '12px',
-    letterSpacing: '0.4px',
-    flexShrink: 0
+  itemArrow: {
+    color: '#94a3b8',
+    opacity: 0,
+    transition: 'all 0.18s ease',
+    flexShrink: 0,
+    display: 'inline-flex',
+    alignItems: 'center'
   },
-  galleryBadgeSoon: {
+  badgeSoon: {
     fontSize: '9px',
     fontWeight: '800',
     color: '#b45309',
@@ -1232,48 +1887,47 @@ const styles = {
     border: '1px solid #fde68a',
     padding: '2px 7px',
     borderRadius: '12px',
-    letterSpacing: '0.4px',
+    letterSpacing: '0.05em',
     flexShrink: 0
   },
-  galleryItemArrow: {
-    color: '#94a3b8',
-    fontSize: '14px',
-    fontWeight: '700',
-    opacity: 0,
-    transition: 'all 0.18s ease',
-    flexShrink: 0
-  },
-  
-  navLinkOpenTab: {
-    color: '#E30613',
-    padding: '6px 12px',
-    textDecoration: 'none',
+  badgeActive: {
+    fontSize: '9px',
     fontWeight: '800',
-    fontSize: '12px',
-    letterSpacing: '0.3px',
-    border: '1px solid transparent',
-    display: 'inline-flex',
-    alignItems: 'center'
+    color: '#b91c1c',
+    backgroundColor: '#fef2f2',
+    border: '1px solid #fecaca',
+    padding: '2px 7px',
+    borderRadius: '12px',
+    letterSpacing: '0.05em',
+    fontVariantNumeric: 'tabular-nums',
+    flexShrink: 0
   },
-  closeIcon: {
-    color: '#E30613',
-    fontWeight: '900',
-    fontSize: '14px',
-    lineHeight: 1
+  badgeGreen: {
+    fontSize: '9px',
+    fontWeight: '800',
+    color: '#15803d',
+    backgroundColor: '#f0fdf4',
+    border: '1px solid #bbf7d0',
+    padding: '2px 7px',
+    borderRadius: '12px',
+    letterSpacing: '0.05em',
+    flexShrink: 0
   },
 
+  /* SEARCH AUTOCOMPLETE */
   suggestionDropdown: {
     position: 'absolute',
     top: '100%',
     right: 0,
     marginTop: '6px',
-    width: '280px',
-    backgroundColor: '#0a0a0a',
-    border: '1px solid #222222',
-    borderRadius: '4px',
-    boxShadow: '0 10px 25px rgba(0,0,0,0.5)',
+    width: '290px',
+    backgroundColor: '#ffffff',
+    border: '1px solid #e2e8f0',
+    borderTop: '3px solid #E30613',
+    borderRadius: '6px',
+    boxShadow: '0 16px 36px rgba(15, 23, 42, 0.2)',
     zIndex: 11000,
-    maxHeight: '320px',
+    maxHeight: '340px',
     overflowY: 'auto'
   },
   suggestionItem: {
@@ -1281,16 +1935,17 @@ const styles = {
     alignItems: 'center',
     gap: '12px',
     padding: '10px 14px',
-    borderBottom: '1px solid #1a1a1a',
+    borderBottom: '1px solid #f1f5f9',
     cursor: 'pointer',
     textAlign: 'left',
-    backgroundColor: 'transparent'
+    backgroundColor: '#ffffff'
   },
   suggestionImg: {
     width: '36px',
     height: '36px',
     objectFit: 'contain',
-    backgroundColor: '#111111',
+    backgroundColor: '#f8fafc',
+    border: '1px solid #e2e8f0',
     borderRadius: '4px',
     padding: '2px'
   },
@@ -1300,23 +1955,24 @@ const styles = {
     textAlign: 'left'
   },
   suggestionName: {
-    fontSize: '12px',
+    fontSize: '12.5px',
     fontWeight: '700',
-    color: '#ffffff'
+    color: '#0f172a',
+    transition: 'color 0.16s ease'
   },
   suggestionCat: {
-    fontSize: '10px',
+    fontSize: '10.5px',
     color: '#E30613',
     fontWeight: '600',
     margin: '2px 0 0 0'
   },
 
-  /* CASCADING MULTI-LEVEL DROPDOWN (PROGRESSIVE RIGHTWARD EXPANSION) */
+  /* CASCADING 3-STAGE PRODUCT DROPDOWN */
   cascadingDropdown: {
     position: 'absolute',
     top: '100%',
     left: 0,
-    paddingTop: '8px',
+    paddingTop: '10px',
     display: 'flex',
     flexDirection: 'row',
     alignItems: 'flex-start',
@@ -1324,50 +1980,64 @@ const styles = {
     textAlign: 'left'
   },
   panelHeader: {
-    padding: '11px 16px 8px',
-    fontSize: '11px',
+    padding: '10px 16px 8px',
+    fontSize: '10px',
     fontWeight: '800',
-    letterSpacing: '0.5px',
-    color: '#8da2b5',
+    letterSpacing: '0.09em',
+    color: '#64748b',
     textTransform: 'uppercase',
     borderBottom: '1px solid #f1f5f9'
   },
   dropdownCol1: {
-    width: '200px',
+    width: '225px',
     backgroundColor: '#ffffff',
     border: '1px solid #e2e8f0',
-    borderRadius: '6px',
-    boxShadow: '0 15px 35px rgba(0, 0, 0, 0.15)',
+    borderTop: '3px solid #E30613',
+    borderRadius: '8px',
+    boxShadow: '0 20px 44px -6px rgba(15, 23, 42, 0.18)',
     display: 'flex',
     flexDirection: 'column',
     overflowY: 'auto',
-    maxHeight: '440px',
-    order: 1 // Base panel on the left
+    maxHeight: '460px',
+    order: 1
   },
   catItem: {
-    padding: '11px 16px',
+    padding: '9px 14px',
     display: 'flex',
-    justifyContent: 'space-between',
     alignItems: 'center',
+    gap: '10px',
     fontSize: '13px',
     fontWeight: '600',
     borderBottom: '1px solid #f8fafc',
     cursor: 'pointer',
     userSelect: 'none'
   },
+  catIconWrap: {
+    width: '26px',
+    height: '26px',
+    borderRadius: '5px',
+    backgroundColor: '#f8fafc',
+    border: '1px solid #e2e8f0',
+    color: '#0f172a',
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
+    transition: 'all 0.16s ease'
+  },
   dropdownCol2Flyout: {
-    width: '240px',
+    width: '250px',
     backgroundColor: '#ffffff',
     border: '1px solid #e2e8f0',
-    borderRadius: '6px',
-    boxShadow: '0 15px 35px rgba(0, 0, 0, 0.15)',
+    borderTop: '3px solid #0f172a',
+    borderRadius: '8px',
+    boxShadow: '0 20px 44px -6px rgba(15, 23, 42, 0.18)',
     display: 'flex',
     flexDirection: 'column',
     overflow: 'hidden',
-    maxHeight: '440px',
-    marginLeft: '6px',
-    marginRight: 0,
-    order: 2 // Appears to the RIGHT of Col 1
+    maxHeight: '460px',
+    marginLeft: '8px',
+    order: 2
   },
   scrollableContent: {
     flex: 1,
@@ -1387,15 +2057,15 @@ const styles = {
     width: '360px',
     backgroundColor: '#ffffff',
     border: '1px solid #e2e8f0',
-    borderRadius: '6px',
-    boxShadow: '0 15px 35px rgba(0, 0, 0, 0.15)',
+    borderTop: '3px solid #E30613',
+    borderRadius: '8px',
+    boxShadow: '0 20px 44px -6px rgba(15, 23, 42, 0.18)',
     display: 'flex',
     flexDirection: 'column',
     overflow: 'hidden',
-    maxHeight: '440px',
-    marginLeft: '6px',
-    marginRight: 0,
-    order: 3 // Appears to the RIGHT of Col 2
+    maxHeight: '460px',
+    marginLeft: '8px',
+    order: 3
   },
   productPanelHeader: {
     padding: '11px 16px',
@@ -1403,16 +2073,16 @@ const styles = {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: '#fafafa'
+    backgroundColor: '#f8fafc'
   },
   productPanelTitle: {
     fontSize: '13px',
-    fontWeight: '800',
+    fontWeight: '700',
     color: '#0f172a'
   },
   productPanelSubtitle: {
-    fontSize: '10.5px',
-    color: '#64748b',
+    fontSize: '11px',
+    color: '#475569',
     marginTop: '1px'
   },
   viewAllSeriesLink: {
@@ -1476,8 +2146,8 @@ const styles = {
   productCardBadge: {
     fontSize: '10px',
     fontWeight: '600',
-    color: '#E30613',
-    backgroundColor: '#fff1f2',
+    color: '#b91c1c',
+    backgroundColor: '#fef2f2',
     padding: '2px 8px',
     borderRadius: '4px',
     alignSelf: 'flex-start',

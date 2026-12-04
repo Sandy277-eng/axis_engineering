@@ -91,7 +91,9 @@ export default function HomePage() {
   const [fixtureZoom, setFixtureZoom] = useState({ scale: 1, x: 50, y: 50 });
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (!window.location.hash) {
+      window.scrollTo(0, 0);
+    }
 
     // Context for scroll-triggered animations
     const ctx = gsap.context(() => {
@@ -547,121 +549,52 @@ export default function HomePage() {
             fill: #ffffff;
           }
 
-          /* Premium Hover Red Cover Transition for Cards */
+          /* Clean Elevation Hover Transition for Cards (No Red Cover Fill) */
           .supply-card, .choose-card, .specialty-item {
             position: relative !important;
             overflow: hidden !important;
             background-color: #f8fafc !important;
             border: 2px solid #e2e8f0 !important;
-            transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
-                        box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
-                        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
-            z-index: 1 !important;
-          }
-
-          .supply-card::before, .choose-card::before, .specialty-item::before {
-            content: '' !important;
-            position: absolute !important;
-            left: 0 !important;
-            bottom: 0 !important;
-            width: 100% !important;
-            height: 0% !important;
-            background-color: #E30613 !important;
-            transition: height 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
-            z-index: 0 !important;
-          }
-
-          .supply-card:hover::before, .choose-card:hover::before, .specialty-item:hover::before {
-            height: 100% !important;
-          }
-
-          .supply-card > *, .choose-card > *, .specialty-item > * {
-            position: relative !important;
+            transition: border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                        box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
             z-index: 1 !important;
           }
 
           /* Default text & static accent colors for Supply Cards */
           .supply-card .supplyCardNum {
             color: #E30613 !important;
-            transition: color 0.4s ease;
           }
           .supply-card h4 {
             color: #0f172a !important;
-            transition: color 0.4s ease;
           }
           .supply-card p {
             color: #475569 !important;
-            transition: color 0.4s ease;
           }
           .supply-card span {
             color: #E30613 !important;
-            transition: color 0.4s ease;
           }
 
           /* Hover state for Supply Cards */
           .supply-card:hover {
-            border-color: #E30613 !important;
-            transform: translateY(-8px) scale(1.02) !important;
-            box-shadow: 0 20px 40px rgba(227, 6, 19, 0.25) !important;
-          }
-          .supply-card:hover span,
-          .supply-card:hover h4,
-          .supply-card:hover p {
-            color: #ffffff !important;
-          }
-          .supply-card:hover .supply-icon-circle {
-            background-color: #000000 !important;
-            border-color: #000000 !important;
-          }
-          .supply-card:hover .supply-card-img-box {
-            background-color: #ffffff !important;
-            border-color: #ffffff !important;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
-          }
-          .supply-card:hover svg {
-            stroke: #ffffff !important;
-          }
-          .supply-card:hover svg * {
-            stroke: #ffffff !important;
-          }
-          .supply-card:hover svg [fill="#E30613"] {
-            fill: #ffffff !important;
+            border-color: #cbd5e1 !important;
+            transform: translateY(-6px) !important;
+            box-shadow: 0 16px 36px rgba(15, 23, 42, 0.1) !important;
           }
 
           /* Default text & static accent colors for Specialties items */
           .specialty-item span {
             color: #1e293b !important;
-            transition: color 0.4s ease;
           }
           .specialty-item svg {
             stroke: #E30613 !important;
-            transition: stroke 0.4s ease;
-          }
-          .specialtyIconWrapper, .choose-icon-circle, .supply-icon-circle {
-            transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
           }
 
           /* Hover state for Specialties items */
           .specialty-item:hover {
-            border-color: #E30613 !important;
-            transform: translateY(-6px) scale(1.02) !important;
-            box-shadow: 0 15px 30px rgba(227, 6, 19, 0.2) !important;
-          }
-          .specialty-item:hover span {
-            color: #ffffff !important;
-          }
-          .specialty-item:hover .specialtyIconWrapper {
-            background-color: #000000 !important;
-            border-color: #000000 !important;
-          }
-          .specialty-item:hover svg {
-            stroke: #ffffff !important;
-          }
-          .specialty-item:hover svg * {
-            stroke: #ffffff !important;
-          }
-          .specialty-item:hover svg [fill="#E30613"] {
-            fill: #ffffff !important;
+            border-color: #cbd5e1 !important;
+            transform: translateY(-4px) !important;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08) !important;
           }
 
           /* Default text & static top-border colors for Choose Cards */
@@ -670,50 +603,22 @@ export default function HomePage() {
           }
           .choose-card h4 {
             color: #0f172a !important;
-            transition: color 0.4s ease;
           }
           .choose-card p {
             color: #475569 !important;
-            transition: color 0.4s ease;
           }
 
           /* Hover state for Choose Cards */
           .choose-card:hover {
-            border-color: #E30613 !important;
+            border-color: #cbd5e1 !important;
             border-top-color: #E30613 !important;
-            transform: translateY(-8px) scale(1.02) !important;
-            box-shadow: 0 20px 40px rgba(227, 6, 19, 0.25) !important;
-          }
-          .choose-card:hover h4,
-          .choose-card:hover p {
-            color: #ffffff !important;
-          }
-          .choose-card:hover .choose-icon-circle {
-            background-color: #000000 !important;
-            border-color: #000000 !important;
-          }
-          .choose-card:hover svg {
-            stroke: #ffffff !important;
-          }
-          .choose-card:hover svg * {
-            stroke: #ffffff !important;
+            transform: translateY(-6px) !important;
+            box-shadow: 0 16px 36px rgba(15, 23, 42, 0.1) !important;
           }
           
-          /* Connecting Line Hover Animation */
-          .section-box:hover .choose-grid-line {
-            background-color: rgba(227, 6, 19, 0.6) !important;
-            transform: scaleY(1.5);
-          }
-          .choose-card:hover ~ .choose-grid-line {
-            background-color: rgba(227, 6, 19, 0.8) !important;
-          }
-          
-          .section-box:hover .specialty-grid-line {
-            background-color: rgba(227, 6, 19, 0.6) !important;
-            transform: scaleY(1.5);
-          }
-          .specialty-item:hover ~ .specialty-grid-line {
-            background-color: rgba(227, 6, 19, 0.8) !important;
+          /* Connecting Line */
+          .choose-grid-line, .specialty-grid-line {
+            transition: background-color 0.3s ease;
           }
 
           /* Continuous Sliding Marquee from Left to Right */
@@ -751,8 +656,8 @@ export default function HomePage() {
           }
           .partner-logo-box:hover {
             transform: translateY(-4px);
-            border-color: #E30613;
-            box-shadow: 0 10px 24px rgba(227, 6, 19, 0.15);
+            border-color: #cbd5e1;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
           }
           .partner-logo-img {
             max-height: 48px;
@@ -780,45 +685,13 @@ export default function HomePage() {
             position: relative;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
             box-sizing: border-box;
-            transition: all 0.35s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
           }
           .practice-horizontal-card:hover {
             transform: translateY(-6px);
-            border-color: #E30613;
-            box-shadow: 0 16px 36px rgba(227, 6, 19, 0.14);
-          }
-          .practice-horizontal-card::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            width: 100%;
-            height: 0%;
-            background-color: #E30613;
-            transition: height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            z-index: 0;
-            border-radius: 0 0 6px 6px;
-          }
-          .practice-horizontal-card:hover::before {
-            height: 100%;
-          }
-          .practice-horizontal-card > * {
-            position: relative;
-            z-index: 1;
-          }
-          .practice-horizontal-card:hover h4,
-          .practice-horizontal-card:hover p {
-            color: #ffffff !important;
-          }
-          .practice-horizontal-card:hover .practice-icon-circle-big {
-            background-color: #000000 !important;
-            border-color: #000000 !important;
-          }
-          .practice-horizontal-card:hover svg {
-            stroke: #ffffff !important;
-          }
-          .practice-horizontal-card:hover svg * {
-            stroke: #ffffff !important;
+            border-color: #cbd5e1;
+            border-top-color: #E30613;
+            box-shadow: 0 16px 36px rgba(15, 23, 42, 0.1);
           }
         `}
       </style>
@@ -890,7 +763,7 @@ export default function HomePage() {
 
       {/* 2. THREE-CARD SECTION: DETRON, FIXTURES, AND SERVICE GALLERY */}
       <div style={styles.scrollWrapperClip}>
-        <section ref={cardsContainerRef} style={styles.categorySection}>
+        <section id="home-highlights" ref={cardsContainerRef} style={{ ...styles.categorySection, scrollMarginTop: "110px" }}>
           {/* DETRON PRODUCT CARD */}
           <Link
             to="/products/detron"
@@ -981,7 +854,7 @@ export default function HomePage() {
 
       {/* ABOUT / OUR PRODUCTS INTRO SECTION */}
       <div style={styles.aboutWrapperClip}>
-        <section ref={aboutContainerRef} style={styles.aboutSectionBordered} className="section-box">
+        <section id="home-about" ref={aboutContainerRef} style={{ ...styles.aboutSectionBordered, scrollMarginTop: "110px" }} className="section-box">
           {/* 1. SLIDING BACKGROUND INDUSTRY IMAGE (BOTTOM LAYER) */}
           <div ref={aboutBgImageRef} style={styles.aboutBgWrapper}>
             <img
@@ -1049,7 +922,7 @@ export default function HomePage() {
 
       {/* 4. WHAT WE SUPPLY */}
       <div style={styles.sectionWrapperClip}>
-        <section ref={supplySectionRef} style={styles.sectionBoxCard} className="section-box">
+        <section id="home-supply" ref={supplySectionRef} style={{ ...styles.sectionBoxCard, scrollMarginTop: "110px" }} className="section-box">
           <div style={styles.sectionHeader}>
             <span style={styles.panelBadge}>OUR SOLUTIONS</span>
             <div style={styles.badgeLineCentered} />
@@ -1205,7 +1078,7 @@ export default function HomePage() {
 
       {/* 5. ENGINEERING SPECIALTIES */}
       <div style={styles.sectionWrapperClip}>
-        <section ref={specialtiesRef} style={styles.sectionBoxCard} className="section-box">
+        <section id="home-specialties" ref={specialtiesRef} style={{ ...styles.sectionBoxCard, scrollMarginTop: "110px" }} className="section-box">
           <div style={styles.sectionHeader}>
             <span style={styles.panelBadge}>OUR STRENGTH</span>
             <div style={styles.badgeLineCentered} />
@@ -1288,7 +1161,7 @@ export default function HomePage() {
 
       {/* 6. WHY MANUFACTURERS CHOOSE AXIS */}
       <div style={styles.sectionWrapperClip}>
-        <section ref={whyChooseUsRef} style={styles.sectionBoxCard} className="section-box">
+        <section id="home-advantage" ref={whyChooseUsRef} style={{ ...styles.sectionBoxCard, scrollMarginTop: "110px" }} className="section-box">
           {/* BACKGROUND ANIMATION VIDEO INSIDE SECTION */}
           <video
             src="/videos/detron_home_page_animation03.mp4"
@@ -1384,7 +1257,7 @@ export default function HomePage() {
 
       {/* 7. QUALITY STANDARDS (UP SECTION) */}
       <div style={styles.sectionWrapperClip}>
-        <section style={styles.sectionBoxCard} className="section-box">
+        <section id="home-quality" style={{ ...styles.sectionBoxCard, scrollMarginTop: "110px" }} className="section-box">
           <div style={styles.sectionHeader}>
             <div style={styles.badgeContainerCentered}>
               <div style={styles.badgeLineHorizontal} />
@@ -1470,7 +1343,7 @@ export default function HomePage() {
 
       {/* 8. TRUSTED MACHINE TOOL BUILDERS (DOWN SECTION) */}
       <div style={styles.sectionWrapperClip}>
-        <section style={styles.sectionBoxCard} className="section-box">
+        <section id="home-partners" style={{ ...styles.sectionBoxCard, scrollMarginTop: "110px" }} className="section-box">
           <div style={styles.sectionHeader}>
             <div style={styles.badgeContainerCentered}>
               <div style={styles.badgeLineHorizontal} />

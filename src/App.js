@@ -33,31 +33,68 @@ import NotFoundPage from './pages/NotFoundPage';
 import ServerErrorPage from './pages/ServerErrorPage';
 import TimeoutPage from './pages/TimeoutPage';
 
+function scrollPageToTop() {
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+}
+
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const navType = useNavigationType();
 
   useEffect(() => {
-    if (navType !== 'POP') {
-      window.scrollTo(0, 0);
+    if (hash) {
+      const targetId = hash.slice(1);
+      const tryScroll = () => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return true;
+        }
+        return false;
+      };
+      if (!tryScroll()) {
+        const t = setTimeout(tryScroll, 260);
+        return () => clearTimeout(t);
+      }
+      return undefined;
     }
-  }, [pathname, navType]);
+
+    if (navType !== 'POP') {
+      scrollPageToTop();
+    }
+  }, [pathname, hash, navType]);
 
   return null;
 }
 
 function App() {
   const [showSplash, setShowSplash] = useState(true);
+  const [splashKey, setSplashKey] = useState(0);
 
   const handleSplashComplete = () => {
     setShowSplash(false);
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    scrollPageToTop();
+    requestAnimationFrame(() => {
+      scrollPageToTop();
+    });
   };
+
+  useEffect(() => {
+    const handleShowSplash = () => {
+      scrollPageToTop();
+      setSplashKey((prev) => prev + 1);
+      setShowSplash(true);
+    };
+    window.addEventListener('showAxisSplash', handleShowSplash);
+    return () => window.removeEventListener('showAxisSplash', handleShowSplash);
+  }, []);
 
   return (
     <ErrorBoundary>
       <BrowserRouter>
-        {showSplash && <IntroSplash onComplete={handleSplashComplete} />}
+        {showSplash && <IntroSplash key={splashKey} onComplete={handleSplashComplete} />}
         <ScrollToTop />
         <OfflineNotifier />
         <AxisChatbot />

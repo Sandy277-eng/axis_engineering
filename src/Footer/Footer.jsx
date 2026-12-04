@@ -207,6 +207,11 @@ export default function Footer({ style = {}, borderTop } = {}) {
                 <Link
                   key={idx}
                   to={link.path}
+                  onClick={() => {
+                    if (link.path === '/') {
+                      window.dispatchEvent(new CustomEvent('showAxisSplash'));
+                    }
+                  }}
                   style={{
                     display: 'flex',
                     alignItems: 'center',

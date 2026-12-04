@@ -84,25 +84,10 @@ export default function RcxSeries() {
           transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
           width: 100%;
         }
-        .rcx-card::after {
-          content: "";
-          position: absolute;
-          bottom: 0;
-          left: 0;
-          right: 0;
-          height: 0%;
-          width: 100%;
-          background: linear-gradient(180deg, #E30613 0%, #a8000a 100%);
-          transition: height 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
-          z-index: 1;
-        }
         .rcx-card:hover {
           transform: translateY(-8px);
-          box-shadow: 0 20px 40px rgba(227, 6, 19, 0.28);
-          border-color: #E30613;
-        }
-        .rcx-card:hover::after {
-          height: 100%;
+          box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
+          border-color: #cbd5e1;
         }
         .rcx-card-img-wrapper {
           position: relative;
@@ -230,49 +215,6 @@ export default function RcxSeries() {
           border-color: #94a3b8;
           color: #0f172a;
         }
-        .rcx-card:hover .rcx-card-title {
-          color: #ffffff;
-        }
-        .rcx-card:hover .rcx-group-tag {
-          color: #ffffff !important;
-        }
-        .rcx-card:hover .rcx-card-badge {
-          color: #ffffff;
-          background: rgba(0, 0, 0, 0.25);
-          border-color: rgba(255, 255, 255, 0.4);
-        }
-        .rcx-card:hover .rcx-card-desc {
-          color: #ffffff;
-        }
-        .rcx-card:hover .rcx-card-specs {
-          border-color: rgba(255, 255, 255, 0.25);
-        }
-        .rcx-card:hover .rcx-spec-key {
-          color: rgba(255, 255, 255, 0.85);
-        }
-        .rcx-card:hover .rcx-spec-val {
-          color: #ffffff;
-        }
-        .rcx-card:hover .rcx-btn-view {
-          background: #ffffff;
-          color: #E30613;
-          border-color: #ffffff;
-          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-        }
-        .rcx-card:hover .rcx-btn-view:hover {
-          background: #f1f5f9;
-          color: #b9050f;
-          border-color: #f1f5f9;
-        }
-        .rcx-card:hover .rcx-btn-video {
-          color: #ffffff;
-          border-color: rgba(255, 255, 255, 0.6);
-          background: rgba(0, 0, 0, 0.2);
-        }
-        .rcx-card:hover .rcx-btn-video:hover {
-          background: rgba(0, 0, 0, 0.4);
-          border-color: #ffffff;
-        }
         .rcx-group-tag {
           font-size: 11px;
           font-weight: 800;
@@ -295,8 +237,8 @@ export default function RcxSeries() {
         }
         .rcx-related-card:hover {
           transform: translateY(-4px);
-          border-color: #E30613;
-          box-shadow: 0 12px 24px rgba(227, 6, 19, 0.15);
+          border-color: #cbd5e1;
+          box-shadow: 0 12px 24px rgba(15, 23, 42, 0.1);
         }
         .rcx-related-img {
           height: 140px;
@@ -315,7 +257,7 @@ export default function RcxSeries() {
           border-top: 1px solid #f1f5f9;
         }
         .rcx-related-card:hover .rcx-related-title {
-          color: #E30613;
+          color: #0f172a;
         }
       `}</style>
 
