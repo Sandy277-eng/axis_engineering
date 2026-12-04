@@ -1326,113 +1326,17 @@ export default function Header({ activePage, scrollToProducts }) {
             )}
           </div>
 
-          {/* 3. DISCOVER AXIS (NO DROPDOWN) */}
-          <button
-            type="button"
+          {/* 3. DISCOVER DETRON (NO DROPDOWN — Direct route to /products/detron) */}
+          <Link
+            to="/products/detron"
             className="axis-nav-trigger"
             onMouseEnter={handleCloseImmediately}
-            onClick={(e) => {
-              handleCloseImmediately();
-              if (activePage === 'home' && scrollToProducts) {
-                scrollToProducts(e);
-              } else {
-                navigate('/#home-highlights');
-              }
-            }}
+            onClick={() => handleCloseImmediately()}
           >
-            <span>DISCOVER AXIS</span>
-          </button>
+            <span>DISCOVER DETRON</span>
+          </Link>
 
-          {/* 4. GALLERY DROPDOWN PANEL */}
-          <div
-            style={styles.navPanelWrap}
-            onMouseEnter={() => handleOpenPanel('gallery')}
-            onMouseLeave={handleScheduleClose}
-          >
-            <Link
-              to="/gallery/service-gallery"
-              className={`axis-nav-trigger ${openMenu === 'gallery' ? 'open' : ''} ${isGalleryActive ? 'active' : ''}`}
-              onClick={() => handleCloseImmediately()}
-            >
-              <span>GALLERY</span>
-              <HeaderSvgIcon
-                name="chevronDown"
-                size={10}
-                strokeWidth={2.4}
-                style={{
-                  transition: 'transform 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
-                  transform: openMenu === 'gallery' ? 'rotate(180deg)' : 'rotate(0deg)'
-                }}
-              />
-            </Link>
-
-            {openMenu === 'gallery' && (
-              <div style={styles.dropdownCenterAnchored} className="axis-panel-reveal">
-                <div style={styles.dropdownCardWide}>
-                  <div style={styles.dropdownEyebrow}>GALLERY &amp; TECHNICAL EVENTS</div>
-
-                  <Link
-                    to="/gallery/service-gallery"
-                    className="axis-drop-item"
-                    onClick={handleCloseImmediately}
-                  >
-                    <div className="axis-drop-icon-box" style={styles.itemIconBox}>
-                      <HeaderSvgIcon name="image" size={17} />
-                    </div>
-                    <div style={styles.itemTextWrap}>
-                      <span className="axis-drop-title" style={styles.itemTitle}>Service Gallery</span>
-                      <span style={styles.itemSubtitle}>Workshop Overhaul &amp; Metrology Records</span>
-                    </div>
-                    <span className="axis-drop-arrow" style={styles.itemArrow}>
-                      <HeaderSvgIcon name="chevronRight" size={14} strokeWidth={2.2} />
-                    </span>
-                  </Link>
-
-                  <Link
-                    to="/gallery/technical-seminar"
-                    className="axis-drop-item"
-                    onClick={handleCloseImmediately}
-                  >
-                    <div className="axis-drop-icon-box" style={styles.itemIconBox}>
-                      <HeaderSvgIcon name="presentation" size={17} />
-                    </div>
-                    <div style={styles.itemTextWrap}>
-                      <div style={styles.itemTitleRow}>
-                        <span className="axis-drop-title" style={styles.itemTitle}>Technical Seminar</span>
-                        <span style={styles.badgeSoon}>COMING SOON</span>
-                      </div>
-                      <span style={styles.itemSubtitle}>Engineering Masterclasses &amp; Integration</span>
-                    </div>
-                    <span className="axis-drop-arrow" style={styles.itemArrow}>
-                      <HeaderSvgIcon name="chevronRight" size={14} strokeWidth={2.2} />
-                    </span>
-                  </Link>
-
-                  <Link
-                    to="/gallery/exhibitions"
-                    className="axis-drop-item"
-                    onClick={handleCloseImmediately}
-                  >
-                    <div className="axis-drop-icon-box" style={styles.itemIconBox}>
-                      <HeaderSvgIcon name="award" size={17} />
-                    </div>
-                    <div style={styles.itemTextWrap}>
-                      <div style={styles.itemTitleRow}>
-                        <span className="axis-drop-title" style={styles.itemTitle}>Exhibitions</span>
-                        <span style={styles.badgeSoon}>COMING SOON</span>
-                      </div>
-                      <span style={styles.itemSubtitle}>IMTEX, Engimach &amp; Machine Tool Expos</span>
-                    </div>
-                    <span className="axis-drop-arrow" style={styles.itemArrow}>
-                      <HeaderSvgIcon name="chevronRight" size={14} strokeWidth={2.2} />
-                    </span>
-                  </Link>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* 5. PRODUCT RANGE PANEL WITH 3-STAGE CASCADING DROPDOWN */}
+          {/* 4. PRODUCT RANGE / DETRON PRODUCTS PANEL WITH 3-STAGE CASCADING DROPDOWN */}
           <div
             ref={megaMenuParentRef}
             style={styles.navPanelWrap}
@@ -1588,6 +1492,95 @@ export default function Header({ activePage, scrollToProducts }) {
                     </div>
                   </div>
                 )}
+              </div>
+            )}
+          </div>
+
+          {/* 5. GALLERY DROPDOWN PANEL */}
+          <div
+            style={styles.navPanelWrap}
+            onMouseEnter={() => handleOpenPanel('gallery')}
+            onMouseLeave={handleScheduleClose}
+          >
+            <Link
+              to="/gallery/service-gallery"
+              className={`axis-nav-trigger ${openMenu === 'gallery' ? 'open' : ''} ${isGalleryActive ? 'active' : ''}`}
+              onClick={() => handleCloseImmediately()}
+            >
+              <span>GALLERY</span>
+              <HeaderSvgIcon
+                name="chevronDown"
+                size={10}
+                strokeWidth={2.4}
+                style={{
+                  transition: 'transform 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
+                  transform: openMenu === 'gallery' ? 'rotate(180deg)' : 'rotate(0deg)'
+                }}
+              />
+            </Link>
+
+            {openMenu === 'gallery' && (
+              <div style={styles.dropdownCenterAnchored} className="axis-panel-reveal">
+                <div style={styles.dropdownCardWide}>
+                  <div style={styles.dropdownEyebrow}>GALLERY &amp; TECHNICAL EVENTS</div>
+
+                  <Link
+                    to="/gallery/service-gallery"
+                    className="axis-drop-item"
+                    onClick={handleCloseImmediately}
+                  >
+                    <div className="axis-drop-icon-box" style={styles.itemIconBox}>
+                      <HeaderSvgIcon name="image" size={17} />
+                    </div>
+                    <div style={styles.itemTextWrap}>
+                      <span className="axis-drop-title" style={styles.itemTitle}>Service Gallery</span>
+                      <span style={styles.itemSubtitle}>Workshop Overhaul &amp; Metrology Records</span>
+                    </div>
+                    <span className="axis-drop-arrow" style={styles.itemArrow}>
+                      <HeaderSvgIcon name="chevronRight" size={14} strokeWidth={2.2} />
+                    </span>
+                  </Link>
+
+                  <Link
+                    to="/gallery/technical-seminar"
+                    className="axis-drop-item"
+                    onClick={handleCloseImmediately}
+                  >
+                    <div className="axis-drop-icon-box" style={styles.itemIconBox}>
+                      <HeaderSvgIcon name="presentation" size={17} />
+                    </div>
+                    <div style={styles.itemTextWrap}>
+                      <div style={styles.itemTitleRow}>
+                        <span className="axis-drop-title" style={styles.itemTitle}>Technical Seminar</span>
+                        <span style={styles.badgeSoon}>COMING SOON</span>
+                      </div>
+                      <span style={styles.itemSubtitle}>Engineering Masterclasses &amp; Integration</span>
+                    </div>
+                    <span className="axis-drop-arrow" style={styles.itemArrow}>
+                      <HeaderSvgIcon name="chevronRight" size={14} strokeWidth={2.2} />
+                    </span>
+                  </Link>
+
+                  <Link
+                    to="/gallery/exhibitions"
+                    className="axis-drop-item"
+                    onClick={handleCloseImmediately}
+                  >
+                    <div className="axis-drop-icon-box" style={styles.itemIconBox}>
+                      <HeaderSvgIcon name="award" size={17} />
+                    </div>
+                    <div style={styles.itemTextWrap}>
+                      <div style={styles.itemTitleRow}>
+                        <span className="axis-drop-title" style={styles.itemTitle}>Exhibitions</span>
+                        <span style={styles.badgeSoon}>COMING SOON</span>
+                      </div>
+                      <span style={styles.itemSubtitle}>IMTEX, Engimach &amp; Machine Tool Expos</span>
+                    </div>
+                    <span className="axis-drop-arrow" style={styles.itemArrow}>
+                      <HeaderSvgIcon name="chevronRight" size={14} strokeWidth={2.2} />
+                    </span>
+                  </Link>
+                </div>
               </div>
             )}
           </div>
