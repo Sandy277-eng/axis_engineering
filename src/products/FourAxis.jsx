@@ -327,7 +327,7 @@ export default function FourAxis() {
       <section style={{ backgroundColor: '#ffffff', padding: '48px 24px', borderBottom: '1px solid #e2e8f0' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto', textAlign: 'left' }}>
           <span style={{ fontSize: '12px', fontWeight: '900', color: '#E30613', letterSpacing: '2px', textTransform: 'uppercase' }}>
-            AXIS ENGINEERING & DETRON PARTNERSHIP
+            AXIS ENGINEERING — AUTHORIZED DETRON DEALER
           </span>
           <h2 style={{ fontSize: '28px', fontWeight: '900', color: '#0f172a', margin: '8px 0 20px 0', lineHeight: '1.3' }}>
             Elevating Machining Performance: detron 4-Axis Rotary Tables by Axis Engineering
@@ -702,7 +702,7 @@ const styles = {
   heroOverlay: {
     position: 'absolute',
     inset: 0,
-    backgroundColor: 'rgba(0, 0, 0, 0.65)'
+    backgroundImage: 'radial-gradient(ellipse 46% 62% at 73% 8%, rgba(195, 18, 32, 0.40) 0%, rgba(118, 10, 20, 0.20) 44%, transparent 76%), radial-gradient(ellipse 44% 55% at 12% 92%, rgba(155, 14, 26, 0.32) 0%, rgba(85, 8, 15, 0.14) 46%, transparent 76%), linear-gradient(180deg, rgba(8, 9, 12, 0.44) 0%, rgba(8, 9, 12, 0.60) 100%)'
   },
   heroContent: {
     position: 'relative',

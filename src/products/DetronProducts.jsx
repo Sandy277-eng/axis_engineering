@@ -329,6 +329,7 @@ export default function DetronProducts() {
       <section 
         style={{ 
           position: 'relative',
+          backgroundColor: '#08090c',
           backgroundImage: 'url(/images/detron.jpeg)',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
@@ -342,14 +343,14 @@ export default function DetronProducts() {
           style={{ 
             position: 'absolute', 
             inset: 0, 
-            background: 'linear-gradient(180deg, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.8) 100%)',
+            backgroundImage: 'radial-gradient(ellipse 46% 62% at 73% 8%, rgba(195, 18, 32, 0.42) 0%, rgba(118, 10, 20, 0.22) 44%, transparent 76%), radial-gradient(ellipse 44% 55% at 12% 92%, rgba(155, 14, 26, 0.34) 0%, rgba(85, 8, 15, 0.16) 46%, transparent 76%), linear-gradient(180deg, rgba(8, 9, 12, 0.46) 0%, rgba(8, 9, 12, 0.62) 100%)',
             zIndex: 1 
           }} 
         />
 
         <div style={{ position: 'relative', zIndex: 2, maxWidth: '1200px', margin: '0 auto' }}>
           <div style={{ display: 'inline-block', backgroundColor: 'rgba(255, 255, 255, 0.12)', color: '#ffffff', border: '1px solid rgba(255, 255, 255, 0.25)', fontSize: '11px', fontWeight: '800', letterSpacing: '1.5px', padding: '6px 16px', borderRadius: '20px', marginBottom: '16px', textTransform: 'uppercase', backdropFilter: 'blur(4px)' }}>
-            AXIS ENGINEERING & DETRON PARTNERSHIP
+            AXIS ENGINEERING — AUTHORIZED DETRON DEALER
           </div>
           <h1 style={{ fontSize: '38px', fontWeight: '900', color: '#ffffff', margin: '0 0 12px 0', letterSpacing: '-0.5px', textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}>
             DETRON <span style={{ color: '#E30613' }}>PRODUCTS RANGE</span>
@@ -579,13 +580,13 @@ export default function DetronProducts() {
       {/* APPRAISAL / BEST PRACTICES PANEL */}
       <section style={{ display: 'flex', flexWrap: 'wrap', width: '100%', minHeight: '280px', borderTop: '1px solid #e2e8f0' }}>
         {/* LEFT SIDE: ADVANCED APPLICATION TECHNOLOGY */}
-        <div style={{ position: 'relative', flex: '1 1 500px', minHeight: '280px', overflow: 'hidden', backgroundColor: '#0f172a' }}>
+        <div style={{ position: 'relative', flex: '1 1 500px', minHeight: '280px', overflow: 'hidden', backgroundColor: '#08090c' }}>
           <img
             src="/images/detron.jpeg"
             alt="Advanced Application Technology"
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(0.4)' }}
+            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.62 }}
           />
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(15,23,42,0.92) 0%, rgba(15,23,42,0.5) 100%)' }} />
+          <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(ellipse 46% 62% at 78% 12%, rgba(195, 18, 32, 0.36) 0%, rgba(118, 10, 20, 0.18) 45%, transparent 76%), linear-gradient(90deg, rgba(8, 9, 12, 0.84) 0%, rgba(8, 9, 12, 0.45) 100%)' }} />
           <div style={{ position: 'relative', zIndex: 5, padding: '40px 48px', textAlign: 'left', color: '#ffffff' }}>
             <h3 style={{ fontSize: '26px', fontWeight: '900', margin: '0 0 12px 0', lineHeight: '1.25', textShadow: '0 2px 8px rgba(0,0,0,0.8)' }}>
               Advanced Application<br />Technology
@@ -610,8 +611,8 @@ export default function DetronProducts() {
           </div>
         </div>
 
-        {/* RIGHT SIDE: PREMIUM MIDNIGHT BEST PRACTICES PANEL */}
-        <div style={{ position: 'relative', flex: '1 1 450px', minHeight: '280px', backgroundColor: '#0f172a', display: 'flex', alignItems: 'center', overflow: 'hidden', padding: '40px 48px', borderLeft: '1px solid #1e293b' }}>
+        {/* RIGHT SIDE: PREMIUM DARK OBSIDIAN & CRIMSON BEST PRACTICES PANEL */}
+        <div style={{ position: 'relative', flex: '1 1 450px', minHeight: '280px', backgroundColor: '#08090c', backgroundImage: 'radial-gradient(ellipse 50% 64% at 85% 15%, rgba(195, 18, 32, 0.34) 0%, rgba(118, 10, 20, 0.16) 45%, transparent 76%), linear-gradient(135deg, #0d0e12 0%, #07080b 65%)', display: 'flex', alignItems: 'center', overflow: 'hidden', padding: '40px 48px', borderLeft: '1px solid rgba(255,255,255,0.08)' }}>
           {/* WATERMARK TEXT */}
           <div style={{ position: 'absolute', right: '-20px', top: '50%', transform: 'translateY(-50%)', fontSize: '72px', fontWeight: '900', color: 'rgba(255,255,255,0.06)', whiteSpace: 'nowrap', letterSpacing: '2px', pointerEvents: 'none' }}>
             AXIS ENGINEERING

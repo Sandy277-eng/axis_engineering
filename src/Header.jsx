@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { PRODUCT_DATABASE } from './products/productData';
 
 // Crisp inline vector SVG icons — zero Unicode emojis
@@ -213,8 +213,9 @@ const CATEGORY_ICON_MAP = {
   'special-application': 'zap',
 };
 
-export default function Header({ activePage, scrollToProducts }) {
+export default function Header({ activePage }) {
   const navigate = useNavigate();
+  const location = useLocation();
   const [searchQuery, setSearchQuery] = useState('');
 
   // Unified dropdown panel state: 'about' | 'gallery' | 'products' | 'fixtures' | null
@@ -807,13 +808,13 @@ export default function Header({ activePage, scrollToProducts }) {
       subtitle: 'Established 2014 • Chennai & Coimbatore Hubs',
       to: '/about'
     },
-    {
-      id: 'detron-alliance',
-      icon: 'globe',
-      title: 'Detron Global Alliance',
-      subtitle: 'Sole Authorized Partner — Detron Taiwan',
-      to: '/about'
-    },
+    // {
+    //   id: 'detron-alliance',
+    //   icon: 'globe',
+    //   title: 'Detron Global Alliance',
+    //   subtitle: 'Sole Authorized Partner — Detron Taiwan',
+    //   to: '/about'
+    // },
     {
       id: 'core-tech',
       icon: 'cpu',
@@ -943,6 +944,8 @@ export default function Header({ activePage, scrollToProducts }) {
   const activeFixtureSub = FIXTURE_MENU_ITEMS.find(item => item.id === activeSubPanel && item.subItems);
 
   const isGalleryActive = ['services', 'gallery', 'seminar', 'exhibitions'].includes(activePage);
+  const isDiscoverDetronActive = location.pathname === '/products/detron' || location.pathname === '/products/detron/';
+  const isProductActive = activePage === 'detron' && !isDiscoverDetronActive;
 
   return (
     <div style={styles.fixedHeaderGroup} onMouseLeave={handleScheduleClose}>
@@ -976,6 +979,34 @@ export default function Header({ activePage, scrollToProducts }) {
             opacity: 1;
             transform: translateX(0);
           }
+        }
+        @keyframes axisPhoneLeftToRight {
+          0% {
+            transform: translateX(-50%);
+          }
+          100% {
+            transform: translateX(0%);
+          }
+        }
+        .axis-phone-ticker-viewport {
+          width: 175px;
+          max-width: 46vw;
+          overflow: hidden;
+          display: inline-flex;
+          align-items: center;
+          mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+          -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+        }
+        .axis-phone-ticker-track {
+          display: inline-flex;
+          align-items: center;
+          width: max-content;
+          white-space: nowrap;
+          will-change: transform;
+          animation: axisPhoneLeftToRight 12s linear infinite;
+        }
+        .axis-phone-ticker-viewport:hover .axis-phone-ticker-track {
+          animation-play-state: paused;
         }
         .axis-panel-reveal {
           animation: axisNavReveal 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -1150,9 +1181,20 @@ export default function Header({ activePage, scrollToProducts }) {
         <div style={styles.topBarLeft}>
           <span style={styles.contactItem}>
             <HeaderSvgIcon name="phone" size={12} color="#E30613" strokeWidth={2.2} style={{ marginRight: '6px' }} />
-            <strong style={{ fontVariantNumeric: 'tabular-nums', letterSpacing: '0.02em' }}>
-              +91 90032 24117 / +91 98849 12280 / +91 98946 96637
-            </strong>
+            <span className="axis-phone-ticker-viewport" aria-label="+91 90032 24117, +91 98849 12280, +91 98946 96637">
+              <span className="axis-phone-ticker-track">
+                {['+91 90032 24117', '+91 98946 96637', '+91 98849 12280'].map((num, idx) => (
+                  <strong key={`p1-${idx}`} style={styles.phoneTickerChunk}>
+                    {num}
+                  </strong>
+                ))}
+                {['+91 90032 24117', '+91 98946 96637', '+91 98849 12280'].map((num, idx) => (
+                  <strong key={`p2-${idx}`} style={styles.phoneTickerChunk} aria-hidden="true">
+                    {num}
+                  </strong>
+                ))}
+              </span>
+            </span>
           </span>
           <span style={styles.contactItem}>
             <HeaderSvgIcon name="globe" size={12} color="#94a3b8" strokeWidth={2} style={{ marginRight: '5px' }} />
@@ -1162,9 +1204,6 @@ export default function Header({ activePage, scrollToProducts }) {
           </span>
         </div>
         <div style={styles.topBarRight}>
-          <Link to="/about" style={styles.topAboutLink} onMouseEnter={handleCloseImmediately}>
-            ABOUT
-          </Link>
           <div style={{ position: 'relative' }} ref={dropdownRef}>
             <div style={styles.searchBox} onMouseEnter={handleCloseImmediately}>
               <input
@@ -1214,11 +1253,13 @@ export default function Header({ activePage, scrollToProducts }) {
       <header style={styles.mainHeader}>
         <div style={styles.dualLogoGroup} onMouseEnter={handleCloseImmediately}>
           <Link to="/" style={styles.logoLink}>
-            <img
-              src="/logo_axis/logo%20axis.jpg.jpeg"
-              alt="Axis Engineering Solutions Logo"
-              style={styles.logoImage}
-            />
+            <span style={styles.logoCropWrap}>
+              <img
+                src="/logo_axis/Axis%20Engineering%20Solutions%20Logo%20no%20bg.png"
+                alt="Axis Engineering Solutions Logo"
+                style={styles.logoImage}
+              />
+            </span>
           </Link>
           <div style={styles.logoDivider} />
           <Link to="/products/detron" style={styles.logoLink}>
@@ -1326,17 +1367,7 @@ export default function Header({ activePage, scrollToProducts }) {
             )}
           </div>
 
-          {/* 3. DISCOVER DETRON (NO DROPDOWN — Direct route to /products/detron) */}
-          <Link
-            to="/products/detron"
-            className="axis-nav-trigger"
-            onMouseEnter={handleCloseImmediately}
-            onClick={() => handleCloseImmediately()}
-          >
-            <span>DISCOVER DETRON</span>
-          </Link>
-
-          {/* 4. PRODUCT RANGE / DETRON PRODUCTS PANEL WITH 3-STAGE CASCADING DROPDOWN */}
+          {/* 3. PRODUCT PANEL WITH 3-STAGE CASCADING DROPDOWN */}
           <div
             ref={megaMenuParentRef}
             style={styles.navPanelWrap}
@@ -1344,11 +1375,14 @@ export default function Header({ activePage, scrollToProducts }) {
             onMouseLeave={handleScheduleClose}
           >
             <Link
-              to="/products/detron"
-              onClick={() => handleCloseImmediately()}
-              className={`axis-nav-trigger ${openMenu === 'products' ? 'open' : ''} ${activePage === 'detron' ? 'active' : ''}`}
+              to="/#home-supply"
+              onClick={(e) => {
+                e.preventDefault();
+                handleDropdownNavigation('/#home-supply');
+              }}
+              className={`axis-nav-trigger ${openMenu === 'products' ? 'open' : ''} ${isProductActive ? 'active' : ''}`}
             >
-              <span>{activePage === 'home' ? 'PRODUCT RANGE' : 'DETRON PRODUCTS'}</span>
+              <span>PRODUCT</span>
               <HeaderSvgIcon
                 name="chevronDown"
                 size={10}
@@ -1495,6 +1529,16 @@ export default function Header({ activePage, scrollToProducts }) {
               </div>
             )}
           </div>
+
+          {/* 4. DISCOVER DETRON (NO DROPDOWN — Direct route to /products/detron) */}
+          <Link
+            to="/products/detron"
+            className={`axis-nav-trigger ${isDiscoverDetronActive ? 'active' : ''}`}
+            onMouseEnter={handleCloseImmediately}
+            onClick={() => handleCloseImmediately()}
+          >
+            <span>DISCOVER DETRON</span>
+          </Link>
 
           {/* 5. GALLERY DROPDOWN PANEL */}
           <div
@@ -1713,6 +1757,13 @@ const styles = {
   topBarLeft: { display: 'flex', gap: '18px', alignItems: 'center' },
   topBarRight: { display: 'flex', gap: '16px', alignItems: 'center' },
   contactItem: { color: '#f8fafc', display: 'inline-flex', alignItems: 'center' },
+  phoneTickerChunk: {
+    fontVariantNumeric: 'tabular-nums',
+    letterSpacing: '0.02em',
+    paddingRight: '76px',
+    display: 'inline-block',
+    whiteSpace: 'nowrap'
+  },
   topContactLink: { color: '#ffffff', fontWeight: '700', fontSize: '11px', textDecoration: 'underline', letterSpacing: '0.04em' },
   topAboutLink: { color: '#ffffff', textDecoration: 'none', fontWeight: '700', fontSize: '11px', letterSpacing: '0.06em', cursor: 'pointer' },
   searchBox: { display: 'flex', alignItems: 'center', backgroundColor: '#171717', padding: '4px 8px', borderRadius: '3px', border: '1px solid #333' },
@@ -1733,7 +1784,15 @@ const styles = {
 
   dualLogoGroup: { display: 'flex', alignItems: 'center', gap: '14px', flexShrink: 0 },
   logoLink: { display: 'flex', alignItems: 'center' },
-  logoImage: { height: '32px', width: 'auto', objectFit: 'contain' },
+  logoCropWrap: {
+    display: 'block',
+    width: '227px',
+    height: '28px',
+    overflow: 'hidden',
+    transform: 'translateY(1px)',
+    flexShrink: 0
+  },
+  logoImage: { width: '100%', height: 'auto', display: 'block', objectFit: 'contain', transform: 'translateY(-28.0%)' },
   logoImageDetron: { height: '28px', width: 'auto', objectFit: 'contain' },
   logoDivider: { height: '24px', width: '1px', backgroundColor: '#cbd5e1' },
 

@@ -30,12 +30,14 @@ export default function Footer({ style = {}, borderTop } = {}) {
       style={{
         position: 'relative',
         zIndex: 10,
-        backgroundColor: '#05070a',
+        backgroundColor: '#08090c',
+        backgroundImage:
+          'radial-gradient(ellipse 46% 62% at 73% 4%, rgba(195, 18, 32, 0.36) 0%, rgba(118, 10, 20, 0.18) 42%, transparent 74%), radial-gradient(ellipse 44% 55% at 12% 94%, rgba(155, 14, 26, 0.28) 0%, rgba(85, 8, 15, 0.12) 45%, transparent 75%), linear-gradient(135deg, #0d0e12 0%, #07080b 55%, #0b0c10 100%)',
         color: '#e2e8f0',
         fontFamily: "var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif)",
         width: '100%',
         boxSizing: 'border-box',
-        borderTop: borderTop !== undefined ? borderTop : '1px solid #1e293b',
+        borderTop: borderTop !== undefined ? borderTop : '1px solid rgba(255, 255, 255, 0.08)',
         ...style
       }}
     >
@@ -136,8 +138,8 @@ export default function Footer({ style = {}, borderTop } = {}) {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                backgroundColor: '#0f172a',
-                border: '1px solid #1e293b',
+                backgroundColor: 'rgba(15, 17, 23, 0.78)',
+                border: '1px solid rgba(255, 255, 255, 0.12)',
                 padding: '7px 12px',
                 borderRadius: '6px',
                 marginBottom: '16px',
@@ -148,14 +150,14 @@ export default function Footer({ style = {}, borderTop } = {}) {
               }}
             >
               <div style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#E30613', boxShadow: '0 0 6px #E30613' }} />
-              <span>Official Partner for Detron CNC Products</span>
+              <span>Authorized Detron Dealer</span>
             </div>
 
             {/* META STATS BOX */}
             <div
               style={{
-                backgroundColor: '#0a0e17',
-                border: '1px solid #1e293b',
+                backgroundColor: 'rgba(10, 11, 15, 0.76)',
+                border: '1px solid rgba(255, 255, 255, 0.1)',
                 borderRadius: '8px',
                 padding: '10px 18px',
                 display: 'flex',
@@ -413,7 +415,7 @@ export default function Footer({ style = {}, borderTop } = {}) {
       </div>
 
       {/* BOTTOM COPYRIGHT BAR */}
-      <div style={{ backgroundColor: '#020406', borderTop: '1px solid #1e293b', padding: '16px 28px' }}>
+      <div style={{ backgroundColor: 'rgba(4, 5, 8, 0.58)', borderTop: '1px solid rgba(255, 255, 255, 0.08)', padding: '16px 28px' }}>
         <div style={{ maxWidth: '1360px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', fontSize: '12px', color: '#64748b' }}>
           <p style={{ margin: 0 }}>
             © {new Date().getFullYear()} <strong style={{ color: '#94a3b8' }}>Axis Engineering Solutions</strong>. All Rights Reserved.

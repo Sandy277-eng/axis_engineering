@@ -262,7 +262,7 @@ export default function AxisChatbot() {
         case 'faq_info':
           bot.text = "**Frequently Asked Questions** — Please select a topic:";
           bot.options = [
-            { label: 'About our Detron Partnership',    value: 'faq_detron' },
+            { label: 'About our Detron Dealership',    value: 'faq_detron' },
             { label: 'Requesting a Price Quotation',    value: 'faq_quote' },
             { label: 'Service, Warranty & Installation', value: 'faq_service' },
             { label: 'Return to Main Menu',             value: 'main_menu' },
@@ -270,7 +270,7 @@ export default function AxisChatbot() {
           break;
 
         case 'faq_detron':
-          bot.text = "**Detron Machinery — Global Alliance**\n\nAxis Engineering Solutions is the **Authorised Distributor & Technical Integration Partner of Detron Machinery Co., Ltd. (Taiwan)** — the world's largest professional NC Rotary Table manufacturer.\n\nDetron products are designed by an international R&D team and manufactured entirely in-house under strict quality control standards.";
+          bot.text = "**Detron Machinery — Authorized Detron Dealer**\n\nAxis Engineering Solutions is the **Authorised Detron Dealer & Distributor of Detron Machinery Co., Ltd. (Taiwan)** — the world's largest professional NC Rotary Table manufacturer.\n\nDetron products are designed by an international R&D team and manufactured entirely in-house under strict quality control standards.";
           bot.options = [
             { label: 'Browse Detron Product Range', value: 'browse_products' },
             { label: 'Return to FAQs',             value: 'faq_info' },
@@ -433,10 +433,10 @@ export default function AxisChatbot() {
       };
     }
 
-    // Detron / Partnership
-    if (['detron','taiwan','partner','distributor','authorized','authorised','manufacturer'].some(k => q.includes(k))) {
+    // Detron / Dealership
+    if (['detron','taiwan','partner','dealer','distributor','authorized','authorised','manufacturer'].some(k => q.includes(k))) {
       return {
-        text: "**Global Partnership — Detron Machinery Co., Ltd.**\n\nAxis Engineering Solutions is the **Authorised Distributor & Technical Integration Partner** of Detron Machinery Co., Ltd. (Taiwan) — the world's foremost NC Rotary Table manufacturer.\n\nWe deliver complete sales, installation, and post-sales support across India.",
+        text: "**Authorized Detron Dealer — Detron Machinery Co., Ltd.**\n\nAxis Engineering Solutions is the **Authorised Detron Dealer & Distributor** of Detron Machinery Co., Ltd. (Taiwan) — the world's foremost NC Rotary Table manufacturer.\n\nWe deliver complete sales, installation, and post-sales support across India.",
         options: [
           { label: 'Browse Detron Products', value: 'browse_products' },
           { label: 'Return to Main Menu',    value: 'main_menu' },
@@ -519,7 +519,7 @@ export default function AxisChatbot() {
 
     // Fallback
     return {
-      text: "I was unable to locate information matching your query.\n\nAs your dedicated support assistant, I am equipped to help you with the following:\n\n• Product specifications and catalogue browsing\n• Office location and contact details\n• Business hours and operating schedule\n• Price quotation requests\n• Technical service and warranty support\n• Detron partnership information\n\nPlease refine your query or select one of the options below.",
+      text: "I was unable to locate information matching your query.\n\nAs your dedicated support assistant, I am equipped to help you with the following:\n\n• Product specifications and catalogue browsing\n• Office location and contact details\n• Business hours and operating schedule\n• Price quotation requests\n• Technical service and warranty support\n• Detron dealer information\n\nPlease refine your query or select one of the options below.",
       options: [
         { label: 'Browse Products',        value: 'browse_products' },
         { label: 'Office Location',        value: 'location_info' },
@@ -664,7 +664,7 @@ export default function AxisChatbot() {
           <div style={S.footerStrip}>
             <div style={S.footerStripRow}>
               <Icon name="award" size={10} color="#94a3b8" style={{ marginRight: 5 }} />
-              <span style={S.footerText}>Axis Engineering Solutions — Authorised Detron Partner</span>
+              <span style={S.footerText}>Axis Engineering Solutions — Authorised Detron Dealer</span>
             </div>
           </div>
         </div>

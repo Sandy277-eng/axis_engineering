@@ -568,7 +568,7 @@ const styles = {
   heroOverlay: {
     position: 'absolute',
     inset: 0,
-    backgroundColor: 'rgba(0, 0, 0, 0.65)'
+    backgroundImage: 'radial-gradient(ellipse 46% 62% at 73% 8%, rgba(195, 18, 32, 0.40) 0%, rgba(118, 10, 20, 0.20) 44%, transparent 76%), radial-gradient(ellipse 44% 55% at 12% 92%, rgba(155, 14, 26, 0.32) 0%, rgba(85, 8, 15, 0.14) 46%, transparent 76%), linear-gradient(180deg, rgba(8, 9, 12, 0.44) 0%, rgba(8, 9, 12, 0.60) 100%)'
   },
   heroContent: {
     position: 'relative',

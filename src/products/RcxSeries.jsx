@@ -269,6 +269,7 @@ export default function RcxSeries() {
 
       {/* HERO SECTION */}
       <section style={styles.heroSection}>
+        <div style={styles.heroOverlay} />
         <div style={styles.heroContainer}>
           <div style={styles.heroBadge}>DETRON BACKLASH 4TH AXIS SERIES</div>
           <h1 style={styles.heroTitle}>RCX Series Roller Gear Cam Rotary Tables</h1>
@@ -431,13 +432,26 @@ const styles = {
     fontFamily: 'Inter, system-ui, -apple-system, sans-serif'
   },
   heroSection: {
-    backgroundColor: '#0a0e17',
+    position: 'relative',
+    backgroundColor: '#08090c',
+    backgroundImage: 'url("/images/detron.jpeg")',
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
     padding: '70px 24px 60px 24px',
     textAlign: 'center',
     color: '#ffffff',
-    borderBottom: '1px solid #1e293b'
+    overflow: 'hidden',
+    borderBottom: '1px solid rgba(255, 255, 255, 0.08)'
+  },
+  heroOverlay: {
+    position: 'absolute',
+    inset: 0,
+    backgroundImage: 'radial-gradient(ellipse 46% 62% at 73% 8%, rgba(195, 18, 32, 0.42) 0%, rgba(118, 10, 20, 0.22) 44%, transparent 76%), radial-gradient(ellipse 44% 55% at 12% 92%, rgba(155, 14, 26, 0.34) 0%, rgba(85, 8, 15, 0.16) 46%, transparent 76%), linear-gradient(180deg, rgba(8, 9, 12, 0.46) 0%, rgba(8, 9, 12, 0.62) 100%)',
+    zIndex: 1
   },
   heroContainer: {
+    position: 'relative',
+    zIndex: 2,
     maxWidth: '1200px',
     margin: '0 auto'
   },

@@ -321,12 +321,19 @@ export default function ServiceGallery() {
           {/* Section Heading */}
           <div style={styles.sectionHeader}>
             <span style={styles.sectionEyebrow}>PRECISION ENGINEERING CAPABILITIES</span>
-            <h2 style={styles.sectionMainTitle}>
-              AXIS ENGINEERING SOLUTIONS — SERVICE DIVISION
+            <h2 style={styles.sectionMainTitleLogoWrap}>
+              <span style={styles.sectionMainLogoCropWrap}>
+                <img
+                  src="/logo_axis/Axis%20Engineering%20Solutions%20Logo%20no%20bg.png"
+                  alt="Axis Engineering Solutions"
+                  style={styles.sectionMainLogoImg}
+                />
+              </span>
+              <span style={styles.sectionMainSubTag}>SERVICE DIVISION</span>
             </h2>
             <div style={styles.titleDivider} />
             <p style={styles.sectionLeadText}>
-              Established in 2014, Axis Engineering Solutions is the Authorized Distributor &amp; Technical Integration Partner of Detron Machinery Co., Ltd. (Taiwan) — the world&apos;s leading manufacturer of high-precision NC Rotary Tables. Our certified engineers provide end-to-end technical lifecycle support from initial machine tool interfacing to preventative maintenance and complete overhaul.
+              Established in 2014, Axis Engineering Solutions is the Authorized Detron Dealer &amp; Technical Integration Center for Detron Machinery Co., Ltd. (Taiwan) — the world&apos;s leading manufacturer of high-precision NC Rotary Tables. Our certified engineers provide end-to-end technical lifecycle support from initial machine tool interfacing to preventative maintenance and complete overhaul.
             </p>
           </div>
 
@@ -535,9 +542,9 @@ export default function ServiceGallery() {
               <Link to="/contact" style={styles.primaryBtn}>
                 SUBMIT SERVICE ENQUIRY &gt;
               </Link>
-              <a href="tel:+919840925769" style={styles.secondaryBtn}>
+              <a href="tel:+919003224117" style={styles.secondaryBtn}>
                 <SvgIcon name="phone" size={16} color="#ffffff" />
-                <span>+91 98409 25769</span>
+                <span>+91 90032 24117</span>
               </a>
             </div>
           </div>
@@ -663,7 +670,7 @@ const styles = {
   heroOverlay: {
     position: 'absolute',
     inset: 0,
-    backgroundColor: 'rgba(0, 0, 0, 0.65)'
+    backgroundImage: 'radial-gradient(ellipse 46% 62% at 73% 8%, rgba(195, 18, 32, 0.40) 0%, rgba(118, 10, 20, 0.20) 44%, transparent 76%), radial-gradient(ellipse 44% 55% at 12% 92%, rgba(155, 14, 26, 0.32) 0%, rgba(85, 8, 15, 0.14) 46%, transparent 76%), linear-gradient(180deg, rgba(8, 9, 12, 0.44) 0%, rgba(8, 9, 12, 0.60) 100%)'
   },
   brandButtonContainer: {
     display: 'flex',
@@ -709,6 +716,32 @@ const styles = {
     color: '#0f172a',
     margin: '0 0 14px 0',
     letterSpacing: '0.5px'
+  },
+  sectionMainTitleLogoWrap: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    gap: '10px',
+    margin: '4px 0 16px 0'
+  },
+  sectionMainLogoCropWrap: {
+    display: 'block',
+    width: 'min(440px, 92%)',
+    aspectRatio: '2172 / 268',
+    overflow: 'hidden'
+  },
+  sectionMainLogoImg: {
+    width: '100%',
+    height: 'auto',
+    objectFit: 'contain',
+    display: 'block',
+    transform: 'translateY(-28.0%)'
+  },
+  sectionMainSubTag: {
+    fontSize: 'clamp(15px, 1.8vw, 20px)',
+    fontWeight: '800',
+    letterSpacing: '0.14em',
+    color: '#0f172a'
   },
   titleDivider: {
     width: '60px',

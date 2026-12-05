@@ -786,7 +786,7 @@ export default function HomePage() {
 
             <div style={styles.cardContentOverlay}>
               <div>
-                <span style={styles.cardTag}>BRAND PARTNER</span>
+                <span style={styles.cardTag}>DETRON DEALER</span>
                 <h2 style={styles.cardTitle}>Detron</h2>
                 <p style={styles.cardText}>
                   Ultra-rigid 4th and 5th axis CNC rotary tables engineered in Taiwan
@@ -906,7 +906,7 @@ export default function HomePage() {
             {/* 3. RIGHT COLUMN: MACHINERY IMAGE & SUB-TEXT */}
             <div ref={aboutImageRef} style={styles.aboutImageCol}>
               <img
-                src="/images/axis.jpg"
+                src="logo_axis\axis_industry image.png"
                 alt="Axis Engineering CNC Machine"
                 style={styles.aboutImageWithBorder}
               />

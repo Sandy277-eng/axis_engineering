@@ -340,15 +340,23 @@ export default function About() {
         <div style={styles.heroScrim} />
         <div style={styles.heroInner}>
           <div style={styles.heroPill}>ESTABLISHED 2014 &middot; CHENNAI, INDIA</div>
-          <h1 style={styles.heroTitle}>ABOUT AXIS ENGINEERING SOLUTIONS</h1>
+          <h1 style={styles.heroLogoTitle}>
+            <span style={styles.heroLogoCropWrap}>
+              <img
+                src="/logo_axis/Axis%20Engineering%20Solutions%20Logo%20no%20bg.png"
+                alt="Axis Engineering Solutions"
+                style={styles.heroLogoImg}
+              />
+            </span>
+          </h1>
           <p style={styles.heroSubtitle}>
             Pioneering 4th &amp; 5th axis CNC rotary table integration, custom hydraulic workholding fixtures,
             and turnkey automation engineering across India.
           </p>
           <div style={styles.heroQuickMetrics}>
             <div style={styles.heroQuickItem}>
-              <span style={styles.heroQuickLabel}>PARTNERSHIP</span>
-              <span style={styles.heroQuickVal}>Authorized Detron Partner (Taiwan)</span>
+              <span style={styles.heroQuickLabel}>DEALERSHIP</span>
+              <span style={styles.heroQuickVal}>Authorized Detron Dealer (Taiwan)</span>
             </div>
             <div style={styles.heroQuickDivider} />
             <div style={styles.heroQuickItem}>
@@ -453,12 +461,20 @@ export default function About() {
                 />
                 <div style={styles.partnerOverlayBadge}>
                   <AboutSvgIcon name="shield" size={14} color="#ffffff" />
-                  <span>AUTHORIZED DETRON PARTNER</span>
+                  <span>AUTHORIZED DETRON DEALER</span>
                 </div>
               </div>
 
               <div style={styles.showcaseBody}>
-                <h3 style={styles.showcaseHeading}>Axis Engineering Solutions</h3>
+                <h3 style={styles.showcaseLogoHeading}>
+                  <span style={styles.showcaseLogoCropWrap}>
+                    <img
+                      src="/logo_axis/Axis%20Engineering%20Solutions%20Logo%20no%20bg.png"
+                      alt="Axis Engineering Solutions"
+                      style={styles.showcaseLogoImg}
+                    />
+                  </span>
+                </h3>
                 <p style={styles.showcaseSubheading}>
                   Pioneering Precision Engineering &amp; Industrial Workholding Solutions
                 </p>
@@ -468,7 +484,7 @@ export default function About() {
                   CNC electrical interfacing, and turnkey manufacturing commissioning.
                 </p>
                 <p style={styles.bodyPara}>
-                  As the authorized technical partner and distributor for <strong>Detron Machinery Co., Ltd.</strong> in
+                  As the authorized Detron dealer and distributor for <strong>Detron Machinery Co., Ltd.</strong> in
                   India, we pair Taiwan&apos;s premier rotary table architectures with responsive local service, ready
                   spares, and rapid technical support.
                 </p>
@@ -587,7 +603,7 @@ export default function About() {
               </div>
               <h3 style={styles.cardTitle}>Detron Machinery Co., Ltd. (Taiwan)</h3>
               <p style={styles.bodyPara}>
-                Direct technical partnership with Taiwan&apos;s flagship rotary table manufacturer—bringing
+                Authorized Detron dealer for Taiwan&apos;s flagship rotary table manufacturer—bringing
                 world-class dual-lead worm gear, Roller Gear Cam (RCF/RCX), Direct Drive (DDR), and
                 5-axis tilting trunnion tables to Indian CNC builders and end users.
               </p>
@@ -823,9 +839,9 @@ const styles = {
   },
   hero: {
     position: 'relative',
-    backgroundColor: '#0f172a',
+    backgroundColor: '#08090c',
     color: '#ffffff',
-    padding: '72px 24px 68px',
+    padding: '56px 24px 54px',
     overflow: 'hidden',
   },
   heroBackdrop: {
@@ -833,12 +849,13 @@ const styles = {
     inset: 0,
     backgroundSize: 'cover',
     backgroundPosition: 'center',
-    opacity: 0.24,
+    opacity: 0.62,
   },
   heroScrim: {
     position: 'absolute',
     inset: 0,
-    background: 'linear-gradient(180deg, rgba(15,23,42,0.88) 0%, rgba(15,23,42,0.95) 100%)',
+    backgroundImage:
+      'radial-gradient(ellipse 46% 62% at 73% 8%, rgba(195, 18, 32, 0.42) 0%, rgba(118, 10, 20, 0.22) 44%, transparent 76%), radial-gradient(ellipse 44% 55% at 12% 92%, rgba(155, 14, 26, 0.34) 0%, rgba(85, 8, 15, 0.16) 46%, transparent 76%), linear-gradient(180deg, rgba(8, 9, 12, 0.52) 0%, rgba(8, 9, 12, 0.68) 100%)',
   },
   heroInner: {
     position: 'relative',
@@ -851,28 +868,39 @@ const styles = {
     display: 'inline-block',
     padding: '7px 16px',
     borderRadius: '999px',
-    backgroundColor: 'rgba(255,255,255,0.12)',
+    backgroundColor: 'rgba(8, 9, 12, 0.58)',
     border: '1px solid rgba(255,255,255,0.22)',
     fontSize: '12px',
     fontWeight: '700',
     letterSpacing: '0.1em',
     color: '#f8fafc',
-    marginBottom: '18px',
+    marginBottom: '16px',
   },
-  heroTitle: {
-    fontSize: 'clamp(30px, 4.4vw, 48px)',
-    fontWeight: '800',
-    letterSpacing: '-0.025em',
-    lineHeight: 1.15,
-    margin: '0 0 16px',
-    color: '#ffffff',
+  heroLogoTitle: {
+    margin: '0 0 18px',
+    display: 'flex',
+    justifyContent: 'center',
+  },
+  heroLogoCropWrap: {
+    display: 'inline-block',
+    width: 'min(540px, 92vw)',
+    aspectRatio: '2172 / 268',
+    overflow: 'hidden',
+  },
+  heroLogoImg: {
+    width: '100%',
+    height: 'auto',
+    objectFit: 'contain',
+    display: 'block',
+    transform: 'translateY(-28.0%)',
+    filter: 'brightness(1.55) contrast(1.12) drop-shadow(0 2px 14px rgba(0, 0, 0, 0.65))',
   },
   heroSubtitle: {
     maxWidth: '780px',
-    margin: '0 auto 30px',
+    margin: '0 auto 26px',
     fontSize: '16px',
     lineHeight: 1.65,
-    color: '#cbd5e1',
+    color: '#e2e8f0',
   },
   heroQuickMetrics: {
     display: 'inline-flex',
@@ -882,8 +910,8 @@ const styles = {
     gap: '20px',
     padding: '14px 24px',
     borderRadius: '14px',
-    backgroundColor: 'rgba(255,255,255,0.06)',
-    border: '1px solid rgba(255,255,255,0.14)',
+    backgroundColor: 'rgba(8, 9, 12, 0.62)',
+    border: '1px solid rgba(255,255,255,0.16)',
   },
   heroQuickItem: {
     display: 'flex',
@@ -1165,11 +1193,21 @@ const styles = {
     flexDirection: 'column',
     flex: 1,
   },
-  showcaseHeading: {
-    fontSize: '22px',
-    fontWeight: '800',
-    color: '#0f172a',
-    margin: '0 0 6px',
+  showcaseLogoHeading: {
+    margin: '0 0 10px',
+  },
+  showcaseLogoCropWrap: {
+    display: 'block',
+    width: 'min(340px, 100%)',
+    aspectRatio: '2172 / 268',
+    overflow: 'hidden',
+  },
+  showcaseLogoImg: {
+    width: '100%',
+    height: 'auto',
+    objectFit: 'contain',
+    display: 'block',
+    transform: 'translateY(-28.0%)',
   },
   showcaseSubheading: {
     fontSize: '14.5px',

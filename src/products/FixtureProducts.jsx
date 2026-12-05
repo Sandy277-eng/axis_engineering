@@ -596,6 +596,7 @@ const styles = {
   /* HERO */
   heroBanner: {
     position: 'relative',
+    backgroundColor: '#08090c',
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     padding: '72px 24px 68px 24px',
@@ -605,7 +606,7 @@ const styles = {
   heroOverlay: {
     position: 'absolute',
     inset: 0,
-    background: 'linear-gradient(180deg, rgba(15, 23, 42, 0.90) 0%, rgba(15, 23, 42, 0.78) 100%)',
+    backgroundImage: 'radial-gradient(ellipse 46% 62% at 73% 8%, rgba(195, 18, 32, 0.42) 0%, rgba(118, 10, 20, 0.22) 44%, transparent 76%), radial-gradient(ellipse 44% 55% at 12% 92%, rgba(155, 14, 26, 0.34) 0%, rgba(85, 8, 15, 0.16) 46%, transparent 76%), linear-gradient(180deg, rgba(8, 9, 12, 0.46) 0%, rgba(8, 9, 12, 0.62) 100%)',
     zIndex: 1
   },
   heroInner: {
@@ -1117,7 +1118,7 @@ const styles = {
     flex: '1 1 500px',
     minHeight: '280px',
     overflow: 'hidden',
-    backgroundColor: '#0f172a'
+    backgroundColor: '#08090c'
   },
   splitBgImg: {
     position: 'absolute',
@@ -1125,12 +1126,12 @@ const styles = {
     width: '100%',
     height: '100%',
     objectFit: 'cover',
-    filter: 'brightness(0.4)'
+    opacity: 0.62
   },
   splitLeftOverlay: {
     position: 'absolute',
     inset: 0,
-    background: 'linear-gradient(90deg, rgba(15,23,42,0.92) 0%, rgba(15,23,42,0.55) 100%)'
+    backgroundImage: 'radial-gradient(ellipse 46% 62% at 78% 12%, rgba(195, 18, 32, 0.36) 0%, rgba(118, 10, 20, 0.18) 45%, transparent 76%), linear-gradient(90deg, rgba(8, 9, 12, 0.84) 0%, rgba(8, 9, 12, 0.45) 100%)'
   },
   splitLeftInner: {
     position: 'relative',
@@ -1170,12 +1171,13 @@ const styles = {
     position: 'relative',
     flex: '1 1 450px',
     minHeight: '280px',
-    backgroundColor: '#0f172a',
+    backgroundColor: '#08090c',
+    backgroundImage: 'radial-gradient(ellipse 50% 64% at 85% 15%, rgba(195, 18, 32, 0.34) 0%, rgba(118, 10, 20, 0.16) 45%, transparent 76%), linear-gradient(135deg, #0d0e12 0%, #07080b 65%)',
     display: 'flex',
     alignItems: 'center',
     overflow: 'hidden',
     padding: '40px 48px',
-    borderLeft: '1px solid #1e293b'
+    borderLeft: '1px solid rgba(255,255,255,0.08)'
   },
   splitWatermark: {
     position: 'absolute',
