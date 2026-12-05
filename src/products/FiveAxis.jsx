@@ -418,7 +418,7 @@ export default function FiveAxis() {
                   When manufacturing complex aerospace impellers, medical implants, automotive components, and die-molds, <strong>Axis Engineering</strong> provides Detron’s 5-axis tilt-rotary tables as the definitive competitive key. With faceplate diameters ranging from <strong>Ø100 mm to Ø800 mm</strong>, our 5-axis systems transform standard 3-axis CNC machines into advanced 5-face machining centers, unlocking continuous multi-sided capability.
                 </p>
                 <p style={{ margin: 0 }}>
-                  Engineered with advanced drive options—including <strong>Dual-Lead Worm Drives</strong> for high-rigidity heavy cutting, zero-backlash <strong>Roller Cams</strong> for smooth contouring paths, and <strong>Direct Drive Motors (DDM)</strong> for high-frequency 3C indexing—our 5-axis systems maintain immense clamping torque even at extreme tilt angles, guaranteeing structural stability.
+                  Engineered with advanced drive options—including <strong>Dual-Lead Worm Drives</strong> for high-rigidity heavy cutting, backlash <strong>Roller Cams</strong> for smooth contouring paths, and <strong>Direct Drive Motors (DDM)</strong> for high-frequency 3C indexing—our 5-axis systems maintain immense clamping torque even at extreme tilt angles, guaranteeing structural stability.
                 </p>
               </div>
 

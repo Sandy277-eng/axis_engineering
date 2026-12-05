@@ -401,7 +401,7 @@ export default function FourAxis() {
                   At <strong>Axis Engineering</strong>, we deliver Detron’s premier 4-axis rotary tables to empower vertical machining centers across India, breaking through 3-axis limitations to achieve a massive leap in production capacity. Featuring faceplate diameters from <strong>Ø125 mm to Ø800 mm</strong>, our 4-axis solutions seamlessly upgrade standard machines into high-efficiency multi-sided machining centers, drastically reducing repetitive workpiece re-clamping and eliminating human error.
                 </p>
                 <p style={{ margin: 0 }}>
-                  Tailored for demanding manufacturing applications, our 4-axis lineup offers versatile drive technologies: the <strong>Dual-Lead Worm Gear Series</strong> for heavy-duty, high-torque cutting in automotive and machinery production; the zero-backlash <strong>Roller Cam Series</strong> for long-term mold and electronic component precision; and the <strong>Direct Drive Motor (DDM) Series</strong> for ultra-fast, zero-wear dynamic indexing.
+                  Tailored for demanding manufacturing applications, our 4-axis lineup offers versatile drive technologies: the <strong>Dual-Lead Worm Gear Series</strong> for heavy-duty, high-torque cutting in automotive and machinery production; the backlash <strong>Roller Cam Series</strong> for long-term mold and electronic component precision; and the <strong>Direct Drive Motor (DDM) Series</strong> for ultra-fast, zero-wear dynamic indexing.
                 </p>
               </div>
 

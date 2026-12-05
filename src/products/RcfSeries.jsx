@@ -263,10 +263,10 @@ export default function RcfSeries() {
       {/* HERO SECTION */}
       <section style={styles.heroSection}>
         <div style={styles.heroContainer}>
-          <div style={styles.heroBadge}>DETRON ZERO-BACKLASH SERIES</div>
+          <div style={styles.heroBadge}>DETRON BACKLASH SERIES</div>
           <h1 style={styles.heroTitle}>RCF / RFX Series Rotary Tables</h1>
           <p style={styles.heroSubtitle}>
-            Zero-backlash roller gear cam drive tilting rotary tables engineered for high-precision 5-face indexing, ultra-rigid machining, and compact machine envelopes.
+            Backlash roller gear cam drive tilting rotary tables engineered for high-precision 5-face indexing, ultra-rigid machining, and compact machine envelopes.
           </p>
         </div>
       </section>
@@ -357,7 +357,7 @@ export default function RcfSeries() {
           <h2 style={styles.overviewTitle}>Roller Gear Cam Advantage for Modern CNC Machining</h2>
           <div style={styles.overviewText}>
             <p>
-              The <strong>Detron RCF / RFX Series</strong> integrates patented zero-backlash roller gear cam drive mechanisms with high-torque hydraulic or pneumatic clamping. Designed specifically for modern machine tools with compact envelopes, the rear-motor and flanged layout maximizes machining clearances while delivering unmatched structural rigidity.
+              The <strong>Detron RCF / RFX Series</strong> integrates patented backlash roller gear cam drive mechanisms with high-torque hydraulic or pneumatic clamping. Designed specifically for modern machine tools with compact envelopes, the rear-motor and flanged layout maximizes machining clearances while delivering unmatched structural rigidity.
             </p>
             <p>
               With indexing accuracy within 20 arc-seconds, smooth continuous positioning, and high allowable tilt cutting torques up to 1600 N.m, the RCF series provides aerospace, medical, automotive, and high-precision mold manufacturers with unyielding repeatability and spindle throughput.

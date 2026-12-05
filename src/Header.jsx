@@ -425,7 +425,7 @@ export default function Header({ activePage, scrollToProducts }) {
           name: 'RCF Series (Roller Gear Cam)',
           link: '/products/detron/rcf-series',
           products: [
-            { name: 'RCF-170S / RCF-170H', badge: 'Zero-Backlash Roller Cam', image: '/images/products_detron/5th_axis.png', categoryId: 'rcf-series' },
+            { name: 'RCF-170S / RCF-170H', badge: 'Backlash Roller Cam', image: '/images/products_detron/5th_axis.png', categoryId: 'rcf-series' },
             { name: 'RCF-210S / RCF-210H', badge: 'Roller Cam Tilt Table', image: '/images/products_detron/5th_axis.png', categoryId: 'rcf-series' },
             { name: 'RCF-255H', badge: 'Hydraulic 1000/1270 N.m', image: '/images/products_detron/5th_axis.png', categoryId: 'rcf-series' },
             { name: 'RCF-320H', badge: 'Hydraulic 1270/1600 N.m', image: '/images/products_detron/5th_axis.png', categoryId: 'rcf-series' }
@@ -435,7 +435,7 @@ export default function Header({ activePage, scrollToProducts }) {
           name: 'RCX Series (Roller Cam 4th Axis)',
           link: '/products/detron/rcx-series',
           products: [
-            { name: 'RCX-170S / RCX-170H', badge: 'Zero-Backlash Roller Cam 83.3 RPM', image: '/images/products_detron/4th_axis.png', categoryId: 'rcx-series' },
+            { name: 'RCX-170S / RCX-170H', badge: 'Backlash Roller Cam 83.3 RPM', image: '/images/products_detron/4th_axis.png', categoryId: 'rcx-series' },
             { name: 'RCX-210S / RCX-210H', badge: 'Roller Cam 400/600 N.m', image: '/images/products_detron/4th_axis.png', categoryId: 'rcx-series' },
             { name: 'RCX-250ES / RCX-250EH', badge: 'Enlarged Ø255mm 83.3 RPM', image: '/images/products_detron/4th_axis.png', categoryId: 'rcx-series' },
             { name: 'RCX-255H', badge: 'Hydraulic 1270 N.m (Ø100 Thru)', image: '/images/products_detron/4th_axis.png', categoryId: 'rcx-series' },
@@ -477,7 +477,7 @@ export default function Header({ activePage, scrollToProducts }) {
           name: 'Special Applications & DDR',
           link: '/products/detron/special-application',
           products: [
-            { name: 'Turnkey DDR Direct Drive Systems', badge: 'Zero Backlash DDR', image: '/images/products_detron/Special-Application.png', categoryId: 'special-application' },
+            { name: 'Turnkey DDR Direct Drive Systems', badge: 'Backlash DDR', image: '/images/products_detron/Special-Application.png', categoryId: 'special-application' },
             { name: 'Multi-Spindle Custom 4-Axis', badge: 'Production Solutions', image: '/images/products_detron/Special-Application.png', categoryId: 'special-application' },
             { name: 'Custom Tilting Trunnion Tables', badge: 'Heavy 5-Axis Solutions', image: '/images/products_detron/Special-Application.png', categoryId: 'special-application' }
           ]
@@ -577,7 +577,7 @@ export default function Header({ activePage, scrollToProducts }) {
           name: 'RCX Series (Roller Gear Cam 4th Axis)',
           link: '/products/detron/rcx-series',
           products: [
-            { name: 'RCX-170S / RCX-170H', badge: 'Zero-Backlash Roller Cam 83.3 RPM', image: '/images/products_detron/4th_axis.png', categoryId: 'rcx-series' },
+            { name: 'RCX-170S / RCX-170H', badge: 'Backlash Roller Cam 83.3 RPM', image: '/images/products_detron/4th_axis.png', categoryId: 'rcx-series' },
             { name: 'RCX-210S / RCX-210H', badge: 'Roller Cam 400/600 N.m', image: '/images/products_detron/4th_axis.png', categoryId: 'rcx-series' },
             { name: 'RCX-250ES / RCX-250EH', badge: 'Enlarged Ø255mm 83.3 RPM', image: '/images/products_detron/4th_axis.png', categoryId: 'rcx-series' },
             { name: 'RCX-255H', badge: 'Hydraulic 1270 N.m (Ø100 Thru)', image: '/images/products_detron/4th_axis.png', categoryId: 'rcx-series' },
@@ -651,7 +651,7 @@ export default function Header({ activePage, scrollToProducts }) {
           name: 'RCF Series (Roller Gear Cam)',
           link: '/products/detron/rcf-series',
           products: [
-            { name: 'RCF-170S / RCF-170H', badge: 'Zero-Backlash Roller Cam', image: '/images/products_detron/5th_axis.png', categoryId: 'rcf-series' },
+            { name: 'RCF-170S / RCF-170H', badge: 'Backlash Roller Cam', image: '/images/products_detron/5th_axis.png', categoryId: 'rcf-series' },
             { name: 'RCF-210S / RCF-210H', badge: 'Roller Cam Tilt Table', image: '/images/products_detron/5th_axis.png', categoryId: 'rcf-series' },
             { name: 'RCF-255H', badge: 'Hydraulic 1000/1270 N.m', image: '/images/products_detron/5th_axis.png', categoryId: 'rcf-series' },
             { name: 'RCF-320H', badge: 'Hydraulic 1270/1600 N.m', image: '/images/products_detron/5th_axis.png', categoryId: 'rcf-series' }
@@ -774,7 +774,7 @@ export default function Header({ activePage, scrollToProducts }) {
           name: 'Turnkey DDR Integration',
           link: '/products/detron/special-application',
           products: [
-            { name: 'Direct-Drive Large Turnkey Table', badge: 'Zero Backlash DDR Solution', image: '/images/products_detron/Special-Application.png', categoryId: 'special-application' },
+            { name: 'Direct-Drive Large Turnkey Table', badge: 'Backlash DDR Solution', image: '/images/products_detron/Special-Application.png', categoryId: 'special-application' },
             { name: 'High-Speed DDR Indexer', badge: '500+ RPM Spindle Indexing', image: '/images/products_detron/Special-Application.png', categoryId: 'special-application' }
           ]
         },
@@ -824,7 +824,7 @@ export default function Header({ activePage, scrollToProducts }) {
         {
           icon: 'rotary',
           title: 'Dual-Lead Worm Indexing',
-          subtitle: 'Zero-backlash adjustment & rigid clamping',
+          subtitle: 'Backlash adjustment & rigid clamping',
           to: '/products/detron/4-axis'
         },
         {

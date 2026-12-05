@@ -953,7 +953,7 @@ export default function HomePage() {
               {
                 num: "02",
                 title: "RCX Series (Roller Gear Cam)",
-                desc: "Zero-backlash roller gear cam 4th axis tables delivering rapid 83.3 RPM indexing and wear-free precision.",
+                desc: "Backlash roller gear cam 4th axis tables delivering rapid 83.3 RPM indexing and wear-free precision.",
                 link: "/products/detron/rcx-series",
                 img: "/images/products_detron/4th_axis.png",
                 icon: (
@@ -979,7 +979,7 @@ export default function HomePage() {
               {
                 num: "04",
                 title: "RCF Series (Roller Cam 5-Axis)",
-                desc: "Zero-backlash roller gear cam tilting tables with rear-motor configuration for compact envelopes.",
+                desc: "Backlash roller gear cam tilting tables with rear-motor configuration for compact envelopes.",
                 link: "/products/detron/rcf-series",
                 img: "/images/products_detron/5th_axis.png",
                 icon: (

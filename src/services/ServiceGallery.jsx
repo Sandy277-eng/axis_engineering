@@ -342,7 +342,7 @@ export default function ServiceGallery() {
               </p>
               <div style={styles.featureFooter}>
                 <SvgIcon name="check" size={14} color="#E30613" />
-                <span>Zero-Backlash Tuning</span>
+                <span>Backlash Tuning</span>
               </div>
             </div>
 

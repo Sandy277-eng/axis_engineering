@@ -132,7 +132,7 @@ export const PRODUCT_DATABASE = {
           {
             name: 'DV-170P',
             badge: 'Direct Drive Motor (DDM), 250 RPM High Speed',
-            description: 'Direct Drive torque motor rotary table delivering 250 RPM ultra-fast indexing and zero backlash. Equipped with high-precision optical encoder for direct feedback.',
+            description: 'Direct Drive torque motor rotary table delivering 250 RPM ultra-fast indexing and backlash. Equipped with high-precision optical encoder for direct feedback.',
             image: '/images/products_detron/4th_axis_pics/170mm/Dv170p.jpg',
             specs: {
               'Table Diameter': 'STD: No table / OPT: Ø 170 mm (6.69")',
@@ -1687,8 +1687,8 @@ export const PRODUCT_DATABASE = {
         products: [
           {
             name: 'RCF-170S / RCF-170H',
-            badge: 'Roller Gear Cam Drive, Zero-Backlash Tilting Table',
-            description: 'Zero-backlash roller gear cam drive tilting rotary table with dual lead cam shaft mechanism on both axes. -30° to +120° tilt range and 50 RPM rotary speed.',
+            badge: 'Roller Gear Cam Drive, Backlash Tilting Table',
+            description: 'Backlash roller gear cam drive tilting rotary table with dual lead cam shaft mechanism on both axes. -30° to +120° tilt range and 50 RPM rotary speed.',
             image: '/images/products_detron/5th_axis.png',
             specs: {
               'Table Diameter': 'Ø 170 mm (6.69")',
@@ -1710,7 +1710,7 @@ export const PRODUCT_DATABASE = {
           {
             name: 'RCF-210S / RCF-210H',
             badge: 'Roller Gear Cam Drive Tilting Table (P: 400/600 N.m / H: 600/800 N.m)',
-            description: 'Zero-backlash roller gear cam drive 210mm tilting rotary table with Ø65H7 center bore, delivering 50 RPM rotary speed and -30° to +120° tilt angle.',
+            description: 'Backlash roller gear cam drive 210mm tilting rotary table with Ø65H7 center bore, delivering 50 RPM rotary speed and -30° to +120° tilt angle.',
             image: '/images/products_detron/5th_axis.png',
             specs: {
               'Table Diameter': 'Ø 210 mm (8.27")',
@@ -1781,7 +1781,7 @@ export const PRODUCT_DATABASE = {
           {
             name: 'RCTFE-260HL',
             badge: 'Roller Gear Cam Trunnion 5th Axis, Hydraulic (600 / 1400 N.m)',
-            description: 'Flat supplemental base for 3-axis M/C trunnion type for lower center of gravity with zero-backlash roller gear cam drive. Delivers 50 RPM rotary speed and -120° to +30° tilt range.',
+            description: 'Flat supplemental base for 3-axis M/C trunnion type for lower center of gravity with backlash roller gear cam drive. Delivers 50 RPM rotary speed and -120° to +30° tilt range.',
             image: '/images/products_detron/5th_axis_pics/RXCFE/RTFCE-260HL.png',
             specs: {
               'Worktable Diameter': 'Ø 260 mm / Ø 10.23"',
@@ -1810,7 +1810,7 @@ export const PRODUCT_DATABASE = {
           {
             name: 'RCTFE-350H',
             badge: 'Roller Gear Cam Trunnion 5th Axis, Hydraulic (700 / 1800 N.m)',
-            description: 'Trunnion 5-axis table with Ø350mm table diameter and zero-backlash roller gear cam drive. Low gravity construction reduces vibration and maximizes cutting rigidity.',
+            description: 'Trunnion 5-axis table with Ø350mm table diameter and backlash roller gear cam drive. Low gravity construction reduces vibration and maximizes cutting rigidity.',
             image: '/images/products_detron/5th_axis_pics/RXCFE/RTFCE-350H.png',
             specs: {
               'Worktable Diameter': 'Ø 350 mm / Ø 13.78"',
@@ -2245,7 +2245,7 @@ export const PRODUCT_DATABASE = {
   },
   'rcf-series': {
     title: 'RCF Series (Roller Gear Cam Tilting Rotary Tables)',
-    description: 'Zero-backlash roller gear cam drive tilting rotary tables engineered for high-precision 5-face indexing, ultra-rigid machining, and compact machine envelopes.',
+    description: 'Backlash roller gear cam drive tilting rotary tables engineered for high-precision 5-face indexing, ultra-rigid machining, and compact machine envelopes.',
     folderPath: '/detron-frames/5th_axis',
     totalFrames: 240,
     items: [
@@ -2254,8 +2254,8 @@ export const PRODUCT_DATABASE = {
         products: [
           {
             name: 'RCF-170S / RCF-170H',
-            badge: 'Roller Gear Cam Drive, Zero-Backlash Tilting Table',
-            description: 'Zero-backlash roller gear cam drive tilting rotary table with dual lead cam shaft mechanism on both axes. -30° to +120° tilt range and 50 RPM rotary speed.',
+            badge: 'Roller Gear Cam Drive, Backlash Tilting Table',
+            description: 'Backlash roller gear cam drive tilting rotary table with dual lead cam shaft mechanism on both axes. -30° to +120° tilt range and 50 RPM rotary speed.',
             image: '/images/products_detron/5th_axis.png',
             specs: {
               'Table Diameter': 'Ø 170 mm (6.69")',
@@ -2282,7 +2282,7 @@ export const PRODUCT_DATABASE = {
           {
             name: 'RCF-210S / RCF-210H',
             badge: 'Roller Gear Cam Drive Tilting Table (P: 400/600 N.m / H: 600/800 N.m)',
-            description: 'Zero-backlash roller gear cam drive 210mm tilting rotary table with Ø65H7 center bore, delivering 50 RPM rotary speed and -30° to +120° tilt angle.',
+            description: 'Backlash roller gear cam drive 210mm tilting rotary table with Ø65H7 center bore, delivering 50 RPM rotary speed and -30° to +120° tilt angle.',
             image: '/images/products_detron/5th_axis.png',
             specs: {
               'Table Diameter': 'Ø 210 mm (8.27")',
@@ -2361,7 +2361,7 @@ export const PRODUCT_DATABASE = {
   },
   'rcx-series': {
     title: 'RCX Series (Roller Gear Cam 4th Axis Rotary Tables)',
-    description: 'Zero-backlash roller gear cam drive 4th axis rotary tables delivering ultra-fast indexing up to 83.3 RPM, high cutting rigidity, and permanent wear-free accuracy.',
+    description: 'Backlash roller gear cam drive 4th axis rotary tables delivering ultra-fast indexing up to 83.3 RPM, high cutting rigidity, and permanent wear-free accuracy.',
     folderPath: '/detron-frames/4th_axis',
     totalFrames: 240,
     items: [
@@ -2370,8 +2370,8 @@ export const PRODUCT_DATABASE = {
         products: [
           {
             name: 'RCX-170S / RCX-170H',
-            badge: 'Roller Gear Cam Drive, Zero-Backlash, 83.3 RPM',
-            description: 'Zero-backlash roller gear cam drive table with dual lead cam shaft mechanism. Preload adjustment completely eliminates backlash while delivering >80% transmission rate and ultra-low wear.',
+            badge: 'Roller Gear Cam Drive, Backlash, 83.3 RPM',
+            description: 'Backlash roller gear cam drive table with dual lead cam shaft mechanism. Preload adjustment completely eliminates backlash while delivering >80% transmission rate and ultra-low wear.',
             image: '/images/products_detron/4th_axis.png',
             specs: {
               'Table Diameter': 'Ø 170 mm (6.69")',
@@ -2398,8 +2398,8 @@ export const PRODUCT_DATABASE = {
         products: [
           {
             name: 'RCX-210S / RCX-210H',
-            badge: 'Roller Gear Cam Drive, Zero-Backlash, 83.3 RPM',
-            description: 'Medium size roller gear cam drive table with dual lead cam shaft mechanism, zero backlash, high rigidity consolidated spindle, and pneumatic or hydraulic clamping.',
+            badge: 'Roller Gear Cam Drive, Backlash, 83.3 RPM',
+            description: 'Medium size roller gear cam drive table with dual lead cam shaft mechanism, backlash, high rigidity consolidated spindle, and pneumatic or hydraulic clamping.',
             image: '/images/products_detron/4th_axis.png',
             specs: {
               'Table Diameter': 'Ø 210 mm (8.27")',
@@ -2427,7 +2427,7 @@ export const PRODUCT_DATABASE = {
           {
             name: 'RCX-250ES / RCX-250EH',
             badge: 'Roller Gear Cam Drive, Enlarged Table (Ø255mm)',
-            description: 'Enlarged Ø255mm worktable with roller gear cam drive technology. Provides 83.3 RPM high-speed rotation and zero backlash for multi-face component indexing.',
+            description: 'Enlarged Ø255mm worktable with roller gear cam drive technology. Provides 83.3 RPM high-speed rotation and backlash for multi-face component indexing.',
             image: '/images/products_detron/4th_axis.png',
             specs: {
               'Table Diameter': 'Ø 255 mm (10.04")',

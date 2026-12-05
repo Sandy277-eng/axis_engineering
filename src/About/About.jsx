@@ -28,7 +28,7 @@ const SPECIALTIES = [
   {
     icon: 'bolt',
     title: 'Direct Drive (DDR) Integration',
-    desc: 'High-speed zero-backlash torque-motor rotary tables tuned for continuous 5-axis sculpting, aerospace blisks, and medical implants.',
+    desc: 'High-speed backlash torque-motor rotary tables tuned for continuous 5-axis sculpting, aerospace blisks, and medical implants.',
   },
   {
     icon: 'hydraulic',
@@ -83,7 +83,7 @@ const BEST_PRACTICES = [
   {
     icon: 'cpu',
     title: 'Modern Technology',
-    desc: 'Dual-lead worm gear, Roller Gear Cam (zero backlash), and Direct Drive motor architectures matched precisely to cutting loads.',
+    desc: 'Dual-lead worm gear, Roller Gear Cam (backlash), and Direct Drive motor architectures matched precisely to cutting loads.',
   },
   {
     icon: 'clock',

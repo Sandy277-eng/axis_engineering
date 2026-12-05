@@ -270,10 +270,10 @@ export default function RcxSeries() {
       {/* HERO SECTION */}
       <section style={styles.heroSection}>
         <div style={styles.heroContainer}>
-          <div style={styles.heroBadge}>DETRON ZERO-BACKLASH 4TH AXIS SERIES</div>
+          <div style={styles.heroBadge}>DETRON BACKLASH 4TH AXIS SERIES</div>
           <h1 style={styles.heroTitle}>RCX Series Roller Gear Cam Rotary Tables</h1>
           <p style={styles.heroSubtitle}>
-            Zero-backlash roller gear cam drive 4th axis rotary tables delivering ultra-fast indexing up to 83.3 RPM, high cutting rigidity, and permanent maintenance-free accuracy.
+            Backlash roller gear cam drive 4th axis rotary tables delivering ultra-fast indexing up to 83.3 RPM, high cutting rigidity, and permanent maintenance-free accuracy.
           </p>
         </div>
       </section>
@@ -376,7 +376,7 @@ export default function RcxSeries() {
               <div style={styles.techIconBox}>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E30613" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               </div>
-              <h3 style={styles.techCardTitle}>Zero Backlash &amp; Preload Adjustment</h3>
+              <h3 style={styles.techCardTitle}>Backlash &amp; Preload Adjustment</h3>
               <p style={styles.techCardDesc}>
                 Dual lead cam design with preloaded roller contact completely eliminates backlash without gear wear, maintaining ultra-high indexing precision over long service life.
               </p>

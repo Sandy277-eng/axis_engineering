@@ -406,7 +406,7 @@ export default function AutoPalletChanger() {
                     <strong>CVR Series (Hydraulic Driven):</strong> Accommodates pallet sizes from <strong>660×500 mm to 1000×500 mm</strong> with a payload capacity of up to 300 kg per side. Features a 180° hydraulic exchange and high-precision taper positioning mechanism guaranteeing <strong>±0.005 mm repeatability</strong>.
                   </li>
                   <li>
-                    <strong>SVC Series (Roller Cam Driven):</strong> Tailored for traveling column centers, using a zero-backlash, wear-free roller cam drive for ultra-fast <strong>3.5-second pallet swaps</strong> and absolute encoder feedback for ultimate stability.
+                    <strong>SVC Series (Roller Cam Driven):</strong> Tailored for traveling column centers, using a backlash, wear-free roller cam drive for ultra-fast <strong>3.5-second pallet swaps</strong> and absolute encoder feedback for ultimate stability.
                   </li>
                 </ul>
               </div>

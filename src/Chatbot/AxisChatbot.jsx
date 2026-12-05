@@ -156,7 +156,7 @@ export default function AxisChatbot() {
           break;
 
         case 'cat_rcx':
-          bot.text = "**RCX Series 4th Axis Rotary Tables** — Zero-backlash roller gear cam drive mechanism delivering ultra-fast indexing up to 83.3 RPM, heavy cutting rigidity, and wear-free accuracy.";
+          bot.text = "**RCX Series 4th Axis Rotary Tables** — Backlash roller gear cam drive mechanism delivering ultra-fast indexing up to 83.3 RPM, heavy cutting rigidity, and wear-free accuracy.";
           bot.options = [
             { label: 'RCX-170S / RCX-170H  |  Ø170mm Roller Cam', value: 'prod_RCX-170S / RCX-170H' },
             { label: 'RCX-210S / RCX-210H  |  Ø210mm Roller Cam', value: 'prod_RCX-210S / RCX-210H' },
@@ -178,7 +178,7 @@ export default function AxisChatbot() {
           break;
 
         case 'cat_rcf':
-          bot.text = "**RCF / RFX Series Tilting Rotary Tables** — Zero-backlash roller gear cam drive mechanism delivering exceptional rigidity and high-accuracy indexing for compact machining envelopes.";
+          bot.text = "**RCF / RFX Series Tilting Rotary Tables** — Backlash roller gear cam drive mechanism delivering exceptional rigidity and high-accuracy indexing for compact machining envelopes.";
           bot.options = [
             { label: 'RCF-170S / RCF-170H  |  Ø170mm Roller Cam', value: 'prod_RCF-170S / RCF-170H' },
             { label: 'RCF-210S / RCF-210H  |  Ø210mm Roller Cam', value: 'prod_RCF-210S / RCF-210H' },
@@ -470,7 +470,7 @@ export default function AxisChatbot() {
     // RCX / RCS / Roller Gear Cam 4-Axis
     if (['rcx', 'rcs', 'roller gear 4th', 'roller cam 4th', 'roller cam 4 axis', 'rcx-170', 'rcx-210', 'rcx-250', 'rcx-255', 'rcx-320', 'rcx-400', 'rcx-500'].some(k => q.includes(k))) {
       return {
-        text: "**RCX Series 4th Axis Rotary Tables**\n\nEquipped with zero-backlash roller gear cam mechanisms and high-speed transmission (>80%), Detron RCX series tables deliver ultra-fast indexing up to 83.3 RPM, heavy cutting rigidity, and permanent wear-free accuracy.",
+        text: "**RCX Series 4th Axis Rotary Tables**\n\nEquipped with backlash roller gear cam mechanisms and high-speed transmission (>80%), Detron RCX series tables deliver ultra-fast indexing up to 83.3 RPM, heavy cutting rigidity, and permanent wear-free accuracy.",
         options: [
           { label: 'View RCX Series Catalogue', value: 'go_rcx_page' },
           { label: 'Browse All Categories',     value: 'browse_products' },
@@ -482,7 +482,7 @@ export default function AxisChatbot() {
     // RCF / Roller Gear Cam 5-Axis Tilting
     if (['rcf', 'rfx', 'roller cam 5th', 'roller cam 5 axis', 'roller cam tilt'].some(k => q.includes(k))) {
       return {
-        text: "**RCF / RFX Series Rotary Tables**\n\nEquipped with zero-backlash roller gear cam mechanisms and dual-axis tilting layout, Detron RCF series tables deliver superior rigidity, high repeatability, and space savings on multi-axis CNC machines.",
+        text: "**RCF / RFX Series Rotary Tables**\n\nEquipped with backlash roller gear cam mechanisms and dual-axis tilting layout, Detron RCF series tables deliver superior rigidity, high repeatability, and space savings on multi-axis CNC machines.",
         options: [
           { label: 'View RCF Series Catalogue', value: 'go_rcf_page' },
           { label: 'Browse All Categories',     value: 'browse_products' },
