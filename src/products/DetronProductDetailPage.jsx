@@ -4,6 +4,7 @@ import { PRODUCT_DATABASE } from './productData';
 import { getSpecificationUnit } from '../utils/specUnits';
 import Footer from '../Footer/Footer';
 import Header from '../Header';
+import DetronWatermark from '../components/DetronWatermark';
 
 export default function DetronProductDetailPage() {
   const { productId } = useParams();
@@ -94,7 +95,8 @@ export default function DetronProductDetailPage() {
         </div>
 
         {/* RIGHT COLUMN: SCROLLING DETAILS LIST */}
-        <div style={isMobile ? styles.rightScrollColMobile : styles.rightScrollColDesktop}>
+        <div className="detron-watermark-host" style={isMobile ? styles.rightScrollColMobile : styles.rightScrollColDesktop}>
+          <DetronWatermark opacity={0.10} />
           {/* CATEGORY HERO SECTION */}
           <section style={styles.heroSection}>
             <div style={styles.heroContent}>

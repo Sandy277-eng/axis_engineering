@@ -2,6 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Header from '../Header';
 import Footer from '../Footer/Footer';
+import IndiaPresenceMap from '../components/IndiaPresenceMap';
+import DetronWatermark from '../components/DetronWatermark';
+import FacilitySatelliteMap from '../components/FacilitySatelliteMap';
 
 const BUILDER_PARTNER_LOGOS = [
   { name: 'HURCO', src: '/logo_axis/HURCO.png' },
@@ -237,6 +240,12 @@ function AboutSvgIcon({ name, size = 20, color = 'currentColor' }) {
           <path d="M22 7l-10 7L2 7" />
         </svg>
       );
+    case 'whatsapp':
+      return (
+        <svg {...props}>
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+        </svg>
+      );
     case 'arrowRight':
       return (
         <svg {...props}>
@@ -390,7 +399,7 @@ export default function About() {
           <div className="about-grid-2" style={styles.profileSplit}>
             <div style={styles.profileMediaWrap}>
               <img
-                src="/images/axis.jpg"
+                src="logo_axis\axis_industry image.png"
                 alt="Axis Engineering Solutions CNC Workholding & Rotary Integration"
                 style={styles.profileImage}
               />
@@ -451,21 +460,15 @@ export default function About() {
           </div>
 
           <div className="about-grid-2" style={styles.contactMirrorGrid}>
-            {/* Left Column: Industry Image + Domain Expertise + Highlight Cards */}
+            {/* Left Column: Pan-India Network Map + Domain Expertise + Highlight Cards */}
             <div style={styles.showcaseCard}>
-              <div style={styles.showcaseMediaWrap}>
-                <img
-                  src="/logo_axis/axis_industry image.png"
-                  alt="Axis Engineering Solutions Facility & Detron Showcase"
-                  style={styles.showcaseImg}
-                />
-                <div style={styles.partnerOverlayBadge}>
-                  <AboutSvgIcon name="shield" size={14} color="#ffffff" />
-                  <span>AUTHORIZED DETRON DEALER</span>
-                </div>
-              </div>
+              <IndiaPresenceMap svgHeight={285} showBorder={false} />
 
               <div style={styles.showcaseBody}>
+                <div style={styles.dealerBadgePill}>
+                  <AboutSvgIcon name="shield" size={14} color="#dc2626" />
+                  <span>AUTHORIZED DETRON DEALER</span>
+                </div>
                 <h3 style={styles.showcaseLogoHeading}>
                   <span style={styles.showcaseLogoCropWrap}>
                     <img
@@ -531,15 +534,9 @@ export default function About() {
               </div>
 
               <div style={styles.mapFrameWrap}>
-                <iframe
+                <FacilitySatelliteMap
                   title="Axis Engineering Solutions Chennai Facility Location"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.899318854406!2d80.16193407507767!3d13.047686087274474!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526100732f1693%3A0x664ea1fc5b72f2c2!2sAxis%20Engineering%20Solutions!5e1!3m2!1sen!2sin!4v1718000000000!5m2!1sen!2sin"
-                  width="100%"
-                  height="280"
-                  style={{ border: 0, display: 'block' }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
+                  height={315}
                 />
               </div>
 
@@ -579,6 +576,26 @@ export default function About() {
                     </a>
                     <br />
                     <strong>Hours:</strong> Mon - Sat (9:00 AM - 6:00 PM)
+                  </p>
+                </div>
+
+                <div style={styles.whatsappDetailBlock}>
+                  <div style={styles.hqDetailHead}>
+                    <AboutSvgIcon name="whatsapp" size={16} color="#16a34a" />
+                    <span style={{ ...styles.hqDetailLabel, color: '#15803d' }}>WHATSAPP DIRECT SUPPORT</span>
+                  </div>
+                  <p style={styles.hqDetailText}>
+                    <strong>WhatsApp:</strong>{' '}
+                    <a
+                      href="https://wa.me/919003224117"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={styles.whatsappLink}
+                    >
+                      +91 90032 24117
+                    </a>
+                    <br />
+                    Rapid technical quotations, rotary sizing &amp; on-site service coordination
                   </p>
                 </div>
               </div>
@@ -741,7 +758,8 @@ export default function About() {
       </section>
 
       {/* SECTION 7: INTERACTIVE PORTFOLIO EXPLORER (preserved & elevated) */}
-      <section style={styles.sectionWhite}>
+      <section className="detron-watermark-host" style={styles.sectionWhite}>
+        <DetronWatermark opacity={0.10} />
         <div style={styles.container}>
           <div style={styles.sectionHeaderCenter}>
             <div style={styles.eyebrow}>COMPONENT &amp; WORKHOLDING PORTFOLIO</div>
@@ -1159,33 +1177,20 @@ const styles = {
     flexDirection: 'column',
     boxShadow: '0 8px 24px rgba(15, 23, 42, 0.04)',
   },
-  showcaseMediaWrap: {
-    position: 'relative',
-    backgroundColor: '#0f172a',
-    height: '250px',
-    overflow: 'hidden',
-  },
-  showcaseImg: {
-    width: '100%',
-    height: '100%',
-    objectFit: 'cover',
-    display: 'block',
-  },
-  partnerOverlayBadge: {
-    position: 'absolute',
-    top: '16px',
-    left: '16px',
+  dealerBadgePill: {
     display: 'inline-flex',
     alignItems: 'center',
-    gap: '8px',
-    backgroundColor: 'rgba(15, 23, 42, 0.9)',
-    border: '1px solid rgba(255,255,255,0.2)',
-    color: '#ffffff',
+    gap: '7px',
+    alignSelf: 'flex-start',
+    backgroundColor: '#fef2f2',
+    border: '1px solid #fecaca',
+    color: '#991b1b',
     fontSize: '11px',
-    fontWeight: '700',
+    fontWeight: '800',
     letterSpacing: '0.08em',
-    padding: '7px 12px',
+    padding: '6px 12px',
     borderRadius: '999px',
+    marginBottom: '14px',
   },
   showcaseBody: {
     padding: '28px',
@@ -1296,13 +1301,26 @@ const styles = {
   hqDetailsGrid: {
     display: 'flex',
     flexDirection: 'column',
-    gap: '14px',
+    gap: '12px',
+    flex: 1,
+    justifyContent: 'space-between',
   },
   hqDetailBlock: {
     padding: '12px 14px',
     backgroundColor: '#f8fafc',
     borderRadius: '10px',
     border: '1px solid #e2e8f0',
+  },
+  whatsappDetailBlock: {
+    padding: '12px 14px',
+    backgroundColor: '#f0fdf4',
+    borderRadius: '10px',
+    border: '1px solid #bbf7d0',
+  },
+  whatsappLink: {
+    color: '#15803d',
+    fontWeight: '700',
+    textDecoration: 'none',
   },
   hqDetailHead: {
     display: 'flex',

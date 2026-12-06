@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { PRODUCT_DATABASE } from './productData';
 import Footer from '../Footer/Footer';
 import Header from '../Header';
+import DetronWatermark from '../components/DetronWatermark';
 
 const CATEGORY_ID = 'intelligent-control';
 
@@ -422,7 +423,9 @@ export default function IntelligentControl() {
         </div>
       </section>
 
-      <section style={styles.relatedSection}>
+      {/* RELATED PRODUCTS */}
+      <section className="detron-watermark-host" style={styles.relatedSection}>
+        <DetronWatermark opacity={0.13} />
         <div style={styles.relatedWrapper}>
           <h2 style={styles.relatedHeading}>Related Products</h2>
           <div style={styles.relatedDivider} />
@@ -441,7 +444,11 @@ export default function IntelligentControl() {
                     className="related-card-img" 
                     onError={(e) => { e.target.src = '/images/detron.jpeg'; }} 
                   />
-                  <div className="related-card-badge">◈</div>
+                  <div className="related-card-badge">
+                    <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                      <polygon points="6 1 11 6 6 11 1 6" />
+                    </svg>
+                  </div>
                 </div>
                 <div className="related-card-bottom">
                   <h4 className="related-card-title">{rel.title}</h4>

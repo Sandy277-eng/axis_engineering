@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import Header from '../Header';
 import Footer from '../Footer/Footer';
+import DetronWatermark from '../components/DetronWatermark';
 
 // Crisp inline vector SVG icons — zero emojis
 function FixtureSvgIcon({ name, size = 20, color = '#E30613', strokeWidth = 2, style = {} }) {
@@ -456,7 +457,8 @@ export default function FixtureProducts() {
       </section>
 
       {/* ─── 4. BENTO CAPABILITIES: TARGET INDUSTRIES & IN-HOUSE MANUFACTURING ─── */}
-      <section style={styles.bentoSection}>
+      <section className="detron-watermark-host" style={styles.bentoSection}>
+        <DetronWatermark opacity={0.12} />
         <div style={styles.container}>
           <div style={styles.bentoGrid}>
             {/* Target Industries */}

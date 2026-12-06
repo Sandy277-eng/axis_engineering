@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Header from '../Header';
 import Footer from '../Footer/Footer';
+import DetronWatermark from '../components/DetronWatermark';
 
 // Inline Vector Icons (No emojis)
 const SvgIcon = ({ name, size = 20, color = 'currentColor', style = {} }) => {
@@ -207,7 +208,8 @@ export default function GalleryComingSoon({ type: propType }) {
       </div>
 
       {/* ─── 3. COMING SOON STATUS & HIGHLIGHTS ─── */}
-      <section style={styles.contentSection}>
+      <section className="detron-watermark-host" style={styles.contentSection}>
+        <DetronWatermark opacity={0.10} />
         <div style={styles.container}>
           {/* Status Alert Banner */}
           <div style={styles.statusBanner}>

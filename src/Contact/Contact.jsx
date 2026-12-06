@@ -1,188 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { gsap } from 'gsap';
-
-// Geographic outline polygon of India (lon, lat) — continuous clockwise around coast & northern borders
-const INDIA_BORDER_COORDS = [
-  [68.2, 23.7], [69.0, 22.8], [69.0, 22.2], [70.1, 20.8], [72.1, 21.6], [72.6, 21.7], [72.8, 20.3],
-  [72.8, 19.1], [73.3, 17.0], [73.8, 15.4], [74.4, 14.2], [74.9, 12.8], [75.8, 11.2], [76.2, 10.0], [76.9, 8.5], [77.55, 8.08],
-  [78.2, 8.8], [79.3, 9.3], [79.8, 10.3], [79.8, 11.9], [80.3, 13.1], [80.1, 15.5], [82.2, 16.9], [83.3, 17.7], [85.0, 19.3], [86.9, 20.8], [88.8, 21.6],
-  [88.8, 24.2], [88.4, 25.3], [89.8, 26.1], [90.0, 25.5], [92.4, 25.1], [91.9, 24.4], [91.2, 23.5], [91.6, 22.9], [92.6, 22.0], [93.1, 22.1],
-  [93.4, 24.0], [94.6, 24.6], [95.2, 26.1], [95.7, 27.3], [97.4, 28.2], [96.2, 29.1], [94.3, 29.1], [92.2, 27.9], [91.6, 26.8], [89.0, 26.8],
-  [88.9, 27.9], [88.1, 27.9], [88.0, 26.7], [86.5, 26.5], [84.2, 27.3], [81.2, 28.4], [80.3, 30.2], [79.1, 31.2], [78.6, 32.4], [79.4, 34.0],
-  [77.8, 35.6], [76.2, 36.8], [74.5, 37.0], [73.7, 34.8], [74.3, 33.4], [75.0, 32.6], [74.6, 31.7], [73.8, 30.2], [72.6, 29.1], [70.5, 27.6],
-  [69.5, 26.8], [70.8, 25.0], [68.9, 24.1]
-];
-
-function projectIndiaLatLon(lat, lon) {
-  const x = 14 + ((lon - 67.8) / 30.0) * 332;
-  const y = 12 + ((37.5 - lat) / 30.0) * 371;
-  return [Number(x.toFixed(1)), Number(y.toFixed(1))];
-}
-
-const INDIA_BORDER_PATH =
-  INDIA_BORDER_COORDS.map(([lon, lat], idx) => {
-    const [x, y] = projectIndiaLatLon(lat, lon);
-    return `${idx === 0 ? 'M' : 'L'}${x} ${y}`;
-  }).join(' ') + ' Z';
-
-const AXIS_INDIA_LOCATIONS = [
-  {
-    id: 'chennai',
-    city: 'Chennai',
-    state: 'Tamil Nadu',
-    role: 'Head Office (Ayanambakkam) & Ambattur Industrial Estate Hub',
-    lat: 13.0477,
-    lon: 80.1619,
-    isHQ: true,
-    showLabel: true,
-    labelDx: 8,
-    labelDy: 3,
-    mapUrl: 'https://maps.app.goo.gl/4hB7DMjNiiiabTDWA'
-  },
-  {
-    id: 'coimbatore',
-    city: 'Coimbatore',
-    state: 'Tamil Nadu',
-    role: 'Sales, Metrology & Field Service Support',
-    lat: 11.0168,
-    lon: 76.9558,
-    showLabel: true,
-    labelDx: -6,
-    labelDy: 12,
-    anchor: 'end',
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Coimbatore,Tamil+Nadu'
-  },
-  {
-    id: 'chittoor',
-    city: 'Chittoor',
-    state: 'Andhra Pradesh',
-    role: 'Regional Industrial & Workholding Support',
-    lat: 13.2172,
-    lon: 79.1003,
-    showLabel: false,
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Chittoor,Andhra+Pradesh'
-  },
-  {
-    id: 'bengaluru',
-    city: 'Bengaluru',
-    state: 'Karnataka',
-    role: 'CNC Integration & Aerospace Machining Support',
-    lat: 12.9716,
-    lon: 77.5946,
-    showLabel: true,
-    labelDx: -8,
-    labelDy: -4,
-    anchor: 'end',
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Bengaluru,Karnataka'
-  },
-  {
-    id: 'hyderabad',
-    city: 'Hyderabad',
-    state: 'Telangana',
-    role: 'Deccan Manufacturing & Defence Support',
-    lat: 17.385,
-    lon: 78.4867,
-    showLabel: true,
-    labelDx: 8,
-    labelDy: 3,
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Hyderabad,Telangana'
-  },
-  {
-    id: 'kolhapur',
-    city: 'Kolhapur',
-    state: 'Maharashtra',
-    role: 'Foundry & Automotive Component Support',
-    lat: 16.705,
-    lon: 74.2433,
-    showLabel: false,
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Kolhapur,Maharashtra'
-  },
-  {
-    id: 'pune',
-    city: 'Pune',
-    state: 'Maharashtra',
-    role: 'West India Automotive & Rotary Integration Hub',
-    lat: 18.5204,
-    lon: 73.8567,
-    showLabel: true,
-    labelDx: 8,
-    labelDy: 4,
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Pune,Maharashtra'
-  },
-  {
-    id: 'mumbai',
-    city: 'Mumbai',
-    state: 'Maharashtra',
-    role: 'Precision Tooling & Regional Technical Support',
-    lat: 19.076,
-    lon: 72.8777,
-    showLabel: true,
-    labelDx: -7,
-    labelDy: -3,
-    anchor: 'end',
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Mumbai,Maharashtra'
-  },
-  {
-    id: 'nashik',
-    city: 'Nashik',
-    state: 'Maharashtra',
-    role: 'Die-Mould & Machining Center Support',
-    lat: 19.9975,
-    lon: 73.7898,
-    showLabel: false,
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Nashik,Maharashtra'
-  },
-  {
-    id: 'ahmedabad',
-    city: 'Ahmedabad',
-    state: 'Gujarat',
-    role: 'Gujarat Industrial & Builder Integration Support',
-    lat: 23.0225,
-    lon: 72.5714,
-    showLabel: true,
-    labelDx: 8,
-    labelDy: 2,
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Ahmedabad,Gujarat'
-  },
-  {
-    id: 'rajkot',
-    city: 'Rajkot',
-    state: 'Gujarat',
-    role: 'Machine Tool & OEM Rotary Corridor',
-    lat: 22.3039,
-    lon: 70.8022,
-    showLabel: true,
-    labelDx: -7,
-    labelDy: 9,
-    anchor: 'end',
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Rajkot,Gujarat'
-  },
-  {
-    id: 'delhi',
-    city: 'Delhi NCR',
-    state: 'North India',
-    role: 'North India Automotive & Industrial Support',
-    lat: 28.6139,
-    lon: 77.209,
-    showLabel: true,
-    labelDx: 8,
-    labelDy: 3,
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=New+Delhi,India'
-  },
-  {
-    id: 'ludhiana',
-    city: 'Ludhiana',
-    state: 'Punjab',
-    role: 'Auto Parts & High-Volume CNC Support',
-    lat: 30.901,
-    lon: 75.8573,
-    showLabel: true,
-    labelDx: 8,
-    labelDy: 2,
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Ludhiana,Punjab'
-  }
-];
+import IndiaPresenceMap from '../components/IndiaPresenceMap';
+import DetronWatermark from '../components/DetronWatermark';
+import FacilitySatelliteMap from '../components/FacilitySatelliteMap';
 
 export default function ContactPage() {
   const navigate = useNavigate();
@@ -190,7 +11,6 @@ export default function ContactPage() {
   const leftContentRef = useRef(null);
   const imageRef = useRef(null);
   const highlightsRef = useRef(null);
-  const [selectedHubId, setSelectedHubId] = useState('chennai');
 
   const searchParams = new URLSearchParams(location.search);
   const initialProduct = searchParams.get('product') || '';
@@ -235,9 +55,6 @@ export default function ContactPage() {
   const handleBack = () => {
     navigate('/');
   };
-
-  const activeHub = AXIS_INDIA_LOCATIONS.find((loc) => loc.id === selectedHubId) || AXIS_INDIA_LOCATIONS[0];
-  const [hqX, hqY] = projectIndiaLatLon(AXIS_INDIA_LOCATIONS[0].lat, AXIS_INDIA_LOCATIONS[0].lon);
 
   return (
     <div style={styles.pageContainer}>
@@ -285,7 +102,8 @@ export default function ContactPage() {
       <div style={styles.splitWrapper}>
         
         {/* ================= LEFT HALF: WHITE SHOWCASE & MAP ================= */}
-        <div style={styles.leftHalf}>
+        <div className="detron-watermark-host" style={styles.leftHalf}>
+          <DetronWatermark opacity={0.09} />
           <div ref={leftContentRef} style={styles.leftContentWrapper}>
             
             <div style={styles.leftTopBlock}>
@@ -354,15 +172,11 @@ export default function ContactPage() {
                     Open in Maps ↗
                   </a>
                 </div>
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.899318854406!2d80.16193407507767!3d13.047686087274474!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526100732f1693%3A0x664ea1fc5b72f2c2!2sAxis%20Engineering%20Solutions!5e1!3m2!1sen!2sin!4v1718000000000!5m2!1sen!2sin"
-                  width="100%"
-                  height="265"
-                  style={styles.mapIframe}
+                <FacilitySatelliteMap
                   title="Axis Engineering Solutions Location Satellite View"
-                  allowFullScreen=""
-                  loading="lazy"
-                ></iframe>
+                  height={265}
+                  flexGrow
+                />
                 <div style={styles.mapFooterBar}>
                   <strong style={styles.mapFooterCity}>Chennai HQ &amp; Ambattur Hub</strong>
                   <span style={styles.mapFooterSub}>Ayanambakkam &amp; Ambattur Industrial Estate</span>
@@ -370,126 +184,7 @@ export default function ContactPage() {
               </div>
 
               {/* RIGHT: AXIS PAN-INDIA PRESENCE MAP */}
-              <div style={styles.mapContainer}>
-                <div style={styles.mapHeader}>
-                  <span style={styles.mapTitle}>INDIA PRESENCE (13 HUBS)</span>
-                  <a
-                    href={activeHub.mapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={styles.mapLinkBtn}
-                  >
-                    {activeHub.city} ↗
-                  </a>
-                </div>
-
-                <div style={styles.indiaMapSvgBox}>
-                  <svg viewBox="0 0 360 395" style={styles.indiaMapSvg} aria-label="Axis Engineering Solutions India Network Map">
-                    <path
-                      d={INDIA_BORDER_PATH}
-                      fill="#f1f5f9"
-                      stroke="#94a3b8"
-                      strokeWidth="1.6"
-                      strokeLinejoin="round"
-                    />
-
-                    {/* Radiating Service Lines from Chennai HQ */}
-                    {AXIS_INDIA_LOCATIONS.filter((loc) => !loc.isHQ).map((loc) => {
-                      const [cx, cy] = projectIndiaLatLon(loc.lat, loc.lon);
-                      const isSelected = loc.id === activeHub.id;
-                      return (
-                        <line
-                          key={`line-${loc.id}`}
-                          x1={hqX}
-                          y1={hqY}
-                          x2={cx}
-                          y2={cy}
-                          stroke={isSelected ? '#E30613' : 'rgba(227, 6, 19, 0.25)'}
-                          strokeWidth={isSelected ? '1.6' : '1'}
-                          strokeDasharray="3 3"
-                        />
-                      );
-                    })}
-
-                    {/* City Location Pins */}
-                    {AXIS_INDIA_LOCATIONS.map((loc) => {
-                      const [cx, cy] = projectIndiaLatLon(loc.lat, loc.lon);
-                      const isSelected = loc.id === activeHub.id;
-                      return (
-                        <g
-                          key={loc.id}
-                          style={{ cursor: 'pointer' }}
-                          onMouseEnter={() => setSelectedHubId(loc.id)}
-                          onClick={() => setSelectedHubId(loc.id)}
-                        >
-                          {(loc.isHQ || isSelected) && (
-                            <circle
-                              cx={cx}
-                              cy={cy}
-                              r={loc.isHQ ? 10 : 8}
-                              fill="rgba(227, 6, 19, 0.2)"
-                            />
-                          )}
-                          <circle
-                            cx={cx}
-                            cy={cy}
-                            r={loc.isHQ ? 5.2 : isSelected ? 4.8 : 3.6}
-                            fill={loc.isHQ || isSelected ? '#E30613' : '#0f172a'}
-                            stroke="#ffffff"
-                            strokeWidth="1.4"
-                          />
-                          {(loc.showLabel || isSelected) && (
-                            <text
-                              x={cx + (loc.labelDx ?? 7)}
-                              y={cy + (loc.labelDy ?? 3)}
-                              textAnchor={loc.anchor || 'start'}
-                              fontSize={loc.isHQ || isSelected ? '9.5' : '8.2'}
-                              fontWeight={loc.isHQ || isSelected ? '800' : '700'}
-                              fill={loc.isHQ || isSelected ? '#b91c1c' : '#334155'}
-                              style={{ pointerEvents: 'none', userSelect: 'none' }}
-                            >
-                              {loc.isHQ ? 'Chennai (HQ)' : loc.city}
-                            </text>
-                          )}
-                        </g>
-                      );
-                    })}
-                  </svg>
-                </div>
-
-                {/* Selected Hub Strip + City Pills */}
-                <div style={styles.indiaHubTray}>
-                  <div style={styles.indiaHubActiveRow}>
-                    <span style={styles.indiaHubDot} />
-                    <div style={{ minWidth: 0 }}>
-                      <div style={styles.indiaHubTitle}>
-                        {activeHub.city}, {activeHub.state}
-                      </div>
-                      <div style={styles.indiaHubRole}>{activeHub.role}</div>
-                    </div>
-                  </div>
-                  <div style={styles.indiaCityPills}>
-                    {AXIS_INDIA_LOCATIONS.map((loc) => {
-                      const active = loc.id === activeHub.id;
-                      return (
-                        <button
-                          key={loc.id}
-                          type="button"
-                          onClick={() => setSelectedHubId(loc.id)}
-                          style={{
-                            ...styles.indiaCityPill,
-                            backgroundColor: active ? '#E30613' : '#f1f5f9',
-                            color: active ? '#ffffff' : '#334155',
-                            borderColor: active ? '#E30613' : '#cbd5e1'
-                          }}
-                        >
-                          {loc.city}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
+              <IndiaPresenceMap svgHeight={225} compact />
             </div>
 
           </div>
@@ -932,66 +627,6 @@ const styles = {
   },
   mapFooterCity: { fontSize: '12px', fontWeight: '800', color: '#0f172a' },
   mapFooterSub: { fontSize: '11px', color: '#475569' },
-  indiaMapSvgBox: {
-    padding: '8px 10px 4px',
-    backgroundColor: '#ffffff',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center'
-  },
-  indiaMapSvg: {
-    width: '100%',
-    height: '205px',
-    display: 'block'
-  },
-  indiaHubTray: {
-    padding: '10px 12px 12px',
-    backgroundColor: '#f8fafc',
-    borderTop: '1px solid #e2e8f0',
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '8px',
-    marginTop: 'auto'
-  },
-  indiaHubActiveRow: {
-    display: 'flex',
-    alignItems: 'flex-start',
-    gap: '8px'
-  },
-  indiaHubDot: {
-    width: '8px',
-    height: '8px',
-    borderRadius: '50%',
-    backgroundColor: ACCENT_COLOR,
-    marginTop: '4px',
-    flexShrink: 0
-  },
-  indiaHubTitle: {
-    fontSize: '12px',
-    fontWeight: '800',
-    color: '#0f172a',
-    lineHeight: '1.25'
-  },
-  indiaHubRole: {
-    fontSize: '10.5px',
-    color: '#475569',
-    lineHeight: '1.35'
-  },
-  indiaCityPills: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    gap: '4px'
-  },
-  indiaCityPill: {
-    fontSize: '10px',
-    fontWeight: '700',
-    padding: '3px 7px',
-    borderRadius: '999px',
-    border: '1px solid #cbd5e1',
-    cursor: 'pointer',
-    lineHeight: '1.2',
-    transition: 'all 0.15s ease'
-  },
 
   /* ================= RIGHT HALF ================= */
   rightHalf: {

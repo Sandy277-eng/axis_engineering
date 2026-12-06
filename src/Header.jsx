@@ -225,11 +225,24 @@ export default function Header({ activePage }) {
   // Cascading Product MegaMenu states
   const [activeCategory, setActiveCategory] = useState(null);
   const [activeSeriesIndex, setActiveSeriesIndex] = useState(null);
+  const [col2OffsetTop, setCol2OffsetTop] = useState(0);
+  const [col3OffsetTop, setCol3OffsetTop] = useState(0);
+  const [subFlyoutTop, setSubFlyoutTop] = useState(0);
   const dropdownRef = useRef(null);
   const megaMenuParentRef = useRef(null);
   const megaMenuRef = useRef(null);
+  const col1Ref = useRef(null);
   const [dropdownOffsetLeft, setDropdownOffsetLeft] = useState(0);
   const leaveTimeoutRef = useRef(null);
+
+  const computeFlyoutTop = (rowEl, clearancePx = 28, bottomReservePx = 240) => {
+    if (!rowEl || !col1Ref.current) return 0;
+    const rowRect = rowEl.getBoundingClientRect();
+    const baseRect = col1Ref.current.getBoundingClientRect();
+    const rawTop = Math.max(0, rowRect.top - baseRect.top - clearancePx);
+    const maxTop = Math.max(0, window.innerHeight - baseRect.top - bottomReservePx);
+    return Math.round(Math.min(rawTop, maxTop));
+  };
 
   const handleOpenPanel = (panelName) => {
     if (leaveTimeoutRef.current) {
@@ -238,9 +251,12 @@ export default function Header({ activePage }) {
     }
     if (openMenu !== panelName) {
       setActiveSubPanel(null);
+      setSubFlyoutTop(0);
       if (panelName !== 'products') {
         setActiveCategory(null);
         setActiveSeriesIndex(null);
+        setCol2OffsetTop(0);
+        setCol3OffsetTop(0);
       }
     }
     setOpenMenu(panelName);
@@ -253,8 +269,11 @@ export default function Header({ activePage }) {
     leaveTimeoutRef.current = setTimeout(() => {
       setOpenMenu(null);
       setActiveSubPanel(null);
+      setSubFlyoutTop(0);
       setActiveCategory(null);
       setActiveSeriesIndex(null);
+      setCol2OffsetTop(0);
+      setCol3OffsetTop(0);
     }, 240);
   };
 
@@ -265,8 +284,11 @@ export default function Header({ activePage }) {
     }
     setOpenMenu(null);
     setActiveSubPanel(null);
+    setSubFlyoutTop(0);
     setActiveCategory(null);
     setActiveSeriesIndex(null);
+    setCol2OffsetTop(0);
+    setCol3OffsetTop(0);
   };
 
   useEffect(() => {
@@ -396,7 +418,7 @@ export default function Header({ activePage }) {
     {
       id: 'all',
       title: 'All Products',
-      link: '/products/detron',
+      link: '/products/detron/all',
       hasArrow: true,
       series: [
         {
@@ -1315,7 +1337,14 @@ export default function Header({ activePage }) {
                       <div
                         key={item.id}
                         className={`axis-drop-item ${isSubOpen ? 'sub-active' : ''}`}
-                        onMouseEnter={() => setActiveSubPanel(item.subItems ? item.id : null)}
+                        onMouseEnter={(e) => {
+                          if (item.subItems) {
+                            setActiveSubPanel(item.id);
+                            setSubFlyoutTop(Math.max(0, e.currentTarget.offsetTop - 34));
+                          } else {
+                            setActiveSubPanel(null);
+                          }
+                        }}
                         onClick={() => handleDropdownNavigation(item.to)}
                       >
                         <div className="axis-drop-icon-box" style={styles.itemIconBox}>
@@ -1341,7 +1370,14 @@ export default function Header({ activePage }) {
 
                 {/* Stage 2 Right Flyout for Core Technology */}
                 {activeAboutSub && (
-                  <div style={styles.flyoutCardRight} className="axis-flyout-right">
+                  <div
+                    style={{
+                      ...styles.flyoutCardRight,
+                      marginTop: `${subFlyoutTop}px`,
+                      transition: 'margin-top 0.16s ease'
+                    }}
+                    className="axis-flyout-right"
+                  >
                     <div style={styles.dropdownEyebrow}>CORE ENGINEERING TECHNOLOGIES</div>
                     {activeAboutSub.subItems.map((sub, sIdx) => (
                       <div
@@ -1405,16 +1441,19 @@ export default function Header({ activePage }) {
                 className="axis-panel-reveal"
               >
                 {/* Stage 1: Categories */}
-                <div style={styles.dropdownCol1}>
+                <div ref={col1Ref} style={styles.dropdownCol1}>
                   <div style={styles.panelHeader}>PRODUCT CATEGORIES</div>
                   {PRODUCT_MENU_CATEGORIES.map(cat => {
                     const isActive = activeCategory === cat.id;
                     return (
                       <div
                         key={cat.id}
-                        onMouseEnter={() => {
+                        onMouseEnter={(e) => {
                           setActiveCategory(cat.id);
                           setActiveSeriesIndex(null);
+                          const nextTop = computeFlyoutTop(e.currentTarget, 30, 220);
+                          setCol2OffsetTop(nextTop);
+                          setCol3OffsetTop(nextTop);
                         }}
                         onClick={() => handleDropdownNavigation(cat.link)}
                         className={`cascading-cat-item ${isActive ? 'active' : ''}`}
@@ -1442,7 +1481,14 @@ export default function Header({ activePage }) {
 
                 {/* Stage 2: Series / Lineup */}
                 {activeCategory && activeSeriesList.length > 0 && (
-                  <div style={styles.dropdownCol2Flyout} className="axis-flyout-right">
+                  <div
+                    style={{
+                      ...styles.dropdownCol2Flyout,
+                      marginTop: `${col2OffsetTop}px`,
+                      transition: 'margin-top 0.16s ease'
+                    }}
+                    className="axis-flyout-right"
+                  >
                     <div style={styles.panelHeader}>SERIES / LINEUP</div>
                     <div style={styles.scrollableContent}>
                       {activeSeriesList.map((s, idx) => {
@@ -1450,7 +1496,10 @@ export default function Header({ activePage }) {
                         return (
                           <div
                             key={idx}
-                            onMouseEnter={() => setActiveSeriesIndex(idx)}
+                            onMouseEnter={(e) => {
+                              setActiveSeriesIndex(idx);
+                              setCol3OffsetTop(computeFlyoutTop(e.currentTarget, 42, 320));
+                            }}
                             onClick={() => handleDropdownNavigation(s.link)}
                             className={`cascading-series-item ${isSeriesActive ? 'active' : ''}`}
                             style={{
@@ -1482,7 +1531,14 @@ export default function Header({ activePage }) {
 
                 {/* Stage 3: Specific Product Models */}
                 {activeCategory && activeSeriesIndex !== null && activeProductList.length > 0 && (
-                  <div style={styles.dropdownCol3Flyout} className="axis-flyout-right">
+                  <div
+                    style={{
+                      ...styles.dropdownCol3Flyout,
+                      marginTop: `${col3OffsetTop}px`,
+                      transition: 'margin-top 0.16s ease'
+                    }}
+                    className="axis-flyout-right"
+                  >
                     <div style={styles.productPanelHeader}>
                       <div style={{ display: 'flex', flexDirection: 'column' }}>
                         <span style={styles.productPanelTitle}>{selectedSeriesData?.name || 'Products'}</span>
@@ -1656,7 +1712,14 @@ export default function Header({ activePage }) {
               <div style={styles.cascadingRowRight} className="axis-panel-reveal">
                 {/* Stage 2 Left Flyout for Smart Sensors */}
                 {activeFixtureSub && (
-                  <div style={styles.flyoutCardLeft} className="axis-flyout-left">
+                  <div
+                    style={{
+                      ...styles.flyoutCardLeft,
+                      marginTop: `${subFlyoutTop}px`,
+                      transition: 'margin-top 0.16s ease'
+                    }}
+                    className="axis-flyout-left"
+                  >
                     <div style={styles.dropdownEyebrow}>SMART WORKHOLDING FEATURES</div>
                     {activeFixtureSub.subItems.map((sub, sIdx) => (
                       <div
@@ -1687,7 +1750,14 @@ export default function Header({ activePage }) {
                       <div
                         key={item.id}
                         className={`axis-drop-item ${item.subItems ? 'left-dir' : ''} ${isSubOpen ? 'sub-active' : ''}`}
-                        onMouseEnter={() => setActiveSubPanel(item.subItems ? item.id : null)}
+                        onMouseEnter={(e) => {
+                          if (item.subItems) {
+                            setActiveSubPanel(item.id);
+                            setSubFlyoutTop(Math.max(0, e.currentTarget.offsetTop - 34));
+                          } else {
+                            setActiveSubPanel(null);
+                          }
+                        }}
                         onClick={() => handleDropdownNavigation(item.to)}
                       >
                         {item.subItems && (
@@ -1725,7 +1795,7 @@ export default function Header({ activePage }) {
             onMouseEnter={handleCloseImmediately}
             onClick={() => handleCloseImmediately()}
           >
-            <span>CONTACT PANEL</span>
+            <span>CONTACT US</span>
             <HeaderSvgIcon name="chevronRight" size={12} strokeWidth={2.5} />
           </Link>
         </nav>

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import Footer from "../Footer/Footer";
 import Header from "../Header";
+import DetronWatermark from "../components/DetronWatermark";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -1069,7 +1070,7 @@ export default function HomePage() {
             <p style={styles.supplyBottomText}>
               We handle the full picture — supply, integration, and application support — so you get total control over your automation, not just a component.
             </p>
-            <Link to="/products/detron" style={styles.btnRedPrimary}>
+            <Link to="/products/detron/all" style={styles.btnRedPrimary}>
               VIEW ALL PRODUCTS &rarr;
             </Link>
           </div>
@@ -1343,7 +1344,8 @@ export default function HomePage() {
 
       {/* 8. TRUSTED MACHINE TOOL BUILDERS (DOWN SECTION) */}
       <div style={styles.sectionWrapperClip}>
-        <section id="home-partners" style={{ ...styles.sectionBoxCard, scrollMarginTop: "110px" }} className="section-box">
+        <section id="home-partners" style={{ ...styles.sectionBoxCard, scrollMarginTop: "110px" }} className="section-box detron-watermark-host">
+          <DetronWatermark opacity={0.085} />
           <div style={styles.sectionHeader}>
             <div style={styles.badgeContainerCentered}>
               <div style={styles.badgeLineHorizontal} />

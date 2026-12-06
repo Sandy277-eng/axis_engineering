@@ -4,6 +4,7 @@ import { PRODUCT_DATABASE } from './productData';
 import { getSpecificationUnit } from '../utils/specUnits';
 import Footer from '../Footer/Footer';
 import Header from '../Header';
+import DetronWatermark from '../components/DetronWatermark';
 
 export default function DetronModelDetailPage() {
   const { productId, modelName } = useParams();
@@ -431,7 +432,8 @@ export default function DetronModelDetailPage() {
       </section>
 
       {/* TECHNICAL DATA SHEET (SPECIFICATIONS) */}
-      <section style={styles.specsSection}>
+      <section className={relatedModels.length === 0 ? 'detron-watermark-host' : undefined} style={styles.specsSection}>
+        {relatedModels.length === 0 && <DetronWatermark opacity={0.12} />}
         <div style={styles.specsWrapper}>
           <h2 style={styles.specsHeading}>Technical Configurations & Dimensions</h2>
           <div style={styles.specsDivider} />
@@ -459,7 +461,8 @@ export default function DetronModelDetailPage() {
 
       {/* RELATED MODELS */}
       {relatedModels.length > 0 && (
-        <section style={styles.relatedSection}>
+        <section className="detron-watermark-host" style={styles.relatedSection}>
+          <DetronWatermark opacity={0.13} />
           <div style={styles.relatedWrapper}>
             <h2 style={styles.relatedHeading}>Other Models in this Category</h2>
             <div style={styles.relatedDivider} />

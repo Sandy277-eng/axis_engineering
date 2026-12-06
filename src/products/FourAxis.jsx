@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { PRODUCT_DATABASE } from './productData';
 import Footer from '../Footer/Footer';
 import Header from '../Header';
+import DetronWatermark from '../components/DetronWatermark';
 
 const CATEGORY_ID = '4-axis';
 
@@ -564,7 +565,8 @@ export default function FourAxis() {
       </section>
 
       {/* RELATED PRODUCTS */}
-      <section style={styles.relatedSection}>
+      <section className="detron-watermark-host" style={styles.relatedSection}>
+        <DetronWatermark opacity={0.13} />
         <div style={styles.relatedWrapper}>
           <h2 style={styles.relatedHeading}>Related Products</h2>
           <div style={styles.relatedDivider} />

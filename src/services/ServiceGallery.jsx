@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Header from '../Header';
 import Footer from '../Footer/Footer';
+import DetronWatermark from '../components/DetronWatermark';
 
 // ─── WORKSHOP GALLERY IMAGES ──────────────────────────────────────────────────
 const GALLERY_IMAGES = [
@@ -478,7 +479,8 @@ export default function ServiceGallery() {
       </section>
 
       {/* ─── 4. COMPLETE PHOTO GALLERY (CLEAN IMAGES ONLY, NO TEXT DETAILS) ─── */}
-      <section style={styles.galleryGridSection}>
+      <section className="detron-watermark-host" style={styles.galleryGridSection}>
+        <DetronWatermark opacity={0.095} />
         <div style={styles.container}>
           <div style={styles.sectionHeader}>
             <span style={styles.sectionEyebrow}>WORKSHOP ARCHIVE</span>

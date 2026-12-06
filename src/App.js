@@ -6,6 +6,7 @@ import './App.css';
 import HomePage from './Home/HomePage';
 import ContactPage from './Contact/Contact';
 import DetronProducts from './products/DetronProducts';
+import AllDetronProducts from './products/AllDetronProducts';
 import FixtureProducts from './products/FixtureProducts';
 import DetronProductDetailPage from './products/DetronProductDetailPage';
 import AboutPage from './About/About';
@@ -115,8 +116,11 @@ function App() {
               <Route path="/gallery/exhibitions" element={<GalleryComingSoon type="exhibitions" />} />
               <Route path="/services/exhibitions" element={<GalleryComingSoon type="exhibitions" />} />
               
-              {/* Main Detron category listing */}
+              {/* Discover Detron company profile & range overview */}
               <Route path="/products/detron" element={<DetronProducts />} />
+              {/* Full All Products catalog */}
+              <Route path="/products/detron/all" element={<AllDetronProducts />} />
+              <Route path="/products/all" element={<AllDetronProducts />} />
               
               {/* Specific product category routes */}
               <Route path="/products/detron/4-axis" element={<FourAxis />} />

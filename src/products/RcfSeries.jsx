@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { PRODUCT_DATABASE } from './productData';
 import Footer from '../Footer/Footer';
 import Header from '../Header';
+import DetronWatermark from '../components/DetronWatermark';
 
 const CATEGORY_ID = 'rcf-series';
 
@@ -284,7 +285,9 @@ export default function RcfSeries() {
       </div>
 
       {/* MAIN CATALOGUE CONTENT */}
-      <div style={styles.contentContainer}>
+      <div className="detron-watermark-host" style={{ width: '100%' }}>
+        <DetronWatermark opacity={0.115} />
+        <div style={styles.contentContainer}>
         {/* FILTER BAR */}
         <div style={styles.filterSection}>
           <div style={styles.filterTitle}>Filter by Size:</div>
@@ -379,6 +382,7 @@ export default function RcfSeries() {
               </Link>
             ))}
           </div>
+        </div>
         </div>
       </div>
 
