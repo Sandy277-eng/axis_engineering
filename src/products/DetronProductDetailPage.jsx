@@ -4,7 +4,7 @@ import { PRODUCT_DATABASE } from './productData';
 import { getSpecificationUnit } from '../utils/specUnits';
 import Footer from '../Footer/Footer';
 import Header from '../Header';
-import DetronWatermark from '../components/DetronWatermark';
+import DetronText from '../components/DetronText';
 
 export default function DetronProductDetailPage() {
   const { productId } = useParams();
@@ -68,7 +68,7 @@ export default function DetronProductDetailPage() {
       <Header activePage="detron" />
 
       {/* HEADER SPACER */}
-      <div style={{ height: '140px' }} />
+      <div style={{ height: '82px' }} />
 
       {/* SPLIT COLUMN DETAILS & ANIMATION PANEL */}
       <div style={{
@@ -95,14 +95,13 @@ export default function DetronProductDetailPage() {
         </div>
 
         {/* RIGHT COLUMN: SCROLLING DETAILS LIST */}
-        <div className="detron-watermark-host" style={isMobile ? styles.rightScrollColMobile : styles.rightScrollColDesktop}>
-          <DetronWatermark opacity={0.10} />
+        <div style={isMobile ? styles.rightScrollColMobile : styles.rightScrollColDesktop}>
           {/* CATEGORY HERO SECTION */}
           <section style={styles.heroSection}>
             <div style={styles.heroContent}>
-              <span style={styles.heroBadge}>DETRON INDUSTRIAL RANGE</span>
-              <h1 style={styles.heroTitle}>{productData.title}</h1>
-              <p style={styles.heroDescription}>{productData.description}</p>
+              <span style={styles.heroBadge}><DetronText>DETRON INDUSTRIAL RANGE</DetronText></span>
+              <h1 style={styles.heroTitle}><DetronText>{productData.title}</DetronText></h1>
+              <p style={styles.heroDescription}><DetronText>{productData.description}</DetronText></p>
               <div style={styles.heroDivider} />
             </div>
           </section>
@@ -128,7 +127,7 @@ export default function DetronProductDetailPage() {
                           onClick={() => toggleProduct(item.size, prod.name)}
                         >
                           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                            <h5 style={styles.accordionTitle}>{prod.name}</h5>
+                            <h5 style={styles.accordionTitle}><DetronText>{prod.name}</DetronText></h5>
                             <span style={styles.accordionBadge}>{prod.badge}</span>
                           </div>
                           <span style={styles.accordionIndicator}>
@@ -141,7 +140,7 @@ export default function DetronProductDetailPage() {
                           <div style={styles.accordionContent}>
                             {/* Left Specs Side */}
                             <div style={styles.modelDetailsHalf}>
-                              <p style={styles.modelText}>{prod.description}</p>
+                              <p style={styles.modelText}><DetronText>{prod.description}</DetronText></p>
                               
                               <table style={styles.specTable}>
                                 <thead>
@@ -207,7 +206,7 @@ const styles = {
   container: {
     width: '100%',
     fontFamily: "var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif)",
-    backgroundColor: '#ffffff',
+    backgroundColor: 'transparent',
     color: '#0f172a',
     margin: 0,
     padding: 0,
@@ -346,9 +345,9 @@ const styles = {
   leftFixedColDesktop: {
     width: '45vw',
     position: 'fixed',
-    top: '140px',
+    top: '82px',
     left: 0,
-    height: 'calc(100vh - 140px)',
+    height: 'calc(100vh - 82px)',
     overflow: 'hidden',
     borderRight: '1px solid #e2e8f0',
     backgroundColor: '#f8fafc',
@@ -417,8 +416,8 @@ const styles = {
     display: 'flex',
     flexDirection: 'column',
     gap: '36px',
-    backgroundColor: '#ffffff',
-    minHeight: 'calc(100vh - 140px)'
+    backgroundColor: 'rgba(255, 255, 255, 0.62)',
+    minHeight: 'calc(100vh - 82px)'
   },
 
   /* RIGHT SCROLL PANEL (MOBILE) */
@@ -429,7 +428,7 @@ const styles = {
     display: 'flex',
     flexDirection: 'column',
     gap: '28px',
-    backgroundColor: '#ffffff'
+    backgroundColor: 'rgba(255, 255, 255, 0.62)'
   },
 
   specificationsHeading: {

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { PRODUCT_DATABASE } from './productData';
 import Footer from '../Footer/Footer';
 import Header from '../Header';
-import DetronWatermark from '../components/DetronWatermark';
+import DetronText from '../components/DetronText';
 
 const CATEGORY_ID = 'rcx-series';
 
@@ -266,13 +266,13 @@ export default function RcxSeries() {
       <Header activePage="detron" />
 
       {/* HEADER SPACER TO PREVENT ANY OVERLAPPING */}
-      <div style={{ height: '140px' }} />
+      <div style={{ height: '82px' }} />
 
       {/* HERO SECTION */}
       <section style={styles.heroSection}>
         <div style={styles.heroOverlay} />
         <div style={styles.heroContainer}>
-          <div style={styles.heroBadge}>DETRON BACKLASH 4TH AXIS SERIES</div>
+          <div style={styles.heroBadge}><DetronText>DETRON BACKLASH 4TH AXIS SERIES</DetronText></div>
           <h1 style={styles.heroTitle}>RCX Series Roller Gear Cam Rotary Tables</h1>
           <p style={styles.heroSubtitle}>
             Backlash roller gear cam drive 4th axis rotary tables delivering ultra-fast indexing up to 83.3 RPM, high cutting rigidity, and permanent maintenance-free accuracy.
@@ -285,15 +285,14 @@ export default function RcxSeries() {
         <div style={styles.contentContainer}>
           <Link to="/" style={styles.breadLink}>Home</Link>
           <span style={styles.breadSep}>/</span>
-          <Link to="/products/detron" style={styles.breadLink}>Detron Products</Link>
+          <Link to="/products/detron" style={styles.breadLink}><DetronText>Detron Products</DetronText></Link>
           <span style={styles.breadSep}>/</span>
           <span style={styles.breadCurrent}>RCX Series</span>
         </div>
       </div>
 
       {/* MAIN CATALOGUE CONTENT */}
-      <div className="detron-watermark-host" style={{ width: '100%' }}>
-        <DetronWatermark opacity={0.115} />
+      <div style={{ width: '100%' }}>
         <div style={styles.contentContainer}>
         {/* FILTER BAR */}
         <div style={styles.filterSection}>
@@ -328,7 +327,7 @@ export default function RcxSeries() {
                     <div className="rcx-group-tag">{group.size}</div>
                     <h3 className="rcx-card-title">{product.name}</h3>
                     {product.badge && <span className="rcx-card-badge">{product.badge}</span>}
-                    <p className="rcx-card-desc">{product.description}</p>
+                    <p className="rcx-card-desc"><DetronText>{product.description}</DetronText></p>
                     
                     {product.specs && (
                       <div className="rcx-card-specs">
@@ -365,7 +364,7 @@ export default function RcxSeries() {
         {/* DETRON ENGINEERING HIGHLIGHTS */}
         <div style={styles.techSection}>
           <div style={styles.techBadge}>ROLLER GEAR CAM TECHNOLOGY</div>
-          <h2 style={styles.techTitle}>Why Choose Detron RCX Series Roller Gear Cam Tables?</h2>
+          <h2 style={styles.techTitle}><DetronText>Why Choose Detron RCX Series Roller Gear Cam Tables?</DetronText></h2>
           <div style={styles.techGrid}>
             <div style={styles.techCard}>
               <div style={styles.techIconBox}>
@@ -400,7 +399,7 @@ export default function RcxSeries() {
         {/* RELATED CATEGORIES */}
         <div style={styles.relatedSection}>
           <div style={styles.relatedHeader}>
-            <h2 style={styles.relatedTitle}>Explore Other Detron Product Categories</h2>
+            <h2 style={styles.relatedTitle}><DetronText>Explore Other Detron Product Categories</DetronText></h2>
             <Link to="/products/detron" style={styles.viewAllLink}>VIEW ALL CATEGORIES &gt;</Link>
           </div>
           <div style={styles.relatedGrid}>
@@ -413,7 +412,7 @@ export default function RcxSeries() {
                 <div className="rcx-related-img">
                   <img src={cat.img} alt={cat.title} style={{ maxHeight: '100px', maxWidth: '85%', objectFit: 'contain' }} />
                 </div>
-                <div className="rcx-related-title">{cat.title}</div>
+                <div className="rcx-related-title"><DetronText>{cat.title}</DetronText></div>
               </Link>
             ))}
           </div>
@@ -428,7 +427,7 @@ export default function RcxSeries() {
 
 const styles = {
   container: {
-    backgroundColor: '#f8fafc',
+    backgroundColor: 'transparent',
     color: '#0f172a',
     minHeight: '100vh',
     display: 'flex',

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { PRODUCT_DATABASE } from './products/productData';
+import DetronText from './components/DetronText';
 
 // Crisp inline vector SVG icons — zero Unicode emojis
 function HeaderSvgIcon({ name, size = 16, color = 'currentColor', strokeWidth = 1.9, style = {} }) {
@@ -945,7 +946,7 @@ export default function Header({ activePage }) {
       id: 'in-house-mfg',
       icon: 'building',
       title: 'In-House CAD & Build',
-      subtitle: 'Ambattur Facility • Design, Trial & Validation',
+      subtitle: 'Ayanambakkam Facility • Design, Trial & Validation',
       to: '/products/fixtures#manufacturing'
     },
     {
@@ -1011,13 +1012,14 @@ export default function Header({ activePage }) {
           }
         }
         .axis-phone-ticker-viewport {
-          width: 175px;
-          max-width: 46vw;
+          flex: 1;
+          min-width: 0;
+          width: 100%;
           overflow: hidden;
           display: inline-flex;
           align-items: center;
-          mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
-          -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+          -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
         }
         .axis-phone-ticker-track {
           display: inline-flex;
@@ -1025,7 +1027,7 @@ export default function Header({ activePage }) {
           width: max-content;
           white-space: nowrap;
           will-change: transform;
-          animation: axisPhoneLeftToRight 12s linear infinite;
+          animation: axisPhoneLeftToRight 26s linear infinite;
         }
         .axis-phone-ticker-viewport:hover .axis-phone-ticker-track {
           animation-play-state: paused;
@@ -1201,28 +1203,28 @@ export default function Header({ activePage }) {
       {/* ─── TOP BAR ─── */}
       <div style={styles.topBar}>
         <div style={styles.topBarLeft}>
-          <span style={styles.contactItem}>
-            <HeaderSvgIcon name="phone" size={12} color="#E30613" strokeWidth={2.2} style={{ marginRight: '6px' }} />
+          <span style={{ ...styles.contactItem, width: '100%' }}>
+            <HeaderSvgIcon name="phone" size={12} color="#E30613" strokeWidth={2.2} style={{ marginRight: '8px', flexShrink: 0 }} />
             <span className="axis-phone-ticker-viewport" aria-label="+91 90032 24117, +91 98849 12280, +91 98946 96637">
               <span className="axis-phone-ticker-track">
-                {['+91 90032 24117', '+91 98946 96637', '+91 98849 12280'].map((num, idx) => (
+                {[
+                  '+91 90032 24117', '+91 98946 96637', '+91 98849 12280',
+                  '+91 90032 24117', '+91 98946 96637', '+91 98849 12280'
+                ].map((num, idx) => (
                   <strong key={`p1-${idx}`} style={styles.phoneTickerChunk}>
                     {num}
                   </strong>
                 ))}
-                {['+91 90032 24117', '+91 98946 96637', '+91 98849 12280'].map((num, idx) => (
+                {[
+                  '+91 90032 24117', '+91 98946 96637', '+91 98849 12280',
+                  '+91 90032 24117', '+91 98946 96637', '+91 98849 12280'
+                ].map((num, idx) => (
                   <strong key={`p2-${idx}`} style={styles.phoneTickerChunk} aria-hidden="true">
                     {num}
                   </strong>
                 ))}
               </span>
             </span>
-          </span>
-          <span style={styles.contactItem}>
-            <HeaderSvgIcon name="globe" size={12} color="#94a3b8" strokeWidth={2} style={{ marginRight: '5px' }} />
-            <Link to="/contact" style={styles.topContactLink} onMouseEnter={handleCloseImmediately}>
-              CONTACT US
-            </Link>
           </span>
         </div>
         <div style={styles.topBarRight}>
@@ -1260,14 +1262,20 @@ export default function Header({ activePage }) {
                       onError={(e) => { e.target.src = '/images/detron.jpeg'; }}
                     />
                     <div style={styles.suggestionDetails}>
-                      <span className="search-item-name" style={styles.suggestionName}>{suggestion.name}</span>
-                      <span style={styles.suggestionCat}>{suggestion.categoryTitle}</span>
+                      <span className="search-item-name" style={styles.suggestionName}><DetronText>{suggestion.name}</DetronText></span>
+                      <span style={styles.suggestionCat}><DetronText>{suggestion.categoryTitle}</DetronText></span>
                     </div>
                   </div>
                 ))}
               </div>
             )}
           </div>
+          <span style={{ ...styles.contactItem, flexShrink: 0 }}>
+            <HeaderSvgIcon name="globe" size={12} color="#94a3b8" strokeWidth={2} style={{ marginRight: '5px' }} />
+            <Link to="/contact" style={styles.topContactLink} onMouseEnter={handleCloseImmediately}>
+              CONTACT US
+            </Link>
+          </span>
         </div>
       </div>
 
@@ -1593,7 +1601,7 @@ export default function Header({ activePage }) {
             onMouseEnter={handleCloseImmediately}
             onClick={() => handleCloseImmediately()}
           >
-            <span>DISCOVER DETRON</span>
+            <span>DISCOVER <DetronText>DETRON</DetronText></span>
           </Link>
 
           {/* 5. GALLERY DROPDOWN PANEL */}
@@ -1821,16 +1829,17 @@ const styles = {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
+    gap: '20px',
     borderBottom: '1px solid #1c1c1c',
     fontFamily: "var(--font-sans, 'Inter', sans-serif)"
   },
-  topBarLeft: { display: 'flex', gap: '18px', alignItems: 'center' },
-  topBarRight: { display: 'flex', gap: '16px', alignItems: 'center' },
-  contactItem: { color: '#f8fafc', display: 'inline-flex', alignItems: 'center' },
+  topBarLeft: { display: 'flex', flex: 1, minWidth: 0, alignItems: 'center' },
+  topBarRight: { display: 'flex', gap: '16px', alignItems: 'center', flexShrink: 0 },
+  contactItem: { color: '#f8fafc', display: 'inline-flex', alignItems: 'center', minWidth: 0 },
   phoneTickerChunk: {
     fontVariantNumeric: 'tabular-nums',
     letterSpacing: '0.02em',
-    paddingRight: '76px',
+    paddingRight: '96px',
     display: 'inline-block',
     whiteSpace: 'nowrap'
   },

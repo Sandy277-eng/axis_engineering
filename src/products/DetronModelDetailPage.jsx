@@ -4,7 +4,7 @@ import { PRODUCT_DATABASE } from './productData';
 import { getSpecificationUnit } from '../utils/specUnits';
 import Footer from '../Footer/Footer';
 import Header from '../Header';
-import DetronWatermark from '../components/DetronWatermark';
+import DetronText from '../components/DetronText';
 
 export default function DetronModelDetailPage() {
   const { productId, modelName } = useParams();
@@ -319,15 +319,15 @@ export default function DetronModelDetailPage() {
       <Header activePage="detron" />
 
       {/* HEADER SPACER */}
-      <div style={{ height: '140px' }} />
+      <div style={{ height: '82px' }} />
 
       {/* BREADCRUMBS */}
       <div style={styles.breadcrumbWrapper}>
         <div style={styles.breadcrumb}>
           <Link to="/" style={styles.breadLink}>Home</Link> &raquo; 
-          <Link to="/products/detron" style={styles.breadLink}> Detron Products</Link> &raquo; 
-          <Link to={`/products/detron/${productId}`} style={styles.breadLink}> {categoryData.title}</Link> &raquo; 
-          <span style={styles.breadActive}> {product.name} Details</span>
+          <Link to="/products/detron" style={styles.breadLink}> <DetronText>Detron Products</DetronText></Link> &raquo; 
+          <Link to={`/products/detron/${productId}`} style={styles.breadLink}> <DetronText>{categoryData.title}</DetronText></Link> &raquo; 
+          <span style={styles.breadActive}> <DetronText>{product.name}</DetronText> Details</span>
         </div>
       </div>
 
@@ -358,10 +358,10 @@ export default function DetronModelDetailPage() {
 
           {/* RIGHT SIDE: INFO & ENQUIRY */}
           <div style={styles.rightCol}>
-            <span style={styles.productBadge}>{product.badge}</span>
-            <h1 style={styles.productTitle}>{product.name}</h1>
+            <span style={styles.productBadge}><DetronText>{product.badge}</DetronText></span>
+            <h1 style={styles.productTitle}><DetronText>{product.name}</DetronText></h1>
             <h4 style={styles.sizeGroupLabel}>Category Group: {sizeGroup}</h4>
-            <p style={styles.productDescription}>{product.description}</p>
+            <p style={styles.productDescription}><DetronText>{product.description}</DetronText></p>
 
             {/* ENQUIRY CARD */}
             <div style={styles.enquiryCard}>
@@ -432,8 +432,7 @@ export default function DetronModelDetailPage() {
       </section>
 
       {/* TECHNICAL DATA SHEET (SPECIFICATIONS) */}
-      <section className={relatedModels.length === 0 ? 'detron-watermark-host' : undefined} style={styles.specsSection}>
-        {relatedModels.length === 0 && <DetronWatermark opacity={0.12} />}
+      <section style={styles.specsSection}>
         <div style={styles.specsWrapper}>
           <h2 style={styles.specsHeading}>Technical Configurations & Dimensions</h2>
           <div style={styles.specsDivider} />
@@ -461,8 +460,7 @@ export default function DetronModelDetailPage() {
 
       {/* RELATED MODELS */}
       {relatedModels.length > 0 && (
-        <section className="detron-watermark-host" style={styles.relatedSection}>
-          <DetronWatermark opacity={0.13} />
+        <section style={styles.relatedSection}>
           <div style={styles.relatedWrapper}>
             <h2 style={styles.relatedHeading}>Other Models in this Category</h2>
             <div style={styles.relatedDivider} />
@@ -502,7 +500,7 @@ const styles = {
   container: {
     width: '100%',
     fontFamily: "var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif)",
-    backgroundColor: '#ffffff',
+    backgroundColor: 'transparent',
     color: '#0f172a',
     margin: 0,
     padding: 0,
@@ -746,7 +744,7 @@ const styles = {
   specsSection: {
     width: '100%',
     padding: '40px 0 60px 0',
-    backgroundColor: '#f8fafc',
+    backgroundColor: 'rgba(248, 250, 252, 0.52)',
     borderTop: '1px solid #e2e8f0',
     borderBottom: '1px solid #e2e8f0'
   },
@@ -771,7 +769,7 @@ const styles = {
   },
   relatedSection: {
     width: '100%',
-    backgroundColor: '#ffffff',
+    backgroundColor: 'rgba(255, 255, 255, 0.58)',
     padding: '60px 0 80px 0',
     borderTop: '1px solid #e2e8f0'
   },

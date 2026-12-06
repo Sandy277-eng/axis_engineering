@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { PRODUCT_DATABASE } from './productData';
 import Footer from '../Footer/Footer';
 import Header from '../Header';
-import DetronWatermark from '../components/DetronWatermark';
+import DetronText from '../components/DetronText';
 
 const CATEGORY_ID = '5-axis';
 
@@ -320,7 +320,7 @@ export default function FiveAxis() {
       <Header activePage="detron" />
 
       {/* HEADER SPACER */}
-      <div style={{ height: '140px' }} />
+      <div style={{ height: '82px' }} />
 
       {/* HERO BANNER */}
       <section style={styles.heroSection}>
@@ -328,27 +328,27 @@ export default function FiveAxis() {
         <div style={styles.heroContent}>
           <div style={styles.breadcrumb}>
             <Link to="/" style={styles.breadLink}>Home</Link> &raquo; 
-            <Link to="/products/detron" style={styles.breadLink}> Detron Products</Link> &raquo; 
+            <Link to="/products/detron" style={styles.breadLink}> <DetronText>Detron Products</DetronText></Link> &raquo; 
             <span style={styles.breadActive}> 5 Axis Tilt Rotary Tables</span>
           </div>
-          <h1 style={styles.heroTitle}>{categoryData.title}</h1>
-          <p style={styles.heroSub}>{categoryData.description}</p>
+          <h1 style={styles.heroTitle}><DetronText>{categoryData.title}</DetronText></h1>
+          <p style={styles.heroSub}><DetronText>{categoryData.description}</DetronText></p>
         </div>
       </section>
 
       {/* DETRON BRAND HEADER BUTTON */}
       <div style={styles.brandButtonContainer}>
-        <div style={styles.brandButton}>DETRON</div>
+        <div style={styles.brandButton}><DetronText>DETRON</DetronText></div>
       </div>
 
       {/* DETRON 5-AXIS OVERVIEW & TECHNOLOGY SECTION */}
-      <section style={{ backgroundColor: '#ffffff', padding: '48px 24px', borderBottom: '1px solid #e2e8f0' }}>
+      <section style={{ backgroundColor: 'rgba(255, 255, 255, 0.56)', padding: '48px 24px', borderBottom: '1px solid #e2e8f0' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto', textAlign: 'left' }}>
           <span style={{ fontSize: '12px', fontWeight: '900', color: '#E30613', letterSpacing: '2px', textTransform: 'uppercase' }}>
             PRECISION CORE & ADVANCED MULTI-FACE MACHINING
           </span>
           <h2 style={{ fontSize: '28px', fontWeight: '900', color: '#0f172a', margin: '8px 0 20px 0', lineHeight: '1.3' }}>
-            Precision Core for Complex Geometries: detron 5-Axis Rotary Tables by Axis Engineering
+            Precision Core for Complex Geometries: <DetronText>detron</DetronText> 5-Axis Rotary Tables by Axis Engineering
           </h2>
           <div style={{ width: '60px', height: '4px', backgroundColor: '#E30613', marginBottom: '24px', borderRadius: '2px' }} />
           
@@ -416,7 +416,7 @@ export default function FiveAxis() {
             <div style={{ flex: 1, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '28px', fontSize: '15px', lineHeight: '1.75', color: '#334155' }}>
               <div style={{ backgroundColor: '#f8fafc', padding: '24px', borderRadius: '8px', borderLeft: '4px solid #E30613', boxShadow: '0 2px 10px rgba(0,0,0,0.03)' }}>
                 <p style={{ margin: '0 0 16px 0' }}>
-                  When manufacturing complex aerospace impellers, medical implants, automotive components, and die-molds, <strong>Axis Engineering</strong> provides Detron’s 5-axis tilt-rotary tables as the definitive competitive key. With faceplate diameters ranging from <strong>Ø100 mm to Ø800 mm</strong>, our 5-axis systems transform standard 3-axis CNC machines into advanced 5-face machining centers, unlocking continuous multi-sided capability.
+                  When manufacturing complex aerospace impellers, medical implants, automotive components, and die-molds, <strong>Axis Engineering</strong> provides <DetronText>Detron</DetronText>’s 5-axis tilt-rotary tables as the definitive competitive key. With faceplate diameters ranging from <strong>Ø100 mm to Ø800 mm</strong>, our 5-axis systems transform standard 3-axis CNC machines into advanced 5-face machining centers, unlocking continuous multi-sided capability.
                 </p>
                 <p style={{ margin: 0 }}>
                   Engineered with advanced drive options—including <strong>Dual-Lead Worm Drives</strong> for high-rigidity heavy cutting, backlash <strong>Roller Cams</strong> for smooth contouring paths, and <strong>Direct Drive Motors (DDM)</strong> for high-frequency 3C indexing—our 5-axis systems maintain immense clamping torque even at extreme tilt angles, guaranteeing structural stability.
@@ -540,7 +540,7 @@ export default function FiveAxis() {
                           </Link>
                         </h4>
                         <span className="aishmo-card-badge">{prod.badge}</span>
-                        <p className="aishmo-card-desc">{prod.description}</p>
+                        <p className="aishmo-card-desc"><DetronText>{prod.description}</DetronText></p>
                         
                         <div className="aishmo-card-specs">
                           <div className="aishmo-spec-row">
@@ -582,8 +582,7 @@ export default function FiveAxis() {
       </section>
 
       {/* RELATED PRODUCTS */}
-      <section className="detron-watermark-host" style={styles.relatedSection}>
-        <DetronWatermark opacity={0.13} />
+      <section style={styles.relatedSection}>
         <div style={styles.relatedWrapper}>
           <h2 style={styles.relatedHeading}>Related Products</h2>
           <div style={styles.relatedDivider} />
@@ -605,7 +604,7 @@ export default function FiveAxis() {
                   <div className="related-card-badge">◈</div>
                 </div>
                 <div className="related-card-bottom">
-                  <h4 className="related-card-title">{rel.title}</h4>
+                  <h4 className="related-card-title"><DetronText>{rel.title}</DetronText></h4>
                 </div>
               </Link>
             ))}
@@ -623,7 +622,7 @@ const styles = {
   container: {
     width: '100%',
     fontFamily: "var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif)",
-    backgroundColor: '#ffffff',
+    backgroundColor: 'transparent',
     color: '#0f172a',
     margin: 0,
     padding: 0,
@@ -764,13 +763,14 @@ const styles = {
     zIndex: 10
   },
   brandButton: {
-    backgroundColor: '#E30613',
+    backgroundColor: '#08090c',
     color: '#ffffff',
+    border: '1.5px solid #E30613',
     padding: '12px 36px',
     fontWeight: '800',
     fontSize: '15px',
     borderRadius: '4px',
-    boxShadow: '0 4px 15px rgba(227, 6, 19, 0.3)',
+    boxShadow: '0 4px 15px rgba(8, 9, 12, 0.35)',
     textTransform: 'uppercase',
     letterSpacing: '1px'
   },
@@ -831,7 +831,7 @@ const styles = {
   },
   relatedSection: {
     width: '100%',
-    backgroundColor: '#f8fafc',
+    backgroundColor: 'rgba(248, 250, 252, 0.48)',
     padding: '60px 0 80px 0',
     borderTop: '1px solid #e2e8f0'
   },

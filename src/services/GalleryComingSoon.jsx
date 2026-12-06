@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Header from '../Header';
 import Footer from '../Footer/Footer';
-import DetronWatermark from '../components/DetronWatermark';
+import DetronText from '../components/DetronText';
 
 // Inline Vector Icons (No emojis)
 const SvgIcon = ({ name, size = 20, color = 'currentColor', style = {} }) => {
@@ -166,7 +166,7 @@ export default function GalleryComingSoon({ type: propType }) {
       <Header activePage="gallery" />
 
       {/* HEADER SPACER */}
-      <div style={{ height: '140px' }} />
+      <div style={{ height: '82px' }} />
 
       <style>{`
         @keyframes pulseGlow {
@@ -208,8 +208,7 @@ export default function GalleryComingSoon({ type: propType }) {
       </div>
 
       {/* ─── 3. COMING SOON STATUS & HIGHLIGHTS ─── */}
-      <section className="detron-watermark-host" style={styles.contentSection}>
-        <DetronWatermark opacity={0.10} />
+      <section style={styles.contentSection}>
         <div style={styles.container}>
           {/* Status Alert Banner */}
           <div style={styles.statusBanner}>
@@ -225,7 +224,7 @@ export default function GalleryComingSoon({ type: propType }) {
 
           {/* Overview text */}
           <div style={styles.leadTextWrap}>
-            <p style={styles.leadText}>{content.description}</p>
+            <p style={styles.leadText}><DetronText>{content.description}</DetronText></p>
           </div>
 
           {/* Highlights Grid */}
@@ -236,7 +235,7 @@ export default function GalleryComingSoon({ type: propType }) {
                   <SvgIcon name={item.icon} size={22} color="#E30613" />
                 </div>
                 <h3 style={styles.cardTitle}>{item.title}</h3>
-                <p style={styles.cardDesc}>{item.desc}</p>
+                <p style={styles.cardDesc}><DetronText>{item.desc}</DetronText></p>
               </div>
             ))}
           </div>
@@ -271,7 +270,7 @@ export default function GalleryComingSoon({ type: propType }) {
 
 const styles = {
   page: {
-    backgroundColor: '#ffffff',
+    backgroundColor: 'transparent',
     color: '#0f172a',
     fontFamily: "var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif)",
     minHeight: '100vh',
@@ -364,7 +363,7 @@ const styles = {
   },
   contentSection: {
     padding: '60px 0 90px',
-    backgroundColor: '#ffffff'
+    backgroundColor: 'rgba(255, 255, 255, 0.58)'
   },
   statusBanner: {
     display: 'flex',

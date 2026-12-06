@@ -100,6 +100,12 @@ function App() {
         <OfflineNotifier />
         <AxisChatbot />
         <div className="App">
+          <div className="detron-global-backdrop" aria-hidden="true">
+            <div
+              className="detron-global-backdrop-img"
+              style={{ backgroundImage: 'url(/images/detron.jpeg)' }}
+            />
+          </div>
           <PageTransition>
             <Routes>
               <Route path="/" element={<HomePage />} />

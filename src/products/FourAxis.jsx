@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { PRODUCT_DATABASE } from './productData';
 import Footer from '../Footer/Footer';
 import Header from '../Header';
-import DetronWatermark from '../components/DetronWatermark';
+import DetronText from '../components/DetronText';
 
 const CATEGORY_ID = '4-axis';
 
@@ -303,7 +303,7 @@ export default function FourAxis() {
       <Header activePage="detron" />
 
       {/* HEADER SPACER */}
-      <div style={{ height: '140px' }} />
+      <div style={{ height: '82px' }} />
 
       {/* HERO BANNER */}
       <section style={styles.heroSection}>
@@ -311,27 +311,27 @@ export default function FourAxis() {
         <div style={styles.heroContent}>
           <div style={styles.breadcrumb}>
             <Link to="/" style={styles.breadLink}>Home</Link> &raquo; 
-            <Link to="/products/detron" style={styles.breadLink}> Detron Products</Link> &raquo; 
+            <Link to="/products/detron" style={styles.breadLink}> <DetronText>Detron Products</DetronText></Link> &raquo; 
             <span style={styles.breadActive}> 4 Axis Standard Indexers</span>
           </div>
-          <h1 style={styles.heroTitle}>{categoryData.title}</h1>
-          <p style={styles.heroSub}>{categoryData.description}</p>
+          <h1 style={styles.heroTitle}><DetronText>{categoryData.title}</DetronText></h1>
+          <p style={styles.heroSub}><DetronText>{categoryData.description}</DetronText></p>
         </div>
       </section>
 
       {/* DETRON BRAND HEADER BUTTON */}
       <div style={styles.brandButtonContainer}>
-        <div style={styles.brandButton}>DETRON</div>
+        <div style={styles.brandButton}><DetronText>DETRON</DetronText></div>
       </div>
 
       {/* DETRON 4-AXIS OVERVIEW & TECHNOLOGY SECTION */}
-      <section style={{ backgroundColor: '#ffffff', padding: '48px 24px', borderBottom: '1px solid #e2e8f0' }}>
+      <section style={{ backgroundColor: 'rgba(255, 255, 255, 0.56)', padding: '48px 24px', borderBottom: '1px solid #e2e8f0' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto', textAlign: 'left' }}>
           <span style={{ fontSize: '12px', fontWeight: '900', color: '#E30613', letterSpacing: '2px', textTransform: 'uppercase' }}>
-            AXIS ENGINEERING — AUTHORIZED DETRON DEALER
+            AXIS ENGINEERING — <DetronText>AUTHORIZED DETRON DEALER</DetronText>
           </span>
           <h2 style={{ fontSize: '28px', fontWeight: '900', color: '#0f172a', margin: '8px 0 20px 0', lineHeight: '1.3' }}>
-            Elevating Machining Performance: detron 4-Axis Rotary Tables by Axis Engineering
+            Elevating Machining Performance: <DetronText>detron</DetronText> 4-Axis Rotary Tables by Axis Engineering
           </h2>
           <div style={{ width: '60px', height: '4px', backgroundColor: '#E30613', marginBottom: '24px', borderRadius: '2px' }} />
           
@@ -399,7 +399,7 @@ export default function FourAxis() {
             <div style={{ flex: 1, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '28px', fontSize: '15px', lineHeight: '1.75', color: '#334155' }}>
               <div style={{ backgroundColor: '#f8fafc', padding: '24px', borderRadius: '8px', borderLeft: '4px solid #E30613', boxShadow: '0 2px 10px rgba(0,0,0,0.03)' }}>
                 <p style={{ margin: '0 0 16px 0' }}>
-                  At <strong>Axis Engineering</strong>, we deliver Detron’s premier 4-axis rotary tables to empower vertical machining centers across India, breaking through 3-axis limitations to achieve a massive leap in production capacity. Featuring faceplate diameters from <strong>Ø125 mm to Ø800 mm</strong>, our 4-axis solutions seamlessly upgrade standard machines into high-efficiency multi-sided machining centers, drastically reducing repetitive workpiece re-clamping and eliminating human error.
+                  At <strong>Axis Engineering</strong>, we deliver <DetronText>Detron</DetronText>’s premier 4-axis rotary tables to empower vertical machining centers across India, breaking through 3-axis limitations to achieve a massive leap in production capacity. Featuring faceplate diameters from <strong>Ø125 mm to Ø800 mm</strong>, our 4-axis solutions seamlessly upgrade standard machines into high-efficiency multi-sided machining centers, drastically reducing repetitive workpiece re-clamping and eliminating human error.
                 </p>
                 <p style={{ margin: 0 }}>
                   Tailored for demanding manufacturing applications, our 4-axis lineup offers versatile drive technologies: the <strong>Dual-Lead Worm Gear Series</strong> for heavy-duty, high-torque cutting in automotive and machinery production; the backlash <strong>Roller Cam Series</strong> for long-term mold and electronic component precision; and the <strong>Direct Drive Motor (DDM) Series</strong> for ultra-fast, zero-wear dynamic indexing.
@@ -408,7 +408,7 @@ export default function FourAxis() {
 
               <div style={{ backgroundColor: '#f8fafc', padding: '24px', borderRadius: '8px', borderLeft: '4px solid #E30613', boxShadow: '0 2px 10px rgba(0,0,0,0.03)' }}>
                 <p style={{ margin: '0 0 16px 0' }}>
-                  The core advantage lies in Detron’s patented high-pressure clamping mechanism and large-diameter radial-axial bearings, ensuring rock-solid stability under intense cutting forces. This effectively suppresses chatter, protects cutting tools, and guarantees optimal surface finish during continuous heavy machining. Before delivery, all units undergo rigorous accuracy verification, meeting international positioning and repeatability standards.
+                  The core advantage lies in <DetronText>Detron</DetronText>’s patented high-pressure clamping mechanism and large-diameter radial-axial bearings, ensuring rock-solid stability under intense cutting forces. This effectively suppresses chatter, protects cutting tools, and guarantees optimal surface finish during continuous heavy machining. Before delivery, all units undergo rigorous accuracy verification, meeting international positioning and repeatability standards.
                 </p>
                 <p style={{ margin: 0 }}>
                   Backed by Axis Engineering’s nationwide technical support, turnkey installation, and application engineering, implementing our 4-axis solutions helps manufacturers shorten cycle times by over 30%, delivering uncompromised precision and maximum spindle uptime.
@@ -523,7 +523,7 @@ export default function FourAxis() {
                             </Link>
                           </h4>
                           <span className="aishmo-card-badge">{prod.badge}</span>
-                          <p className="aishmo-card-desc">{prod.description}</p>
+                          <p className="aishmo-card-desc"><DetronText>{prod.description}</DetronText></p>
                           
                           <div className="aishmo-card-specs">
                             <div className="aishmo-spec-row">
@@ -565,8 +565,7 @@ export default function FourAxis() {
       </section>
 
       {/* RELATED PRODUCTS */}
-      <section className="detron-watermark-host" style={styles.relatedSection}>
-        <DetronWatermark opacity={0.13} />
+      <section style={styles.relatedSection}>
         <div style={styles.relatedWrapper}>
           <h2 style={styles.relatedHeading}>Related Products</h2>
           <div style={styles.relatedDivider} />
@@ -588,7 +587,7 @@ export default function FourAxis() {
                   <div className="related-card-badge">◈</div>
                 </div>
                 <div className="related-card-bottom">
-                  <h4 className="related-card-title">{rel.title}</h4>
+                  <h4 className="related-card-title"><DetronText>{rel.title}</DetronText></h4>
                 </div>
               </Link>
             ))}
@@ -606,7 +605,7 @@ const styles = {
   container: {
     width: '100%',
     fontFamily: "var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif)",
-    backgroundColor: '#ffffff',
+    backgroundColor: 'transparent',
     color: '#0f172a',
     margin: 0,
     padding: 0,
@@ -747,13 +746,14 @@ const styles = {
     zIndex: 10
   },
   brandButton: {
-    backgroundColor: '#E30613',
+    backgroundColor: '#08090c',
     color: '#ffffff',
+    border: '1.5px solid #E30613',
     padding: '12px 36px',
     fontWeight: '800',
     fontSize: '15px',
     borderRadius: '4px',
-    boxShadow: '0 4px 15px rgba(227, 6, 19, 0.3)',
+    boxShadow: '0 4px 15px rgba(8, 9, 12, 0.35)',
     textTransform: 'uppercase',
     letterSpacing: '1px'
   },
@@ -814,7 +814,7 @@ const styles = {
   },
   relatedSection: {
     width: '100%',
-    backgroundColor: '#f8fafc',
+    backgroundColor: 'rgba(248, 250, 252, 0.48)',
     padding: '60px 0 80px 0',
     borderTop: '1px solid #e2e8f0'
   },

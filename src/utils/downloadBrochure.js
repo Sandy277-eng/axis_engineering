@@ -1,5 +1,6 @@
 import { PRODUCT_DATABASE } from '../products/productData';
 import { getSpecificationUnit } from './specUnits';
+import { formatDetronHtml } from '../components/DetronText';
 
 export function downloadBrochure() {
   // Generate comprehensive HTML catalog document from exact product data
@@ -180,11 +181,11 @@ export function downloadBrochure() {
 
       <div class="header-banner">
         <div class="brand-title">AXIS ENGINEERING SOLUTIONS</div>
-        <div class="brand-sub">Exclusive Detron Rotary Tables & Advanced Automation Solutions</div>
+        <div class="brand-sub">${formatDetronHtml('Exclusive Detron Rotary Tables & Advanced Automation Solutions')}</div>
       </div>
 
       <div class="doc-header">
-        <h1 class="doc-title">Detron High-Precision Machine Tool Accessories & CNC Rotary Tables</h1>
+        <h1 class="doc-title">${formatDetronHtml('Detron High-Precision Machine Tool Accessories & CNC Rotary Tables')}</h1>
         <div class="doc-meta">Comprehensive Product Lineup, Engineering Specifications, and Technical Dimensions</div>
       </div>
   `;
@@ -194,8 +195,8 @@ export function downloadBrochure() {
     if (catKey === 'special-applications') return; // skip alias duplicate
 
     catalogHTML += `
-      <div class="section-title">${catData.title}</div>
-      <div class="category-desc">${catData.description}</div>
+      <div class="section-title">${formatDetronHtml(catData.title)}</div>
+      <div class="category-desc">${formatDetronHtml(catData.description)}</div>
     `;
 
     catData.items.forEach((sizeGroup) => {
@@ -204,9 +205,9 @@ export function downloadBrochure() {
       sizeGroup.products.forEach((prod) => {
         catalogHTML += `
           <div class="product-card">
-            <div class="product-name">${prod.name}</div>
+            <div class="product-name">${formatDetronHtml(prod.name)}</div>
             ${prod.badge ? `<div class="product-badge">${prod.badge}</div>` : ''}
-            <div class="product-desc">${prod.description}</div>
+            <div class="product-desc">${formatDetronHtml(prod.description)}</div>
         `;
 
         if (prod.specs && Object.keys(prod.specs).length > 0) {

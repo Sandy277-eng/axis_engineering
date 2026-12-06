@@ -54,6 +54,31 @@ a {
   text-decoration-thickness: 1px;
 }
 
+/* Global seamless Detron rotary faceplate backdrop across all light whitespace */
+.App {
+  position: relative;
+}
+.App > *:not(.detron-global-backdrop) {
+  position: relative;
+  z-index: 1;
+}
+.detron-global-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #f8fafc;
+}
+.detron-global-backdrop-img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  opacity: 0.14;
+  filter: grayscale(100%) contrast(1.08) brightness(1.16);
+}
+
 /* Detron rotary faceplate watermark section host */
 .detron-watermark-host {
   position: relative;

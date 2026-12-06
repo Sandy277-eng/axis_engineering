@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Footer from '../Footer/Footer';
 import Header from '../Header';
-import DetronWatermark from '../components/DetronWatermark';
+import DetronText from '../components/DetronText';
 
 const PRODUCT_BOXES = [
   {
@@ -386,17 +386,17 @@ export default function DetronProducts() {
         <div style={styles.heroScrim} />
 
         <div style={styles.heroInner}>
-          <div style={styles.heroPill}>AXIS ENGINEERING — AUTHORIZED DETRON DEALER</div>
+          <div style={styles.heroPill}><DetronText>AXIS ENGINEERING — AUTHORIZED DETRON DEALER</DetronText></div>
 
           <div style={styles.heroTitleRow}>
             <h1 style={styles.heroTitle}>
-              DISCOVER <span style={{ color: '#E30613' }}>DETRON</span>
+              DISCOVER <DetronText>DETRON</DetronText>
             </h1>
           </div>
 
           <p style={styles.heroSubtitle}>
-            World-class CNC rotary indexing and multi-axis tilting technology engineered by
-            Detron Machine Co., Ltd. — supplied, integrated, and supported nationwide across India
+            World-class CNC rotary indexing and multi-axis tilting technology engineered by{' '}
+            <DetronText>Detron</DetronText> Machine Co., Ltd. — supplied, integrated, and supported nationwide across India
             by Axis Engineering Solutions.
           </p>
 
@@ -426,9 +426,9 @@ export default function DetronProducts() {
             <div style={styles.breadcrumbLinks}>
               <Link to="/" style={styles.breadLink}>Home</Link>
               <span style={styles.breadSep}>/</span>
-              <span style={styles.breadActive}>Discover Detron</span>
+              <span style={styles.breadActive}><DetronText>Discover Detron</DetronText></span>
             </div>
-            <span style={styles.breadRightTag}>DETRON MACHINE CO., LTD. &times; AXIS ENGINEERING</span>
+            <span style={styles.breadRightTag}><DetronText>DETRON MACHINE CO., LTD.</DetronText> &times; AXIS ENGINEERING</span>
           </div>
         </div>
       </div>
@@ -440,22 +440,22 @@ export default function DetronProducts() {
             <div style={styles.profileLeftCol}>
               <div style={styles.eyebrow}>COMPANY PROFILE &middot; BEYOND EXPECTATION</div>
               <h2 style={styles.sectionTitle}>
-                Who Is Detron &mdash; Built for Continuous Machining Precision
+                <DetronText>Who Is Detron</DetronText> &mdash; Built for Continuous Machining Precision
               </h2>
               <p style={styles.leadPara}>
-                Founded on the core principles of <strong>Precision, Practicality, and Innovation</strong>,
-                Detron Machine Co., Ltd. has established itself as one of the world&apos;s foremost specialist
+                Founded on the core principles of <strong>Precision, Practicality, and Innovation</strong>,{' '}
+                <DetronText>Detron</DetronText> Machine Co., Ltd. has established itself as one of the world&apos;s foremost specialist
                 manufacturers of CNC rotary tables, 5-axis tilting rotary systems, Direct Drive Motor (DDM)
                 tables, and automatic pallet changers.
               </p>
               <p style={styles.bodyPara}>
-                Operating out of Taichung&apos;s renowned precision machine tool cluster, Detron brings together
+                Operating out of Taichung&apos;s renowned precision machine tool cluster, <DetronText>Detron</DetronText> brings together
                 an international R&amp;D team dedicated solely to holding micron-level accuracy and dynamic torque
                 rigidity across vertical machining centers, horizontal mills, and multi-tasking CNC cells.
               </p>
               <p style={styles.bodyPara}>
-                In India, <strong>Axis Engineering Solutions</strong> serves as the Authorized Detron Dealer—connecting
-                Detron&apos;s proprietary rotary hardware directly with Indian Tier-1 automotive, aerospace, medical,
+                In India, <strong>Axis Engineering Solutions</strong> serves as the <DetronText>Authorized Detron Dealer</DetronText>—connecting{' '}
+                <DetronText>Detron</DetronText>&apos;s proprietary rotary hardware directly with Indian Tier-1 automotive, aerospace, medical,
                 die-mould, and industrial OEM builders alongside ready stock, fixture integration, and local service.
               </p>
 
@@ -502,7 +502,7 @@ export default function DetronProducts() {
                 Trusted Worldwide
               </h2>
               <p style={styles.globePara}>
-                Every Detron rotary table is designed and precision-manufactured in Taichung under strict
+                Every <DetronText>Detron</DetronText> rotary table is designed and precision-manufactured in Taichung under strict
                 vertical process ownership.
               </p>
               <p style={styles.globePara}>
@@ -535,7 +535,7 @@ export default function DetronProducts() {
         <div style={styles.container}>
           <div style={styles.sectionHeaderCenter}>
             <div style={styles.eyebrow}>R&amp;D, PATENTS &amp; METROLOGY</div>
-            <h2 style={styles.sectionTitleCenter}>Why Detron Stands Apart on the Shop Floor</h2>
+            <h2 style={styles.sectionTitleCenter}><DetronText>Why Detron Stands Apart on the Shop Floor</DetronText></h2>
             <p style={styles.sectionSubCenter}>
               Exclusive mechanical patents paired with strict quality verification and Axis Engineering&apos;s
               pan-India installation expertise.
@@ -552,7 +552,7 @@ export default function DetronProducts() {
                   </div>
                 </div>
                 <h3 style={styles.qualityTitle}>{item.title}</h3>
-                <p style={styles.pillarDesc}>{item.desc}</p>
+                <p style={styles.pillarDesc}><DetronText>{item.desc}</DetronText></p>
               </div>
             ))}
           </div>
@@ -574,15 +574,14 @@ export default function DetronProducts() {
         </div>
       </section>
 
-      {/* ─── 5. COMPACT BOTTOM PRODUCT SERIES BOXES (WITH SINGLE BOTTOM WATERMARK) ─── */}
-      <section className="detron-watermark-host" style={styles.productBoxesSection}>
-        <DetronWatermark opacity={0.125} />
+      {/* ─── 5. COMPACT BOTTOM PRODUCT SERIES BOXES ─── */}
+      <section style={styles.productBoxesSection}>
         <div style={styles.container}>
           <div style={styles.sectionHeaderCenter}>
-            <div style={styles.eyebrow}>DETRON PRODUCT LINEUP</div>
-            <h2 style={styles.sectionTitleCenter}>Explore Detron Series by Category</h2>
+            <div style={styles.eyebrow}><DetronText>DETRON PRODUCT LINEUP</DetronText></div>
+            <h2 style={styles.sectionTitleCenter}><DetronText>Explore Detron Series by Category</DetronText></h2>
             <p style={styles.sectionSubCenter}>
-              Select any Detron product family below to inspect full dimensions, drive specs, and CNC models.
+              Select any <DetronText>Detron</DetronText> product family below to inspect full dimensions, drive specs, and CNC models.
             </p>
           </div>
 
@@ -682,7 +681,7 @@ export default function DetronProducts() {
 
 const styles = {
   root: {
-    backgroundColor: '#f8fafc',
+    backgroundColor: 'transparent',
     minHeight: '100vh',
     fontFamily: "var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif)",
     color: '#0f172a',
@@ -824,7 +823,7 @@ const styles = {
     color: '#475569'
   },
   sectionWhite: {
-    backgroundColor: '#ffffff',
+    backgroundColor: 'rgba(255, 255, 255, 0.56)',
     padding: '64px 0',
     borderBottom: '1px solid #e2e8f0'
   },
@@ -932,7 +931,7 @@ const styles = {
 
   /* SECTION 3: GLOBE + ENGINEERS TRUST SECTION */
   globeSection: {
-    background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)',
+    background: 'rgba(248, 250, 252, 0.48)',
     padding: '64px 0',
     borderBottom: '1px solid #e2e8f0'
   },
@@ -1074,7 +1073,7 @@ const styles = {
 
   /* SECTION 5: COMPACT PRODUCT SERIES BOXES AT BOTTOM */
   productBoxesSection: {
-    backgroundColor: '#f8fafc',
+    backgroundColor: 'rgba(248, 250, 252, 0.46)',
     padding: '64px 0 72px',
     borderBottom: '1px solid #e2e8f0'
   },
@@ -1084,7 +1083,7 @@ const styles = {
     gap: '18px'
   },
   compactCard: {
-    backgroundColor: 'rgba(255, 255, 255, 0.94)',
+    backgroundColor: '#ffffff',
     border: '1.5px solid #e2e8f0',
     borderRadius: '14px',
     padding: '16px',

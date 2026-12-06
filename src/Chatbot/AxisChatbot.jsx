@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import ReactDOM from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { PRODUCT_DATABASE } from '../products/productData';
+import DetronText, { formatDetronText } from '../components/DetronText';
 
 /* ─── Inline SVG Icon Library ─────────────────────────────────────── */
 const Icon = ({ name, size = 14, color = 'currentColor', style = {} }) => {
@@ -533,10 +534,10 @@ export default function AxisChatbot() {
     if (!text) return null;
     return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) => {
       if (part.startsWith('**') && part.endsWith('**')) {
-        return <strong key={i} style={{ fontWeight: 700, color: 'inherit' }}>{part.slice(2, -2)}</strong>;
+        return <strong key={i} style={{ fontWeight: 700, color: 'inherit' }}>{formatDetronText(part.slice(2, -2))}</strong>;
       }
       return part.split('\n').map((line, li, arr) => (
-        <span key={`${i}-${li}`}>{line}{li < arr.length - 1 && <br />}</span>
+        <span key={`${i}-${li}`}>{formatDetronText(line)}{li < arr.length - 1 && <br />}</span>
       ));
     });
   };
@@ -595,10 +596,10 @@ export default function AxisChatbot() {
                         <div key={idx} style={S.productItem}>
                           <div style={S.productItemHeader}>
                             <Icon name="product" size={12} color="#E30613" style={{ marginRight: 6 }} />
-                            <span style={S.productName}>{p.name}</span>
+                            <span style={S.productName}><DetronText>{p.name}</DetronText></span>
                           </div>
-                          {p.badge && <p style={S.productBadge}>{p.badge}</p>}
-                          <p style={S.productDesc}>{p.description?.slice(0, 90)}...</p>
+                          {p.badge && <p style={S.productBadge}><DetronText>{p.badge}</DetronText></p>}
+                          <p style={S.productDesc}><DetronText>{p.description?.slice(0, 90)}</DetronText>...</p>
                           <button
                             style={S.productLink}
                             onClick={() => { setIsOpen(false); navigate(`/products/detron/${p.categoryKey || '4-axis'}/${p.name}`); }}
@@ -623,7 +624,7 @@ export default function AxisChatbot() {
                           color="#E30613"
                           style={{ marginRight: 6, flexShrink: 0 }}
                         />
-                        <span>{opt.label}</span>
+                        <span><DetronText>{opt.label}</DetronText></span>
                       </button>
                     ))}
                   </div>
@@ -664,7 +665,7 @@ export default function AxisChatbot() {
           <div style={S.footerStrip}>
             <div style={S.footerStripRow}>
               <Icon name="award" size={10} color="#94a3b8" style={{ marginRight: 5 }} />
-              <span style={S.footerText}>Axis Engineering Solutions — Authorised Detron Dealer</span>
+              <span style={S.footerText}><DetronText>Axis Engineering Solutions — Authorised Detron Dealer</DetronText></span>
             </div>
           </div>
         </div>

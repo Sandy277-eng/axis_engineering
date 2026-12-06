@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import Header from '../Header';
 import Footer from '../Footer/Footer';
-import DetronWatermark from '../components/DetronWatermark';
+import DetronText from '../components/DetronText';
 
 // Crisp inline vector SVG icons — zero emojis
 function FixtureSvgIcon({ name, size = 20, color = '#E30613', strokeWidth = 2, style = {} }) {
@@ -333,7 +333,7 @@ export default function FixtureProducts() {
                 {/* Selected Fixture Caption Card */}
                 <div style={styles.selectedCaptionBox}>
                   <h3 style={styles.selectedCaptionTitle}>{currentModel.title}</h3>
-                  <p style={styles.selectedCaptionDesc}>{currentModel.desc}</p>
+                  <p style={styles.selectedCaptionDesc}><DetronText>{currentModel.desc}</DetronText></p>
                 </div>
               </div>
 
@@ -352,7 +352,7 @@ export default function FixtureProducts() {
                   We specialize in both hydraulic and manual workholding fixtures for complex prismatic components and automotive castings, engineered to excel across both high-volume transfer lines and agile low-volume cells.
                 </p>
                 <p style={styles.bodyText}>
-                  Every AES fixture is designed from the ground up with smart automation hooks — part-seating confirmation, part-presence sensing, datum wash manifolds, and seamless rotary joint hydraulic interfacing with Detron 4th and 5th axis tables.
+                  Every AES fixture is designed from the ground up with smart automation hooks — part-seating confirmation, part-presence sensing, datum wash manifolds, and seamless rotary joint hydraulic interfacing with <DetronText>Detron</DetronText> 4th and 5th axis tables.
                 </p>
 
                 <div style={styles.highlightStrip}>
@@ -457,8 +457,7 @@ export default function FixtureProducts() {
       </section>
 
       {/* ─── 4. BENTO CAPABILITIES: TARGET INDUSTRIES & IN-HOUSE MANUFACTURING ─── */}
-      <section className="detron-watermark-host" style={styles.bentoSection}>
-        <DetronWatermark opacity={0.12} />
+      <section style={styles.bentoSection}>
         <div style={styles.container}>
           <div style={styles.bentoGrid}>
             {/* Target Industries */}
@@ -498,7 +497,7 @@ export default function FixtureProducts() {
               AES Workholding helps you reduce setup downtime and clamp with repeatable confidence — because our engineers solve the same machining challenges every day.
             </p>
             <p style={styles.bannerRedNote}>
-              Our workholding solutions integrate directly with your CNC machining center and Detron rotary tables.
+              Our workholding solutions integrate directly with your CNC machining center and <DetronText>Detron</DetronText> rotary tables.
             </p>
           </div>
         </div>
@@ -527,7 +526,7 @@ export default function FixtureProducts() {
               </div>
               <div style={styles.splitCheckItem}>
                 <FixtureSvgIcon name="check" size={16} color="#E30613" strokeWidth={2.5} />
-                <span>Direct 4th &amp; 5th Axis Detron Rotary Table Interfacing</span>
+                <span>Direct 4th &amp; 5th Axis <DetronText>Detron</DetronText> Rotary Table Interfacing</span>
               </div>
               <div style={styles.splitCheckItem}>
                 <FixtureSvgIcon name="check" size={16} color="#E30613" strokeWidth={2.5} />
@@ -582,7 +581,7 @@ export default function FixtureProducts() {
 
 const styles = {
   pageRoot: {
-    backgroundColor: '#f8fafc',
+    backgroundColor: 'transparent',
     minHeight: '100vh',
     fontFamily: "var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif)",
     color: '#0f172a',

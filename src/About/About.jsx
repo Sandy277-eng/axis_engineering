@@ -3,8 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import Header from '../Header';
 import Footer from '../Footer/Footer';
 import IndiaPresenceMap from '../components/IndiaPresenceMap';
-import DetronWatermark from '../components/DetronWatermark';
 import FacilitySatelliteMap from '../components/FacilitySatelliteMap';
+import DetronText from '../components/DetronText';
 
 const BUILDER_PARTNER_LOGOS = [
   { name: 'HURCO', src: '/logo_axis/HURCO.png' },
@@ -55,7 +55,7 @@ const ADVANTAGES = [
     num: '01',
     icon: 'warehouse',
     title: 'Stock on Hand, Not on Paper',
-    desc: 'Popular Detron models stay stocked at our Ambattur and Ayanambakkam facilities in Chennai for rapid dispatch and urgent line retrofits.',
+    desc: 'Popular Detron models stay stocked at our Ayanambakkam facility in Chennai for rapid dispatch and urgent line retrofits.',
   },
   {
     num: '02',
@@ -365,12 +365,12 @@ export default function About() {
           <div style={styles.heroQuickMetrics}>
             <div style={styles.heroQuickItem}>
               <span style={styles.heroQuickLabel}>DEALERSHIP</span>
-              <span style={styles.heroQuickVal}>Authorized Detron Dealer (Taiwan)</span>
+              <span style={styles.heroQuickVal}><DetronText>Authorized Detron Dealer</DetronText> (Taiwan)</span>
             </div>
             <div style={styles.heroQuickDivider} />
             <div style={styles.heroQuickItem}>
               <span style={styles.heroQuickLabel}>HEADQUARTERS</span>
-              <span style={styles.heroQuickVal}>Ayanambakkam &amp; Ambattur, Chennai</span>
+              <span style={styles.heroQuickVal}>Ayanambakkam, Chennai</span>
             </div>
             <div style={styles.heroQuickDivider} />
             <div style={styles.heroQuickItem}>
@@ -439,7 +439,7 @@ export default function About() {
                   <AboutSvgIcon name="arrowRight" size={16} color="#ffffff" />
                 </Link>
                 <Link to="/products/detron" style={styles.secondaryCtaBtn}>
-                  EXPLORE DETRON RANGE
+                  <DetronText>EXPLORE DETRON RANGE</DetronText>
                 </Link>
               </div>
             </div>
@@ -467,7 +467,7 @@ export default function About() {
               <div style={styles.showcaseBody}>
                 <div style={styles.dealerBadgePill}>
                   <AboutSvgIcon name="shield" size={14} color="#dc2626" />
-                  <span>AUTHORIZED DETRON DEALER</span>
+                  <span><DetronText>AUTHORIZED DETRON DEALER</DetronText></span>
                 </div>
                 <h3 style={styles.showcaseLogoHeading}>
                   <span style={styles.showcaseLogoCropWrap}>
@@ -487,7 +487,7 @@ export default function About() {
                   CNC electrical interfacing, and turnkey manufacturing commissioning.
                 </p>
                 <p style={styles.bodyPara}>
-                  As the authorized Detron dealer and distributor for <strong>Detron Machinery Co., Ltd.</strong> in
+                  As the authorized <DetronText>Detron</DetronText> dealer and distributor for <strong><DetronText>Detron</DetronText> Machinery Co., Ltd.</strong> in
                   India, we pair Taiwan&apos;s premier rotary table architectures with responsive local service, ready
                   spares, and rapid technical support.
                 </p>
@@ -618,9 +618,9 @@ export default function About() {
                 <AboutSvgIcon name="globe" size={18} color="#dc2626" />
                 <span style={styles.cardBadgeText}>GLOBAL OEM ALLIANCE</span>
               </div>
-              <h3 style={styles.cardTitle}>Detron Machinery Co., Ltd. (Taiwan)</h3>
+              <h3 style={styles.cardTitle}><DetronText>Detron Machinery Co., Ltd. (Taiwan)</DetronText></h3>
               <p style={styles.bodyPara}>
-                Authorized Detron dealer for Taiwan&apos;s flagship rotary table manufacturer—bringing
+                <DetronText>Authorized Detron dealer</DetronText> for Taiwan&apos;s flagship rotary table manufacturer—bringing
                 world-class dual-lead worm gear, Roller Gear Cam (RCF/RCX), Direct Drive (DDR), and
                 5-axis tilting trunnion tables to Indian CNC builders and end users.
               </p>
@@ -643,7 +643,7 @@ export default function About() {
                 deploying across Tamil Nadu, Karnataka, Maharashtra, Gujarat, and NCR.
               </p>
               <div style={styles.specChipRow}>
-                <span style={styles.specChip}>Ambattur &amp; Ayanambakkam</span>
+                <span style={styles.specChip}>Ayanambakkam, Chennai</span>
                 <span style={styles.specChip}>Custom Fixture Prove-Out</span>
                 <span style={styles.specChip}>Pan-India Support</span>
               </div>
@@ -696,7 +696,7 @@ export default function About() {
                   </div>
                 </div>
                 <h3 style={styles.advantageTitle}>{item.title}</h3>
-                <p style={styles.featureCardDesc}>{item.desc}</p>
+                <p style={styles.featureCardDesc}><DetronText>{item.desc}</DetronText></p>
               </div>
             ))}
           </div>
@@ -758,8 +758,7 @@ export default function About() {
       </section>
 
       {/* SECTION 7: INTERACTIVE PORTFOLIO EXPLORER (preserved & elevated) */}
-      <section className="detron-watermark-host" style={styles.sectionWhite}>
-        <DetronWatermark opacity={0.10} />
+      <section style={styles.sectionWhite}>
         <div style={styles.container}>
           <div style={styles.sectionHeaderCenter}>
             <div style={styles.eyebrow}>COMPONENT &amp; WORKHOLDING PORTFOLIO</div>
@@ -791,7 +790,7 @@ export default function About() {
                 <span style={styles.portfolioTag}>82 MODELS &middot; 4TH &amp; 5TH AXIS</span>
               </div>
               <div style={styles.portfolioBody}>
-                <h3 style={styles.portfolioTitle}>DETRON NC ROTARY TABLES</h3>
+                <h3 style={styles.portfolioTitle}><DetronText>DETRON NC ROTARY TABLES</DetronText></h3>
                 <p style={styles.featureCardDesc}>
                   Direct-drive, roller gear cam, and dual-lead worm gear rotary tables built for high-speed
                   indexing and simultaneous 5-axis machining.
@@ -851,7 +850,7 @@ const styles = {
   root: {
     fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
     color: '#0f172a',
-    backgroundColor: '#f8fafc',
+    backgroundColor: 'transparent',
     minHeight: '100vh',
     overflowX: 'hidden',
   },
@@ -993,12 +992,12 @@ const styles = {
     color: '#475569',
   },
   sectionWhite: {
-    backgroundColor: '#ffffff',
+    backgroundColor: 'rgba(255, 255, 255, 0.56)',
     padding: '72px 24px',
     borderBottom: '1px solid #e2e8f0',
   },
   sectionLight: {
-    backgroundColor: '#f8fafc',
+    backgroundColor: 'rgba(248, 250, 252, 0.48)',
     padding: '72px 24px',
     borderBottom: '1px solid #e2e8f0',
   },

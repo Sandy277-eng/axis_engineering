@@ -4,6 +4,7 @@ import { gsap } from 'gsap';
 import IndiaPresenceMap from '../components/IndiaPresenceMap';
 import DetronWatermark from '../components/DetronWatermark';
 import FacilitySatelliteMap from '../components/FacilitySatelliteMap';
+import DetronText from '../components/DetronText';
 
 export default function ContactPage() {
   const navigate = useNavigate();
@@ -103,7 +104,7 @@ export default function ContactPage() {
         
         {/* ================= LEFT HALF: WHITE SHOWCASE & MAP ================= */}
         <div className="detron-watermark-host" style={styles.leftHalf}>
-          <DetronWatermark opacity={0.09} />
+          <DetronWatermark opacity={0.11} fullHeight />
           <div ref={leftContentRef} style={styles.leftContentWrapper}>
             
             <div style={styles.leftTopBlock}>
@@ -116,7 +117,7 @@ export default function ContactPage() {
                 />
                 <div style={styles.imageOverlayGradient} />
                 <div style={styles.imageTag}>
-                  <span>AUTHORIZED DETRON DEALER</span>
+                  <span><DetronText>AUTHORIZED DETRON DEALER</DetronText></span>
                 </div>
               </div>
 
@@ -140,7 +141,7 @@ export default function ContactPage() {
                 </p>
 
                 <p style={styles.descriptionParagraph}>
-                  As the authorized Detron dealer and distributor for <strong>Detron Machinery Co., Ltd.</strong> in India, we deliver world-class 4th & 5th axis CNC rotary tables, bespoke hydraulic/pneumatic clamping fixtures, and reliable after-sales technical service.
+                  As the authorized <DetronText>Detron</DetronText> dealer and distributor for <strong><DetronText>Detron</DetronText> Machinery Co., Ltd.</strong> in India, we deliver world-class 4th & 5th axis CNC rotary tables, bespoke hydraulic/pneumatic clamping fixtures, and reliable after-sales technical service.
                 </p>
 
                 {/* HIGHLIGHT BADGES */}
@@ -178,8 +179,8 @@ export default function ContactPage() {
                   flexGrow
                 />
                 <div style={styles.mapFooterBar}>
-                  <strong style={styles.mapFooterCity}>Chennai HQ &amp; Ambattur Hub</strong>
-                  <span style={styles.mapFooterSub}>Ayanambakkam &amp; Ambattur Industrial Estate</span>
+                  <strong style={styles.mapFooterCity}>Chennai HQ</strong>
+                  <span style={styles.mapFooterSub}>Ayanambakkam, Chennai - 600095</span>
                 </div>
               </div>
 
@@ -408,7 +409,7 @@ export default function ContactPage() {
                   <h6 style={styles.footerColTitle}>QUICK NAVIGATION</h6>
                   <ul style={styles.footerList}>
                     <li><Link to="/" style={styles.footerNavlink}>Home</Link></li>
-                    <li><Link to="/products/detron" style={styles.footerNavlink}>Detron Products Catalog</Link></li>
+                    <li><Link to="/products/detron" style={styles.footerNavlink}><DetronText>Detron Products Catalog</DetronText></Link></li>
                     <li><Link to="/about" style={styles.footerNavlink}>About Axis Engineering</Link></li>
                     <li><Link to="/contact" style={styles.footerNavlink}>Contact Us</Link></li>
                   </ul>
@@ -418,7 +419,18 @@ export default function ContactPage() {
               {/* BOTTOM COPYRIGHT */}
               <div style={styles.footerBottomBar}>
                 <p style={styles.footerCopyright}>
-                  © {new Date().getFullYear()} <strong>Axis Engineering Solutions</strong>. Authorized Detron Dealer & Distributor of Detron Machinery Co., Ltd. (Taiwan). All rights reserved.
+                  © {new Date().getFullYear()} <strong>Axis Engineering Solutions</strong>. <DetronText>Authorized Detron Dealer &amp; Distributor of Detron Machinery Co., Ltd. (Taiwan).</DetronText> All rights reserved.
+                </p>
+                <p style={{ ...styles.footerCopyright, marginTop: '6px' }}>
+                  Powered by{' '}
+                  <a
+                    href="https://sanascriptofficial.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: '#cbd5e1', fontWeight: '700', textDecoration: 'none' }}
+                  >
+                    Sanascript
+                  </a>
                 </p>
               </div>
             </div>

@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Header from '../Header';
 import Footer from '../Footer/Footer';
-import DetronWatermark from '../components/DetronWatermark';
+import DetronText from '../components/DetronText';
 
 // ─── WORKSHOP GALLERY IMAGES ──────────────────────────────────────────────────
 const GALLERY_IMAGES = [
@@ -30,6 +30,25 @@ const GALLERY_IMAGES = [
   'WhatsApp Image 2026-10-10 at 11.39.56 (1).jpeg',
   'WhatsApp Image 2026-10-10 at 11.39.56.jpeg',
   'WhatsApp Image 2026-10-10 at 11.39.57.jpeg'
+];
+
+// Wide landscape-only photos for the 280px horizontal hero banner (prevents vertical/portrait cropping)
+const HERO_LANDSCAPE_IMAGES = [
+  'WhatsApp Image 2026-10-10 at 11.39.49.jpeg',
+  'WhatsApp Image 2026-10-10 at 11.39.49 (1).jpeg',
+  'WhatsApp Image 2026-10-10 at 11.39.51.jpeg',
+  'WhatsApp Image 2026-10-10 at 11.39.51 (1).jpeg',
+  'WhatsApp Image 2026-10-10 at 11.39.45.jpeg',
+  'WhatsApp Image 2026-10-10 at 11.39.46 (1).jpeg',
+  'WhatsApp Image 2026-10-10 at 11.39.48.jpeg',
+  'WhatsApp Image 2026-10-10 at 11.39.50.jpeg',
+  'WhatsApp Image 2026-10-10 at 11.39.50 (1).jpeg',
+  'WhatsApp Image 2026-10-10 at 11.39.52 (1).jpeg',
+  'WhatsApp Image 2026-10-10 at 11.39.53.jpeg',
+  'WhatsApp Image 2026-10-10 at 11.39.53 (1).jpeg',
+  'WhatsApp Image 2026-10-10 at 11.39.54.jpeg',
+  'WhatsApp Image 2026-10-10 at 11.39.54 (1).jpeg',
+  'WhatsApp Image 2026-10-10 at 11.39.55.jpeg'
 ];
 
 // ─── PROFESSIONAL VECTOR ICONS (NO EMOJIS) ────────────────────────────────────
@@ -150,10 +169,10 @@ export default function ServiceGallery() {
   const [zoomScale, setZoomScale] = useState(1);
   const marqueeTrackRef = useRef(null);
 
-  // Randomly select one image from GALLERY_IMAGES on component mount for top hero banner
+  // Randomly select one wide landscape image on component mount for the top hero banner
   const [heroBgImage] = useState(() => {
-    const randomIndex = Math.floor(Math.random() * GALLERY_IMAGES.length);
-    return GALLERY_IMAGES[randomIndex];
+    const randomIndex = Math.floor(Math.random() * HERO_LANDSCAPE_IMAGES.length);
+    return HERO_LANDSCAPE_IMAGES[randomIndex];
   });
 
   useEffect(() => {
@@ -210,7 +229,7 @@ export default function ServiceGallery() {
       <Header activePage="services" />
 
       {/* HEADER SPACER */}
-      <div style={{ height: '140px' }} />
+      <div style={{ height: '82px' }} />
 
       {/* ─── PROFESSIONAL STYLES: LEFT-TO-RIGHT TRANSITIONS & ZOOM EFFECTS ─── */}
       <style>{`
@@ -334,7 +353,7 @@ export default function ServiceGallery() {
             </h2>
             <div style={styles.titleDivider} />
             <p style={styles.sectionLeadText}>
-              Established in 2014, Axis Engineering Solutions is the Authorized Detron Dealer &amp; Technical Integration Center for Detron Machinery Co., Ltd. (Taiwan) — the world&apos;s leading manufacturer of high-precision NC Rotary Tables. Our certified engineers provide end-to-end technical lifecycle support from initial machine tool interfacing to preventative maintenance and complete overhaul.
+              Established in 2014, Axis Engineering Solutions is the <DetronText>Authorized Detron Dealer</DetronText> &amp; Technical Integration Center for <DetronText>Detron</DetronText> Machinery Co., Ltd. (Taiwan) — the world&apos;s leading manufacturer of high-precision NC Rotary Tables. Our certified engineers provide end-to-end technical lifecycle support from initial machine tool interfacing to preventative maintenance and complete overhaul.
             </p>
           </div>
 
@@ -400,9 +419,9 @@ export default function ServiceGallery() {
               <div style={styles.iconCircle}>
                 <SvgIcon name="shield" size={24} color="#E30613" />
               </div>
-              <h3 style={styles.featureTitle}>Genuine Detron OEM Spares</h3>
+              <h3 style={styles.featureTitle}><DetronText>Genuine Detron OEM Spares</DetronText></h3>
               <p style={styles.featureText}>
-                Comprehensive inventory of 100% genuine Detron factory spare parts, phosphor bronze worm wheels, dual-lead worm shafts, rotary union seals, brake discs, and high-precision bearings.
+                Comprehensive inventory of 100% genuine <DetronText>Detron</DetronText> factory spare parts, phosphor bronze worm wheels, dual-lead worm shafts, rotary union seals, brake discs, and high-precision bearings.
               </p>
               <div style={styles.featureFooter}>
                 <SvgIcon name="check" size={14} color="#E30613" />
@@ -439,7 +458,7 @@ export default function ServiceGallery() {
             <div style={styles.facilityDivider} />
             <div style={styles.facilityCol}>
               <span style={styles.facilityLabel}>FACTORY ALLIANCE</span>
-              <span style={styles.facilityValue}>Detron Machinery Co., Ltd., Taiwan</span>
+              <span style={styles.facilityValue}><DetronText>Detron Machinery Co., Ltd., Taiwan</DetronText></span>
             </div>
           </div>
         </div>
@@ -479,8 +498,7 @@ export default function ServiceGallery() {
       </section>
 
       {/* ─── 4. COMPLETE PHOTO GALLERY (CLEAN IMAGES ONLY, NO TEXT DETAILS) ─── */}
-      <section className="detron-watermark-host" style={styles.galleryGridSection}>
-        <DetronWatermark opacity={0.095} />
+      <section style={styles.galleryGridSection}>
         <div style={styles.container}>
           <div style={styles.sectionHeader}>
             <span style={styles.sectionEyebrow}>WORKSHOP ARCHIVE</span>
@@ -645,7 +663,7 @@ export default function ServiceGallery() {
 // ─── STYLES OBJECT (PROFESSIONAL INDUSTRIAL PALETTE) ─────────────────────────
 const styles = {
   page: {
-    backgroundColor: '#ffffff',
+    backgroundColor: 'transparent',
     color: '#0f172a',
     fontFamily: "var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif)",
     minHeight: '100vh',
@@ -696,7 +714,7 @@ const styles = {
   // 2. ABOUT AXIS ENGINEERING DETAILS SECTION
   aboutServiceSection: {
     padding: '90px 0 70px',
-    backgroundColor: '#ffffff'
+    backgroundColor: 'rgba(255, 255, 255, 0.58)'
   },
   sectionHeader: {
     textAlign: 'center',
@@ -846,7 +864,7 @@ const styles = {
 
   // 3. CONTINUOUS PREVIEW STRIP
   marqueeSection: {
-    backgroundColor: '#f8fafc',
+    backgroundColor: 'rgba(248, 250, 252, 0.48)',
     padding: '60px 0',
     borderTop: '1px solid #e2e8f0',
     borderBottom: '1px solid #e2e8f0',
@@ -887,7 +905,7 @@ const styles = {
   // 4. CLEAN GALLERY GRID (NO TEXT DESCRIPTIONS UNDER PHOTOS)
   galleryGridSection: {
     padding: '90px 0',
-    backgroundColor: '#ffffff'
+    backgroundColor: 'rgba(255, 255, 255, 0.58)'
   },
   imageGrid: {
     display: 'grid',

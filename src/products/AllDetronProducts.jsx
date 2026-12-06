@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Footer from '../Footer/Footer';
 import Header from '../Header';
 import ProgressiveImage from '../components/ProgressiveImage';
-import DetronWatermark from '../components/DetronWatermark';
+import DetronText from '../components/DetronText';
 
 const PRODUCTS = [
   {
@@ -348,7 +348,7 @@ export default function AllDetronProducts() {
   }, []);
 
   return (
-    <div style={{ backgroundColor: '#f8fafc', minHeight: '100vh', fontFamily: "var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif)", color: '#0f172a' }}>
+    <div style={{ backgroundColor: 'transparent', minHeight: '100vh', fontFamily: "var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif)", color: '#0f172a' }}>
       {/* HEADER SECTION */}
       <Header activePage="detron" />
 
@@ -380,20 +380,19 @@ export default function AllDetronProducts() {
 
         <div style={{ position: 'relative', zIndex: 2, maxWidth: '1200px', margin: '0 auto' }}>
           <div style={{ display: 'inline-block', backgroundColor: 'rgba(255, 255, 255, 0.12)', color: '#ffffff', border: '1px solid rgba(255, 255, 255, 0.25)', fontSize: '11px', fontWeight: '800', letterSpacing: '1.5px', padding: '6px 16px', borderRadius: '20px', marginBottom: '16px', textTransform: 'uppercase', backdropFilter: 'blur(4px)' }}>
-            AXIS ENGINEERING — AUTHORIZED DETRON DEALER
+            <DetronText>AXIS ENGINEERING — AUTHORIZED DETRON DEALER</DetronText>
           </div>
           <h1 style={{ fontSize: '38px', fontWeight: '900', color: '#ffffff', margin: '0 0 12px 0', letterSpacing: '-0.5px', textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}>
-            DETRON <span style={{ color: '#E30613' }}>PRODUCTS RANGE</span>
+            <DetronText>DETRON</DetronText> <span style={{ color: '#E30613' }}>PRODUCTS RANGE</span>
           </h1>
           <p style={{ fontSize: '16px', color: '#e2e8f0', maxWidth: '700px', margin: '0 auto', lineHeight: '1.6', textShadow: '0 1px 5px rgba(0,0,0,0.5)' }}>
-            Explore Axis Engineering's premier lineup of Detron 4 & 5 Axis rotary tables, high-speed pallet changers, smart equipment, and bespoke workholding solutions across India.
+            <DetronText>Explore Axis Engineering&apos;s premier lineup of Detron 4 &amp; 5 Axis rotary tables, high-speed pallet changers, smart equipment, and bespoke workholding solutions across India.</DetronText>
           </p>
         </div>
       </section>
 
       {/* PRODUCTS CARDS GRID SECTION */}
-      <section className="detron-watermark-host" style={{ width: '100%', boxSizing: 'border-box', padding: '48px 24px 60px 24px' }}>
-        <DetronWatermark opacity={0.12} />
+      <section style={{ width: '100%', boxSizing: 'border-box', padding: '48px 24px 60px 24px' }}>
         <div style={{ maxWidth: '1320px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(560px, 1fr))', gap: '32px' }}>
           {PRODUCTS.map((product) => {
             const isHovered = activeCard === product.id;
@@ -465,14 +464,14 @@ export default function AllDetronProducts() {
                   {/* LEFT: TWO-LINE TITLE & DESCRIPTION */}
                   <div style={{ flex: 1, textAlign: 'left' }}>
                     <h2 style={{ fontSize: '26px', fontWeight: '900', color: '#0f172a', margin: '0 0 2px 0', lineHeight: '1.2' }}>
-                      {product.titleTop}
+                      <DetronText>{product.titleTop}</DetronText>
                     </h2>
                     <h3 style={{ fontSize: '28px', fontWeight: '900', color: '#0f172a', margin: '0 0 12px 0', lineHeight: '1.2' }}>
-                      {product.titleBottom}
+                      <DetronText>{product.titleBottom}</DetronText>
                     </h3>
                     <div style={{ width: '40px', height: '3px', backgroundColor: '#0f172a', marginBottom: '14px', borderRadius: '2px' }} />
                     <p style={{ fontSize: '13.5px', lineHeight: '1.65', color: '#64748b', margin: 0 }}>
-                      {product.desc}
+                      <DetronText>{product.desc}</DetronText>
                     </p>
                   </div>
 

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { PRODUCT_DATABASE } from './productData';
 import Footer from '../Footer/Footer';
 import Header from '../Header';
-import DetronWatermark from '../components/DetronWatermark';
+import DetronText from '../components/DetronText';
 
 const CATEGORY_ID = 'special-application';
 
@@ -287,7 +287,7 @@ export default function SpecialApplications() {
       <Header activePage="detron" />
 
       {/* HEADER SPACER */}
-      <div style={{ height: '140px' }} />
+      <div style={{ height: '82px' }} />
 
       {/* HERO BANNER */}
       <section style={styles.heroSection}>
@@ -295,21 +295,21 @@ export default function SpecialApplications() {
         <div style={styles.heroContent}>
           <div style={styles.breadcrumb}>
             <Link to="/" style={styles.breadLink}>Home</Link> &raquo; 
-            <Link to="/products/detron" style={styles.breadLink}> Detron Products</Link> &raquo; 
+            <Link to="/products/detron" style={styles.breadLink}> <DetronText>Detron Products</DetronText></Link> &raquo; 
             <span style={styles.breadActive}> Special Applications</span>
           </div>
-          <h1 style={styles.heroTitle}>{categoryData.title}</h1>
-          <p style={styles.heroSub}>{categoryData.description}</p>
+          <h1 style={styles.heroTitle}><DetronText>{categoryData.title}</DetronText></h1>
+          <p style={styles.heroSub}><DetronText>{categoryData.description}</DetronText></p>
         </div>
       </section>
 
       {/* DETRON BRAND HEADER BUTTON */}
       <div style={styles.brandButtonContainer}>
-        <div style={styles.brandButton}>DETRON</div>
+        <div style={styles.brandButton}><DetronText>DETRON</DetronText></div>
       </div>
 
       {/* DETRON SPECIAL APPLICATIONS OVERVIEW & TECHNOLOGY SECTION */}
-      <section style={{ backgroundColor: '#ffffff', padding: '48px 24px', borderBottom: '1px solid #e2e8f0' }}>
+      <section style={{ backgroundColor: 'rgba(255, 255, 255, 0.56)', padding: '48px 24px', borderBottom: '1px solid #e2e8f0' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto', textAlign: 'left' }}>
           <span style={{ fontSize: '12px', fontWeight: '900', color: '#E30613', letterSpacing: '2px', textTransform: 'uppercase' }}>
             CUSTOM INTEGRATION & BESPOKE ENGINEERING
@@ -537,8 +537,7 @@ export default function SpecialApplications() {
       </section>
 
       {/* RELATED PRODUCTS */}
-      <section className="detron-watermark-host" style={styles.relatedSection}>
-        <DetronWatermark opacity={0.13} />
+      <section style={styles.relatedSection}>
         <div style={styles.relatedWrapper}>
           <h2 style={styles.relatedHeading}>Related Products</h2>
           <div style={styles.relatedDivider} />
@@ -560,7 +559,7 @@ export default function SpecialApplications() {
                   <div className="related-card-badge">◈</div>
                 </div>
                 <div className="related-card-bottom">
-                  <h4 className="related-card-title">{rel.title}</h4>
+                  <h4 className="related-card-title"><DetronText>{rel.title}</DetronText></h4>
                 </div>
               </Link>
             ))}
@@ -578,7 +577,7 @@ const styles = {
   container: {
     width: '100%',
     fontFamily: "var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif)",
-    backgroundColor: '#ffffff',
+    backgroundColor: 'transparent',
     color: '#0f172a',
     margin: 0,
     padding: 0,
@@ -719,13 +718,14 @@ const styles = {
     zIndex: 10
   },
   brandButton: {
-    backgroundColor: '#E30613',
+    backgroundColor: '#08090c',
     color: '#ffffff',
+    border: '1.5px solid #E30613',
     padding: '12px 36px',
     fontWeight: '800',
     fontSize: '15px',
     borderRadius: '4px',
-    boxShadow: '0 4px 15px rgba(227, 6, 19, 0.3)',
+    boxShadow: '0 4px 15px rgba(8, 9, 12, 0.35)',
     textTransform: 'uppercase',
     letterSpacing: '1px'
   },
@@ -786,7 +786,7 @@ const styles = {
   },
   relatedSection: {
     width: '100%',
-    backgroundColor: '#f8fafc',
+    backgroundColor: 'rgba(248, 250, 252, 0.48)',
     padding: '60px 0 80px 0',
     borderTop: '1px solid #e2e8f0'
   },

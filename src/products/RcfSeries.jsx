@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { PRODUCT_DATABASE } from './productData';
 import Footer from '../Footer/Footer';
 import Header from '../Header';
-import DetronWatermark from '../components/DetronWatermark';
+import DetronText from '../components/DetronText';
 
 const CATEGORY_ID = 'rcf-series';
 
@@ -259,13 +259,13 @@ export default function RcfSeries() {
       <Header activePage="detron" />
 
       {/* HEADER SPACER */}
-      <div style={{ height: '140px' }} />
+      <div style={{ height: '82px' }} />
 
       {/* HERO SECTION */}
       <section style={styles.heroSection}>
         <div style={styles.heroOverlay} />
         <div style={styles.heroContainer}>
-          <div style={styles.heroBadge}>DETRON BACKLASH SERIES</div>
+          <div style={styles.heroBadge}><DetronText>DETRON BACKLASH SERIES</DetronText></div>
           <h1 style={styles.heroTitle}>RCF / RFX Series Rotary Tables</h1>
           <p style={styles.heroSubtitle}>
             Backlash roller gear cam drive tilting rotary tables engineered for high-precision 5-face indexing, ultra-rigid machining, and compact machine envelopes.
@@ -278,15 +278,14 @@ export default function RcfSeries() {
         <div style={styles.contentContainer}>
           <Link to="/" style={styles.breadLink}>Home</Link>
           <span style={styles.breadSep}>/</span>
-          <Link to="/products/detron" style={styles.breadLink}>Detron Products</Link>
+          <Link to="/products/detron" style={styles.breadLink}><DetronText>Detron Products</DetronText></Link>
           <span style={styles.breadSep}>/</span>
           <span style={styles.breadCurrent}>RCF Series</span>
         </div>
       </div>
 
       {/* MAIN CATALOGUE CONTENT */}
-      <div className="detron-watermark-host" style={{ width: '100%' }}>
-        <DetronWatermark opacity={0.115} />
+      <div style={{ width: '100%' }}>
         <div style={styles.contentContainer}>
         {/* FILTER BAR */}
         <div style={styles.filterSection}>
@@ -321,7 +320,7 @@ export default function RcfSeries() {
                     <div className="aishmo-group-tag">{group.size}</div>
                     <h3 className="aishmo-card-title">{product.name}</h3>
                     {product.badge && <span className="aishmo-card-badge">{product.badge}</span>}
-                    <p className="aishmo-card-desc">{product.description}</p>
+                    <p className="aishmo-card-desc"><DetronText>{product.description}</DetronText></p>
                     
                     {product.specs && (
                       <div className="aishmo-card-specs">
@@ -361,7 +360,7 @@ export default function RcfSeries() {
           <h2 style={styles.overviewTitle}>Roller Gear Cam Advantage for Modern CNC Machining</h2>
           <div style={styles.overviewText}>
             <p>
-              The <strong>Detron RCF / RFX Series</strong> integrates patented backlash roller gear cam drive mechanisms with high-torque hydraulic or pneumatic clamping. Designed specifically for modern machine tools with compact envelopes, the rear-motor and flanged layout maximizes machining clearances while delivering unmatched structural rigidity.
+              The <strong><DetronText>Detron</DetronText> RCF / RFX Series</strong> integrates patented backlash roller gear cam drive mechanisms with high-torque hydraulic or pneumatic clamping. Designed specifically for modern machine tools with compact envelopes, the rear-motor and flanged layout maximizes machining clearances while delivering unmatched structural rigidity.
             </p>
             <p>
               With indexing accuracy within 20 arc-seconds, smooth continuous positioning, and high allowable tilt cutting torques up to 1600 N.m, the RCF series provides aerospace, medical, automotive, and high-precision mold manufacturers with unyielding repeatability and spindle throughput.
@@ -371,14 +370,14 @@ export default function RcfSeries() {
 
         {/* RELATED CATEGORIES */}
         <div style={styles.relatedSection}>
-          <h3 style={styles.relatedHeading}>Explore Other Detron Product Categories</h3>
+          <h3 style={styles.relatedHeading}><DetronText>Explore Other Detron Product Categories</DetronText></h3>
           <div style={styles.relatedGrid}>
             {RELATED_CATEGORIES.map((cat, idx) => (
               <Link key={idx} to={`/products/detron/${cat.id}`} className="aishmo-related-card">
                 <div className="aishmo-related-img">
                   <img src={cat.img} alt={cat.title} style={{ maxHeight: '100px', maxWidth: '80%', objectFit: 'contain' }} />
                 </div>
-                <div className="aishmo-related-title">{cat.title}</div>
+                <div className="aishmo-related-title"><DetronText>{cat.title}</DetronText></div>
               </Link>
             ))}
           </div>
@@ -393,7 +392,7 @@ export default function RcfSeries() {
 
 const styles = {
   container: {
-    backgroundColor: '#f8fafc',
+    backgroundColor: 'transparent',
     color: '#0f172a',
     minHeight: '100vh',
     display: 'flex',

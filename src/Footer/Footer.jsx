@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { downloadBrochure } from '../utils/downloadBrochure';
+import DetronText from '../components/DetronText';
 
 export default function Footer({ style = {}, borderTop } = {}) {
   const redBar = (
@@ -125,7 +126,7 @@ export default function Footer({ style = {}, borderTop } = {}) {
             />
                 
             <p style={{ fontSize: '12.5px', color: '#cbd5e1', lineHeight: '1.6', margin: '0 0 10px 0' }}>
-              Proudly associated with <strong style={{ color: '#ffffff' }}>Detron Machinery Co. Ltd., Taiwan</strong>— the world's largest professional Rotary Table Manufacturer.
+              Proudly associated with <strong style={{ color: '#ffffff' }}><DetronText>Detron</DetronText> Machinery Co. Ltd., Taiwan</strong>— the world&apos;s largest professional Rotary Table Manufacturer.
             </p>
 
             <p style={{ fontSize: '12.5px', color: '#94a3b8', lineHeight: '1.6', margin: '0 0 16px 0' }}>
@@ -150,7 +151,7 @@ export default function Footer({ style = {}, borderTop } = {}) {
               }}
             >
               <div style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#E30613', boxShadow: '0 0 6px #E30613' }} />
-              <span>Authorized Detron Dealer</span>
+              <span><DetronText>Authorized Detron Dealer</DetronText></span>
             </div>
 
             {/* META STATS BOX */}
@@ -417,9 +418,22 @@ export default function Footer({ style = {}, borderTop } = {}) {
       {/* BOTTOM COPYRIGHT BAR */}
       <div style={{ backgroundColor: 'rgba(4, 5, 8, 0.58)', borderTop: '1px solid rgba(255, 255, 255, 0.08)', padding: '16px 28px' }}>
         <div style={{ maxWidth: '1360px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', fontSize: '12px', color: '#64748b' }}>
-          <p style={{ margin: 0 }}>
-            © {new Date().getFullYear()} <strong style={{ color: '#94a3b8' }}>Axis Engineering Solutions</strong>. All Rights Reserved.
-          </p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <p style={{ margin: 0 }}>
+              © {new Date().getFullYear()} <strong style={{ color: '#94a3b8' }}>Axis Engineering Solutions</strong>. All Rights Reserved.
+            </p>
+            <p style={{ margin: 0, fontSize: '11.5px', color: '#64748b' }}>
+              Powered by{' '}
+              <a
+                href="https://sanascriptofficial.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: '#94a3b8', fontWeight: '700', textDecoration: 'none' }}
+              >
+                Sanascript
+              </a>
+            </p>
+          </div>
           <div style={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
             <a href="https://maps.app.goo.gl/4hB7DMjNiiiabTDWA" target="_blank" rel="noopener noreferrer" style={{ color: '#94a3b8', textDecoration: 'none' }}>
               Get Directions

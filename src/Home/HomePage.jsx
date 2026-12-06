@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import Footer from "../Footer/Footer";
 import Header from "../Header";
-import DetronWatermark from "../components/DetronWatermark";
+import DetronText from "../components/DetronText";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -717,12 +717,12 @@ export default function HomePage() {
             INDIA'S TRUSTED PARTNER FOR CNC ROTARY TABLE SOLUTIONS
           </span>
           <h1 style={styles.heroTitle} className="hero-fade-in">
-            ONE POINT SOLUTION FOR ROTARY TABLE &amp; <br />
-            <span style={styles.heroRedHighlight}>ROTARY TILTING TABLE</span>
+            One point solution for rotary table &amp; <br />
+            <span style={styles.heroRedHighlight}>rotary tilting table</span>
           </h1>
           <p style={styles.heroDescription} className="hero-fade-in">
             From 4th axis and 5th axis CNC rotary tables to direct drive systems
-            and custom workholding fixtures — every Detron product we deliver is
+            and custom workholding fixtures — every <DetronText>Detron</DetronText> product we deliver is
             engineered for precision, tested under load, and backed by expert
             integration support across India.
           </p>
@@ -787,8 +787,8 @@ export default function HomePage() {
 
             <div style={styles.cardContentOverlay}>
               <div>
-                <span style={styles.cardTag}>DETRON DEALER</span>
-                <h2 style={styles.cardTitle}>Detron</h2>
+                <span style={{ ...styles.cardTag, color: '#e2e8f0' }}><DetronText>DETRON DEALER</DetronText></span>
+                <h2 style={styles.cardTitle}><DetronText>Detron</DetronText></h2>
                 <p style={styles.cardText}>
                   Ultra-rigid 4th and 5th axis CNC rotary tables engineered in Taiwan
                   for one job: hold tight tolerances at high load, shift after shift,
@@ -884,8 +884,8 @@ export default function HomePage() {
               </div>
 
               <p style={styles.aboutDescription}>
-                We are proud to be the sole Indian distributor for Detron Machinery Co. Ltd., Taiwan —
-                the world's leading manufacturer of CNC rotary tables. Detron products are engineered
+                We are proud to be the sole Indian distributor for <DetronText>Detron</DetronText> Machinery Co. Ltd., Taiwan —
+                the world&apos;s leading manufacturer of CNC rotary tables. <DetronText>Detron</DetronText> products are engineered
                 in-house under strict quality control, ensuring every component meets the precision
                 and reliability our customers expect.
               </p>
@@ -931,7 +931,7 @@ export default function HomePage() {
               One-Point Solution for Automation & Integration
             </h2>
             <p style={styles.sectionSubtext}>
-              Based in Ambattur Industrial Estate, Chennai, AXIS ENGINEERING SOLUTIONS is the sole distributor for Detron (Taiwan) across India.
+              Based in Ayanambakkam, Chennai, AXIS ENGINEERING SOLUTIONS is the Authorized <DetronText>Detron</DetronText> Dealer (Taiwan) across India.
             </p>
           </div>
 
@@ -1249,7 +1249,7 @@ export default function HomePage() {
                   {card.icon}
                 </div>
                 <h4 style={styles.chooseCardTitle}>{card.title}</h4>
-                <p style={styles.chooseCardText}>{card.desc}</p>
+                <p style={styles.chooseCardText}><DetronText>{card.desc}</DetronText></p>
               </div>
             ))}
           </div>
@@ -1344,8 +1344,7 @@ export default function HomePage() {
 
       {/* 8. TRUSTED MACHINE TOOL BUILDERS (DOWN SECTION) */}
       <div style={styles.sectionWrapperClip}>
-        <section id="home-partners" style={{ ...styles.sectionBoxCard, scrollMarginTop: "110px" }} className="section-box detron-watermark-host">
-          <DetronWatermark opacity={0.085} />
+        <section id="home-partners" style={{ ...styles.sectionBoxCard, scrollMarginTop: "110px" }} className="section-box">
           <div style={styles.sectionHeader}>
             <div style={styles.badgeContainerCentered}>
               <div style={styles.badgeLineHorizontal} />
@@ -1410,9 +1409,9 @@ export default function HomePage() {
               Have a Machine That Needs to Work Harder?
             </h2>
             <p style={styles.closingCtaDesc}>
-              Tell us what you're building, what you're machining, or what's slowing
-              down your line — we'll tell you honestly whether a stock Detron table
-              fits, or whether it's a custom fixture job.
+              Tell us what you&apos;re building, what you&apos;re machining, or what&apos;s slowing
+              down your line — we&apos;ll tell you honestly whether a stock <DetronText>Detron</DetronText> table
+              fits, or whether it&apos;s a custom fixture job.
             </p>
             <div style={styles.closingButtonContainer}>
               <Link to="/contact" className="cta">
@@ -1451,7 +1450,7 @@ const styles = {
     position: "relative",
     width: "100%",
     fontFamily: "var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif)",
-    backgroundColor: "#f8fafc",
+    backgroundColor: "transparent",
     color: "#0f172a",
     margin: 0,
     padding: 0,
@@ -1509,7 +1508,7 @@ const styles = {
     boxShadow: "0 4px 20px rgba(0, 0, 0, 0.5)",
   },
   heroTitle: {
-    fontSize: "41px",
+    fontSize: "46px",
     fontWeight: "900",
     color: "#ffffff",
     margin: "10px 0 20px 0",

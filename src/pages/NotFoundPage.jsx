@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Header from '../Header';
 import Footer from '../Footer/Footer';
+import DetronText from '../components/DetronText';
 
 export default function NotFoundPage() {
   const navigate = useNavigate();
@@ -110,7 +111,7 @@ export default function NotFoundPage() {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px' }}>
             <Link to="/products/detron" style={{ textDecoration: 'none', color: '#f8fafc', fontWeight: '700', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ color: '#E30613' }}>›</span> Detron Rotary Tables
+              <span style={{ color: '#E30613' }}>›</span> <DetronText>Detron Rotary Tables</DetronText>
             </Link>
             <Link to="/products/detron/4-axis" style={{ textDecoration: 'none', color: '#f8fafc', fontWeight: '700', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
               <span style={{ color: '#E30613' }}>›</span> 4-Axis Rotary Series
