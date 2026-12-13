@@ -1049,10 +1049,14 @@ export default function Header({ activePage }) {
           cursor: pointer;
           text-decoration: none;
           font-family: var(--font-sans, 'Inter', sans-serif);
-          font-size: 11.5px;
-          font-weight: 700;
-          letter-spacing: 0.055em;
-          padding: 7px 9px;
+          font-size: 13px;
+          font-weight: 800;
+          letter-spacing: 0.045em;
+          line-height: 1.2;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+          text-rendering: geometricPrecision;
+          padding: 7px 10px;
           border-radius: 5px;
           color: #0f172a;
           background: none;
@@ -1186,9 +1190,13 @@ export default function Header({ activePage }) {
           border-radius: 4px;
           cursor: pointer;
           font-family: var(--font-sans, 'Inter', sans-serif);
-          font-weight: 700;
-          font-size: 11px;
-          letter-spacing: 0.06em;
+          font-weight: 800;
+          font-size: 12.5px;
+          letter-spacing: 0.05em;
+          line-height: 1.2;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+          text-rendering: geometricPrecision;
           transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
           white-space: nowrap;
         }
@@ -1824,8 +1832,11 @@ const styles = {
   topBar: {
     backgroundColor: '#0a0a0a',
     color: '#ffffff',
-    padding: '6px 28px',
-    fontSize: '11px',
+    padding: '5px 28px',
+    fontSize: '12px',
+    fontWeight: '600',
+    WebkitFontSmoothing: 'antialiased',
+    textRendering: 'geometricPrecision',
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -1838,15 +1849,16 @@ const styles = {
   contactItem: { color: '#f8fafc', display: 'inline-flex', alignItems: 'center', minWidth: 0 },
   phoneTickerChunk: {
     fontVariantNumeric: 'tabular-nums',
-    letterSpacing: '0.02em',
+    fontWeight: '700',
+    letterSpacing: '0.03em',
     paddingRight: '96px',
     display: 'inline-block',
     whiteSpace: 'nowrap'
   },
-  topContactLink: { color: '#ffffff', fontWeight: '700', fontSize: '11px', textDecoration: 'underline', letterSpacing: '0.04em' },
-  topAboutLink: { color: '#ffffff', textDecoration: 'none', fontWeight: '700', fontSize: '11px', letterSpacing: '0.06em', cursor: 'pointer' },
-  searchBox: { display: 'flex', alignItems: 'center', backgroundColor: '#171717', padding: '4px 8px', borderRadius: '3px', border: '1px solid #333' },
-  searchInput: { background: 'none', border: 'none', color: '#fff', fontSize: '11px', outline: 'none', width: '125px', fontFamily: 'inherit' },
+  topContactLink: { color: '#ffffff', fontWeight: '800', fontSize: '12px', textDecoration: 'underline', letterSpacing: '0.05em' },
+  topAboutLink: { color: '#ffffff', textDecoration: 'none', fontWeight: '800', fontSize: '12px', letterSpacing: '0.06em', cursor: 'pointer' },
+  searchBox: { display: 'flex', alignItems: 'center', backgroundColor: '#171717', padding: '4px 9px', borderRadius: '3px', border: '1px solid #333' },
+  searchInput: { background: 'none', border: 'none', color: '#fff', fontSize: '12px', fontWeight: '500', outline: 'none', width: '132px', fontFamily: 'inherit' },
   searchBtn: { background: 'none', border: 'none', cursor: 'pointer', padding: '0 2px', display: 'inline-flex', alignItems: 'center' },
 
   mainHeader: {
@@ -1983,8 +1995,8 @@ const styles = {
     gap: '8px'
   },
   itemTitle: {
-    fontSize: '13px',
-    fontWeight: '600',
+    fontSize: '13.5px',
+    fontWeight: '700',
     color: '#0f172a',
     lineHeight: '1.3',
     letterSpacing: '-0.01em',
@@ -1992,7 +2004,7 @@ const styles = {
     display: 'block'
   },
   itemSubtitle: {
-    fontSize: '11.5px',
+    fontSize: '12px',
     fontWeight: '400',
     color: '#475569',
     display: 'block',
