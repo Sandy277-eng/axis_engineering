@@ -5,6 +5,7 @@ import IndiaPresenceMap from '../components/IndiaPresenceMap';
 import DetronWatermark from '../components/DetronWatermark';
 import FacilitySatelliteMap from '../components/FacilitySatelliteMap';
 import DetronText from '../components/DetronText';
+import { sendInquiryEmail } from '../utils/sendInquiryEmail';
 
 export default function ContactPage() {
   const navigate = useNavigate();
@@ -17,6 +18,8 @@ export default function ContactPage() {
   const initialProduct = searchParams.get('product') || '';
 
   const [countryCode, setCountryCode] = useState('+91');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitFeedback, setSubmitFeedback] = useState(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -48,9 +51,52 @@ export default function ContactPage() {
       );
   }, []);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert(`Thank you, ${formData.name}! Your inquiry has been sent successfully.`);
+    if (isSubmitting) return;
+
+    setIsSubmitting(true);
+    setSubmitFeedback(null);
+
+    try {
+      const result = await sendInquiryEmail({
+        name: formData.name,
+        email: formData.email,
+        phone: `${countryCode} ${formData.phone}`.trim(),
+        company: formData.company,
+        productInterest: formData.productInterest,
+        message: formData.message,
+        sourcePage: 'Contact Us Page'
+      });
+
+      if (result?.disabled) {
+        setSubmitFeedback({
+          type: 'error',
+          text: 'Automated email delivery is currently paused. Please email info@axisengineeringsolutions.in or call +91 90032 24117 directly.'
+        });
+        return;
+      }
+
+      setSubmitFeedback({
+        type: 'success',
+        text: `Thank you, ${formData.name}! Your inquiry has been sent successfully. Our engineering team will respond shortly.`
+      });
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        company: '',
+        productInterest: 'Detron Rotary Tables',
+        message: ''
+      });
+    } catch (err) {
+      setSubmitFeedback({
+        type: 'error',
+        text: `Could not send inquiry right now (${err.message || 'network error'}). Please try again or email info@axisengineeringsolutions.in directly.`
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleBack = () => {
@@ -367,9 +413,30 @@ export default function ContactPage() {
                   />
                 </div>
 
-                <button type="submit" style={styles.submitBtn}>
-                  Submit Inquiry &gt;
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  style={{
+                    ...styles.submitBtn,
+                    opacity: isSubmitting ? 0.72 : 1,
+                    cursor: isSubmitting ? 'not-allowed' : 'pointer'
+                  }}
+                >
+                  {isSubmitting ? 'Sending Inquiry...' : 'Submit Inquiry >'}
                 </button>
+
+                {submitFeedback && (
+                  <div
+                    role="status"
+                    style={
+                      submitFeedback.type === 'success'
+                        ? styles.feedbackSuccess
+                        : styles.feedbackError
+                    }
+                  >
+                    {submitFeedback.text}
+                  </div>
+                )}
               </form>
             </div>
 
@@ -823,6 +890,26 @@ const styles = {
     marginTop: '4px',
     boxShadow: '0 4px 14px rgba(227, 6, 19, 0.3)',
     transition: 'background-color 0.2s ease'
+  },
+  feedbackSuccess: {
+    backgroundColor: 'rgba(16, 185, 129, 0.14)',
+    border: '1px solid rgba(52, 211, 153, 0.45)',
+    color: '#a7f3d0',
+    padding: '11px 14px',
+    borderRadius: '6px',
+    fontSize: '12.5px',
+    lineHeight: '1.45',
+    fontWeight: '600'
+  },
+  feedbackError: {
+    backgroundColor: 'rgba(227, 6, 19, 0.16)',
+    border: '1px solid rgba(248, 113, 113, 0.5)',
+    color: '#fecaca',
+    padding: '11px 14px',
+    borderRadius: '6px',
+    fontSize: '12.5px',
+    lineHeight: '1.45',
+    fontWeight: '600'
   },
 
   /* CLEAN BOTTOM FOOTER (MATCHING HEIGHT OF LEFT SIDE) */

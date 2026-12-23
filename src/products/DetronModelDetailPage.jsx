@@ -5,10 +5,13 @@ import { getSpecificationUnit } from '../utils/specUnits';
 import Footer from '../Footer/Footer';
 import Header from '../Header';
 import DetronText from '../components/DetronText';
+import { sendInquiryEmail } from '../utils/sendInquiryEmail';
 
 export default function DetronModelDetailPage() {
   const { productId, modelName } = useParams();
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -19,6 +22,8 @@ export default function DetronModelDetailPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    setSubmitted(false);
+    setSubmitError('');
   }, [productId, modelName]);
 
   // Normalize decoded model name
@@ -124,9 +129,39 @@ export default function DetronModelDetailPage() {
     setForm(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (isSubmitting) return;
+
+    setIsSubmitting(true);
+    setSubmitError('');
+
+    try {
+      const result = await sendInquiryEmail({
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        company: form.company,
+        productInterest: `Detron ${product.name}`,
+        message: form.message,
+        sourcePage: `Detron Model Page — ${product.name}`
+      });
+
+      if (result?.disabled) {
+        setSubmitError(
+          'Automated email enquiry is currently paused. Please email info@axisengineeringsolutions.in or call +91 90032 24117 directly.'
+        );
+        return;
+      }
+
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(
+        `Could not send enquiry (${err.message || 'network error'}). Please try again or email info@axisengineeringsolutions.in.`
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const relatedModels = [];
@@ -420,8 +455,21 @@ export default function DetronModelDetailPage() {
                     value={form.message} 
                     onChange={handleInputChange} 
                   />
-                  <button type="submit" style={styles.submitBtn}>
-                    SUBMIT ENQUIRY
+                  {submitError && (
+                    <div role="alert" style={styles.errorAlert}>
+                      {submitError}
+                    </div>
+                  )}
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    style={{
+                      ...styles.submitBtn,
+                      opacity: isSubmitting ? 0.72 : 1,
+                      cursor: isSubmitting ? 'not-allowed' : 'pointer'
+                    }}
+                  >
+                    {isSubmitting ? 'SENDING ENQUIRY...' : 'SUBMIT ENQUIRY'}
                   </button>
                 </form>
               )}
@@ -740,6 +788,16 @@ const styles = {
     padding: '20px',
     borderRadius: '8px',
     textAlign: 'center'
+  },
+  errorAlert: {
+    backgroundColor: '#fef2f2',
+    border: '1px solid #fecaca',
+    color: '#b91c1c',
+    padding: '10px 12px',
+    borderRadius: '6px',
+    fontSize: '12.5px',
+    fontWeight: '600',
+    lineHeight: '1.4'
   },
   specsSection: {
     width: '100%',

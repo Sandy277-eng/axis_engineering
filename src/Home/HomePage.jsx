@@ -24,9 +24,9 @@ export default function HomePage() {
   useEffect(() => {
     const prevTitle = document.title;
 
-    // Page title – primary keyword first
+    // Page title – company name first for clear browser tab display
     document.title =
-      "CNC Rotary Tables India | AXIS ENGINEERING SOLUTIONS – Detron Distributor";
+      "Axis Engineering Solutions | CNC Rotary Tables India – Detron Distributor";
 
     // Helper to set / create a <meta> tag
     const setMeta = (selector, attr, value) => {
