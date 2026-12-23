@@ -270,8 +270,7 @@ export default function ContactPage() {
                     <h4 style={styles.refHeading}>PHONE NUMBER</h4>
                     <p style={styles.refText}>
                       +91 90032 24117<br />
-                      +91 98849 12280<br/>
-                      +91 98946 96637
+                      +91 98849 12280
                     </p>
                   </div>
 
