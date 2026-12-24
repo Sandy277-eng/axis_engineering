@@ -12,7 +12,7 @@ const PRODUCTS = [
     titleTop: 'Rotary Table',
     titleBottom: '4 Axis',
     desc: 'The 4-axis rotary tables feature dual-lead worm gear, roller cam, and DDM technologies with 125–800 mm faceplates.',
-    img: '/images/products_detron/4th_axis.png',
+    img: '/images/products_detron/4th_axis.jpg',
     features: [
       {
         icon: (
@@ -49,7 +49,7 @@ const PRODUCTS = [
     titleTop: 'Rotary Table',
     titleBottom: '5 Axis',
     desc: 'The 5 Axis Barrel Cam mechanism delivers smooth indexing, high rigidity, and precise positioning for CNC rotary tables.',
-    img: '/images/products_detron/5th_axis.png',
+    img: '/images/products_detron/5th_axis.jpg',
     features: [
       {
         icon: (
@@ -86,7 +86,7 @@ const PRODUCTS = [
     titleTop: 'Roller Gear Cam',
     titleBottom: 'RCF Series',
     desc: 'Backlash roller gear cam drive tilting rotary tables delivering ultra-precise indexing, high rigidity, and maximum CNC machine envelope savings.',
-    img: '/images/products_detron/5th_axis.png',
+    img: '/images/products_detron/5th_axis.jpg',
     features: [
       {
         icon: (
@@ -123,7 +123,7 @@ const PRODUCTS = [
     titleTop: 'Roller Gear Cam',
     titleBottom: 'RCX Series',
     desc: 'Backlash roller gear cam drive 4th axis rotary tables delivering ultra-fast indexing up to 83.3 RPM, high cutting rigidity, and permanent wear-free accuracy.',
-    img: '/images/products_detron/4th_axis.png',
+    img: '/images/products_detron/4th_axis.jpg',
     features: [
       {
         icon: (
@@ -160,7 +160,7 @@ const PRODUCTS = [
     titleTop: 'Automatic Pallet',
     titleBottom: 'Changer (APC)',
     desc: 'Fast, reliable pallet changers minimizing spindle downtime and maximizing production run efficiency for vertical machines.',
-    img: '/images/products_detron/Auto-Pallet-changer.png',
+    img: '/images/products_detron/Auto-Pallet-changer.jpg',
     features: [
       {
         icon: (
@@ -197,7 +197,7 @@ const PRODUCTS = [
     titleTop: 'System Accessories',
     titleBottom: 'Detron Range',
     desc: 'Genuine sub-plates, tailstocks, manual/pneumatic chucks, and rotary joints to optimize setup versatility.',
-    img: '/images/products_detron/Accessories.png',
+    img: '/images/products_detron/Accessories.jpg',
     features: [
       {
         icon: (
@@ -234,7 +234,7 @@ const PRODUCTS = [
     titleTop: 'External Control',
     titleBottom: 'System',
     desc: "Equipped with detron perception and computing, detron's Smart Control and AIoT solutions empower rotary tables to drive factory digital transformation.",
-    img: '/images/products_detron/Intelligent-control.png',
+    img: '/images/products_detron/Intelligent-control.jpg',
     features: [
       {
         icon: (
@@ -270,7 +270,7 @@ const PRODUCTS = [
     id: 'special-application',
     titleBottom: 'Special Applications',
     desc: 'detron offers bespoke Special Application Services for complex machining conditions tailored to your specific workpiece geometry and automation needs.',
-    img: '/images/products_detron/Special-Application.png',
+    img: '/images/products_detron/Special-Application.jpg',
     features: [
       {
         icon: (

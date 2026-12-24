@@ -12,7 +12,7 @@ export const PRODUCT_DATABASE = {
             name: 'GXA-125S',
             badge: 'Pneumatic Clamping (140 N.m)',
             description: 'Compact pneumatic rotary table engineered for high-accuracy indexing on small CNC milling centers and tapping machines. Features patented dual-pneumatic piston braking and high-precision cross roller bearings.',
-            image: '/images/products_detron/4th_axis.png',
+            image: '/images/products_detron/4th_axis.jpg',
             specs: {
               'Worktable Diameter': 'Ø 125 mm / Ø 4.92"',
               'Center Bore Diameter': 'Ø 30H7 / Ø 1.18H7',
@@ -1689,7 +1689,7 @@ export const PRODUCT_DATABASE = {
             name: 'RCF-170S / RCF-170H',
             badge: 'Roller Gear Cam Drive, Backlash Tilting Table',
             description: 'Backlash roller gear cam drive tilting rotary table with dual lead cam shaft mechanism on both axes. -30° to +120° tilt range and 50 RPM rotary speed.',
-            image: '/images/products_detron/5th_axis.png',
+            image: '/images/products_detron/5th_axis.jpg',
             specs: {
               'Table Diameter': 'Ø 170 mm (6.69")',
               'Center Bore Diameter': 'Ø 40H7 (Ø 1.57H7)',
@@ -1711,7 +1711,7 @@ export const PRODUCT_DATABASE = {
             name: 'RCF-210S / RCF-210H',
             badge: 'Roller Gear Cam Drive Tilting Table (P: 400/600 N.m / H: 600/800 N.m)',
             description: 'Backlash roller gear cam drive 210mm tilting rotary table with Ø65H7 center bore, delivering 50 RPM rotary speed and -30° to +120° tilt angle.',
-            image: '/images/products_detron/5th_axis.png',
+            image: '/images/products_detron/5th_axis.jpg',
             specs: {
               'Table Diameter': 'Ø 210 mm (8.27")',
               'Center Bore Diameter': 'Ø 65H7 (Ø 2.56H7)',
@@ -1733,7 +1733,7 @@ export const PRODUCT_DATABASE = {
             name: 'RCF-255H',
             badge: 'Roller Gear Cam Drive, Hydraulic 1000 / 1270 N.m',
             description: 'Heavy duty roller gear cam tilting rotary table with Ø140H7 center bore and optional BT / HSK / CAPTO tool holder interface.',
-            image: '/images/products_detron/5th_axis.png',
+            image: '/images/products_detron/5th_axis.jpg',
             specs: {
               'Table Diameter': 'Ø 255 mm (10.04")',
               'Center Bore Diameter': 'Ø 140H7x15L (Ø 5.51H7x15L)',
@@ -1755,7 +1755,7 @@ export const PRODUCT_DATABASE = {
             name: 'RCF-320H',
             badge: 'Roller Gear Cam Drive, Hydraulic 1270 / 1600 N.m',
             description: 'Large scale roller gear cam drive tilting rotary table with 1270/1600 N.m hydraulic clamping torque and -30° to +120° tilt travel.',
-            image: '/images/products_detron/5th_axis.png',
+            image: '/images/products_detron/5th_axis.jpg',
             specs: {
               'Table Diameter': 'Ø 320 mm (12.59")',
               'Center Bore Diameter': 'Ø 140H7x15L (Ø 5.51H7x15L)',
@@ -2256,7 +2256,7 @@ export const PRODUCT_DATABASE = {
             name: 'RCF-170S / RCF-170H',
             badge: 'Roller Gear Cam Drive, Backlash Tilting Table',
             description: 'Backlash roller gear cam drive tilting rotary table with dual lead cam shaft mechanism on both axes. -30° to +120° tilt range and 50 RPM rotary speed.',
-            image: '/images/products_detron/5th_axis.png',
+            image: '/images/products_detron/5th_axis.jpg',
             specs: {
               'Table Diameter': 'Ø 170 mm (6.69")',
               'Center Bore Diameter': 'Ø 40H7 (Ø 1.57H7)',
@@ -2283,7 +2283,7 @@ export const PRODUCT_DATABASE = {
             name: 'RCF-210S / RCF-210H',
             badge: 'Roller Gear Cam Drive Tilting Table (P: 400/600 N.m / H: 600/800 N.m)',
             description: 'Backlash roller gear cam drive 210mm tilting rotary table with Ø65H7 center bore, delivering 50 RPM rotary speed and -30° to +120° tilt angle.',
-            image: '/images/products_detron/5th_axis.png',
+            image: '/images/products_detron/5th_axis.jpg',
             specs: {
               'Table Diameter': 'Ø 210 mm (8.27")',
               'Center Bore Diameter': 'Ø 65H7 (Ø 2.56H7)',
@@ -2310,7 +2310,7 @@ export const PRODUCT_DATABASE = {
             name: 'RCF-255H',
             badge: 'Roller Gear Cam Drive, Hydraulic 1000 / 1270 N.m',
             description: 'Heavy duty roller gear cam tilting rotary table with Ø140H7 center bore and optional BT / HSK / CAPTO tool holder interface.',
-            image: '/images/products_detron/5th_axis.png',
+            image: '/images/products_detron/5th_axis.jpg',
             specs: {
               'Table Diameter': 'Ø 255 mm (10.04")',
               'Center Bore Diameter': 'Ø 140H7x15L (Ø 5.51H7x15L)',
@@ -2337,7 +2337,7 @@ export const PRODUCT_DATABASE = {
             name: 'RCF-320H',
             badge: 'Roller Gear Cam Drive, Hydraulic 1270 / 1600 N.m',
             description: 'Large scale roller gear cam drive tilting rotary table with 1270/1600 N.m hydraulic clamping torque and -30° to +120° tilt travel.',
-            image: '/images/products_detron/5th_axis.png',
+            image: '/images/products_detron/5th_axis.jpg',
             specs: {
               'Table Diameter': 'Ø 320 mm (12.59")',
               'Center Bore Diameter': 'Ø 140H7x15L (Ø 5.51H7x15L)',
@@ -2372,7 +2372,7 @@ export const PRODUCT_DATABASE = {
             name: 'RCX-170S / RCX-170H',
             badge: 'Roller Gear Cam Drive, Backlash, 83.3 RPM',
             description: 'Backlash roller gear cam drive table with dual lead cam shaft mechanism. Preload adjustment completely eliminates backlash while delivering >80% transmission rate and ultra-low wear.',
-            image: '/images/products_detron/4th_axis.png',
+            image: '/images/products_detron/4th_axis.jpg',
             specs: {
               'Table Diameter': 'Ø 170 mm (6.69")',
               'Center Height (Vertical)': '135 mm (5.31")',
@@ -2400,7 +2400,7 @@ export const PRODUCT_DATABASE = {
             name: 'RCX-210S / RCX-210H',
             badge: 'Roller Gear Cam Drive, Backlash, 83.3 RPM',
             description: 'Medium size roller gear cam drive table with dual lead cam shaft mechanism, backlash, high rigidity consolidated spindle, and pneumatic or hydraulic clamping.',
-            image: '/images/products_detron/4th_axis.png',
+            image: '/images/products_detron/4th_axis.jpg',
             specs: {
               'Table Diameter': 'Ø 210 mm (8.27")',
               'Center Height (Vertical)': '160 mm (6.30")',
@@ -2428,7 +2428,7 @@ export const PRODUCT_DATABASE = {
             name: 'RCX-250ES / RCX-250EH',
             badge: 'Roller Gear Cam Drive, Enlarged Table (Ø255mm)',
             description: 'Enlarged Ø255mm worktable with roller gear cam drive technology. Provides 83.3 RPM high-speed rotation and backlash for multi-face component indexing.',
-            image: '/images/products_detron/4th_axis.png',
+            image: '/images/products_detron/4th_axis.jpg',
             specs: {
               'Table Diameter': 'Ø 255 mm (10.04")',
               'Center Height (Vertical)': '160 mm (6.30")',
@@ -2451,7 +2451,7 @@ export const PRODUCT_DATABASE = {
             name: 'RCX-255H',
             badge: 'Roller Gear Cam Drive, Big Bore (Ø100mm Thru), Hydraulic 1270 N.m',
             description: 'Roller gear cam drive table with Ø100mm through bore and YRT bearing consolidated spindle. 1270 N.m hydraulic braking force and 50 RPM speed.',
-            image: '/images/products_detron/4th_axis.png',
+            image: '/images/products_detron/4th_axis.jpg',
             specs: {
               'Worktable Diameter': 'Ø 255 mm / Ø 10.04"',
               'Center Bore Diameter': 'Ø 140H7 / Ø 5.51H7',
@@ -2485,7 +2485,7 @@ export const PRODUCT_DATABASE = {
             name: 'RCX-320H',
             badge: 'Roller Gear Cam Drive, Big Bore (Ø140mm Thru), Hydraulic 1600 N.m',
             description: 'Large roller gear cam drive table featuring Ø140mm through bore, 1600 N.m hydraulic clamping torque, and 50 RPM max table speed.',
-            image: '/images/products_detron/4th_axis.png',
+            image: '/images/products_detron/4th_axis.jpg',
             specs: {
               'Worktable Diameter': 'Ø 320 mm / Ø 12.59"',
               'Center Bore Diameter': 'Ø 180H7 / Ø 7.08H7',
@@ -2519,7 +2519,7 @@ export const PRODUCT_DATABASE = {
             name: 'RCX-400H',
             badge: 'Roller Gear Cam Drive, Big Bore (Ø180mm Thru), Hydraulic 3000 N.m',
             description: 'Heavy duty roller gear cam table with Ø180mm large through bore, 3000 N.m hydraulic clamping, and 40 RPM rapid indexing speed.',
-            image: '/images/products_detron/4th_axis.png',
+            image: '/images/products_detron/4th_axis.jpg',
             specs: {
               'Worktable Diameter': 'Ø 400 mm / Ø 15.75"',
               'Center Bore Diameter': 'Ø 220H7 / Ø 8.66H7',
@@ -2553,7 +2553,7 @@ export const PRODUCT_DATABASE = {
             name: 'RCX-500H / RCX-500HL',
             badge: 'Roller Gear Cam Drive Giant (Ø220mm Thru), Hydraulic 3600 N.m',
             description: 'Ultra heavy roller gear cam rotary table with Ø220mm through bore, 3600 N.m hydraulic clamping, and available in right (RCX-500H) or left (RCX-500HL) motor configurations.',
-            image: '/images/products_detron/4th_axis.png',
+            image: '/images/products_detron/4th_axis.jpg',
             specs: {
               'Worktable Diameter': 'Ø 500 mm',
               'Center Bore Diameter': 'Ø 260H7',

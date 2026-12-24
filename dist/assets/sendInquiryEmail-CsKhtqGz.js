@@ -1,0 +1,1 @@
+async function e({name:e,email:t,phone:n=``,company:r=``,productInterest:i=`General Inquiry`,message:a=``,sourcePage:o=`Contact Page`}){return{sent:!1,disabled:!0}}export{e as t};

@@ -1,13 +1,13 @@
 const EMAILJS_ENDPOINT = 'https://api.emailjs.com/api/v1.0/email/send';
 
-// Toggle to true (or set REACT_APP_ENABLE_EMAILJS=true) to re-enable live EmailJS delivery
+// Toggle to true (or set VITE_ENABLE_EMAILJS=true) to re-enable live EmailJS delivery
 export const EMAIL_INTEGRATION_ENABLED =
-  process.env.REACT_APP_ENABLE_EMAILJS === 'true';
+  import.meta.env.VITE_ENABLE_EMAILJS === 'true';
 
 const EMAILJS_CONFIG = {
-  serviceId: process.env.REACT_APP_EMAILJS_SERVICE_ID || 'service_k3s12q2',
-  templateId: process.env.REACT_APP_EMAILJS_TEMPLATE_ID || 'template_11umfxk',
-  publicKey: process.env.REACT_APP_EMAILJS_PUBLIC_KEY || 'tqvGV_Sl0QuCBuHuz'
+  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_k3s12q2',
+  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_11umfxk',
+  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'tqvGV_Sl0QuCBuHuz'
 };
 
 /**

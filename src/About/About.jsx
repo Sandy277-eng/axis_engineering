@@ -399,8 +399,10 @@ export default function About() {
           <div className="about-grid-2" style={styles.profileSplit}>
             <div style={styles.profileMediaWrap}>
               <img
-                src="logo_axis\axis_industry image.png"
+                src="/logo_axis/axis_industry image.jpg"
                 alt="Axis Engineering Solutions CNC Workholding & Rotary Integration"
+                loading="lazy"
+                decoding="async"
                 style={styles.profileImage}
               />
               <div style={styles.profileFloatBadge}>

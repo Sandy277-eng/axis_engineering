@@ -694,6 +694,11 @@ export default function HomePage() {
             border-top-color: #E30613;
             box-shadow: 0 16px 36px rgba(15, 23, 42, 0.1);
           }
+          @media (max-width: 768px) {
+            .stats-divider {
+              display: none !important;
+            }
+          }
         `}
       </style>
 
@@ -777,6 +782,8 @@ export default function HomePage() {
               <img
                 src="/images/detron.jpeg"
                 alt="Detron Technology CNC Rotary Table"
+                loading="lazy"
+                decoding="async"
                 style={{
                   ...styles.zoomableImage,
                   transform: `scale(${detronZoom.scale})`,
@@ -820,6 +827,8 @@ export default function HomePage() {
               <img
                 src="/images/products_fixture/fixturecoverpic.jpg"
                 alt="Axis Engineering Custom Workholding Fixture"
+                loading="lazy"
+                decoding="async"
                 style={{
                   ...styles.zoomableImage,
                   transform: `scale(${fixtureZoom.scale})`,
@@ -859,8 +868,10 @@ export default function HomePage() {
           {/* 1. SLIDING BACKGROUND INDUSTRY IMAGE (BOTTOM LAYER) */}
           <div ref={aboutBgImageRef} style={styles.aboutBgWrapper}>
             <img
-              src="/logo_axis/axis_industry image.png"
+              src="/logo_axis/axis_industry image.jpg"
               alt="Industry Background"
+              loading="lazy"
+              decoding="async"
               style={styles.aboutBgImage}
             />
           </div>
@@ -907,8 +918,10 @@ export default function HomePage() {
             {/* 3. RIGHT COLUMN: MACHINERY IMAGE & SUB-TEXT */}
             <div ref={aboutImageRef} style={styles.aboutImageCol}>
               <img
-                src="logo_axis\axis_industry image.png"
+                src="/logo_axis/axis_industry image.jpg"
                 alt="Axis Engineering CNC Machine"
+                loading="lazy"
+                decoding="async"
                 style={styles.aboutImageWithBorder}
               />
               <p style={styles.aboutRightDescription}>
@@ -942,7 +955,7 @@ export default function HomePage() {
                 title: "4th Axis Rotary Tables",
                 desc: "High-precision single and multi-spindle tables for VMCs, horizontal centers, and 5-axis machines.",
                 link: "/products/detron/4-axis",
-                img: "/images/products_detron/4th_axis.png",
+                img: "/images/products_detron/4th_axis.jpg",
                 icon: (
                   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#E30613" strokeWidth="2">
                     <circle cx="12" cy="12" r="9" />
@@ -956,7 +969,7 @@ export default function HomePage() {
                 title: "RCX Series (Roller Gear Cam)",
                 desc: "Backlash roller gear cam 4th axis tables delivering rapid 83.3 RPM indexing and wear-free precision.",
                 link: "/products/detron/rcx-series",
-                img: "/images/products_detron/4th_axis.png",
+                img: "/images/products_detron/4th_axis.jpg",
                 icon: (
                   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#E30613" strokeWidth="2">
                     <circle cx="12" cy="12" r="10"/>
@@ -969,7 +982,7 @@ export default function HomePage() {
                 title: "5th Axis Tilting Rotary Tables",
                 desc: "Simultaneous 5-axis capability with high clamping torque for complex aerospace and medical components.",
                 link: "/products/detron/5-axis",
-                img: "/images/products_detron/5th_axis.png",
+                img: "/images/products_detron/5th_axis.jpg",
                 icon: (
                   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#E30613" strokeWidth="2">
                     <circle cx="12" cy="12" r="9" />
@@ -982,7 +995,7 @@ export default function HomePage() {
                 title: "RCF Series (Roller Cam 5-Axis)",
                 desc: "Backlash roller gear cam tilting tables with rear-motor configuration for compact envelopes.",
                 link: "/products/detron/rcf-series",
-                img: "/images/products_detron/5th_axis.png",
+                img: "/images/products_detron/5th_axis.jpg",
                 icon: (
                   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#E30613" strokeWidth="2">
                     <circle cx="12" cy="12" r="10"/>
@@ -995,7 +1008,7 @@ export default function HomePage() {
                 title: "Auto Pallet Changers (APC)",
                 desc: "180° swing exchange and front-loading pallet changers for high-mix batch automation.",
                 link: "/products/detron/auto-pallet-changer",
-                img: "/images/products_detron/Auto-Pallet-changer.png",
+                img: "/images/products_detron/Auto-Pallet-changer.jpg",
                 icon: (
                   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#E30613" strokeWidth="2">
                     <rect x="2" y="3" width="9" height="9" rx="1" />
@@ -1010,7 +1023,7 @@ export default function HomePage() {
                 title: "Intelligent Control Systems",
                 desc: "Standalone indexer controllers, multi-axis drives, and wireless interface modules.",
                 link: "/products/detron/intelligent-control",
-                img: "/images/products_detron/Intelligent-control.png",
+                img: "/images/products_detron/Intelligent-control.jpg",
                 icon: (
                   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#E30613" strokeWidth="2">
                     <rect x="4" y="4" width="16" height="16" rx="2" />
@@ -1024,7 +1037,7 @@ export default function HomePage() {
                 title: "Precision Accessories",
                 desc: "Manual and pneumatic tailstocks, support tables, faceplates, and high-pressure rotary joints.",
                 link: "/products/detron/accessories",
-                img: "/images/products_detron/Accessories.png",
+                img: "/images/products_detron/Accessories.jpg",
                 icon: (
                   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#E30613" strokeWidth="2">
                     <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
@@ -1058,6 +1071,8 @@ export default function HomePage() {
                   <img
                     src={card.img}
                     alt={card.title}
+                    loading="lazy"
+                    decoding="async"
                     style={styles.supplyCardImg}
                     onError={(e) => { e.target.src = '/images/detron.jpeg'; }}
                   />
@@ -1170,6 +1185,7 @@ export default function HomePage() {
             loop
             muted
             playsInline
+            preload="metadata"
             style={{
               position: "absolute",
               top: 0,
@@ -1365,6 +1381,8 @@ export default function HomePage() {
                   <img
                     src={partner.src}
                     alt={partner.name}
+                    loading="lazy"
+                    decoding="async"
                     className="partner-logo-img"
                   />
                 </div>
@@ -1382,17 +1400,17 @@ export default function HomePage() {
               <span style={styles.statVal} className="stat-val">2014</span>
               <span style={styles.statLabel}>Founded</span>
             </div>
-            <div style={styles.statsDivider} />
+            <div className="stats-divider" style={styles.statsDivider} />
             <div style={styles.statCard}>
               <span style={styles.statVal} className="stat-val">82</span>
               <span style={styles.statLabel}>Rotary Table Models</span>
             </div>
-            <div style={styles.statsDivider} />
+            <div className="stats-divider" style={styles.statsDivider} />
             <div style={styles.statCard}>
               <span style={styles.statVal} className="stat-val">Ø125–800mm</span>
               <span style={styles.statLabel}>Table Range</span>
             </div>
-            <div style={styles.statsDivider} />
+            <div className="stats-divider" style={styles.statsDivider} />
             <div style={styles.statCard}>
               <span style={styles.statVal} className="stat-val">10+ Years</span>
               <span style={styles.statLabel}>In Business</span>
@@ -2382,9 +2400,6 @@ const styles = {
     width: "1px",
     height: "40px",
     backgroundColor: "rgba(255, 255, 255, 0.25)",
-    "@media (max-width: 768px)": {
-      display: "none",
-    },
   },
 
   closingCta: {

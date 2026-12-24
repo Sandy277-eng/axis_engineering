@@ -10,56 +10,56 @@ const PRODUCT_BOXES = [
     id: '4-axis',
     title: '4 Axis Rotary Tables',
     spec: 'Ø125–Ø800mm · Dual-Lead & DDR',
-    img: '/images/products_detron/4th_axis.png'
+    img: '/images/products_detron/4th_axis.jpg'
   },
   {
     num: '02',
     id: '5-axis',
     title: '5 Axis Tilting Tables',
     spec: 'Simultaneous 5-Face · High Torque',
-    img: '/images/products_detron/5th_axis.png'
+    img: '/images/products_detron/5th_axis.jpg'
   },
   {
     num: '03',
     id: 'rcf-series',
     title: 'RCF Series',
     spec: 'Backlash Roller Cam · Rear Motor',
-    img: '/images/products_detron/5th_axis.png'
+    img: '/images/products_detron/5th_axis.jpg'
   },
   {
     num: '04',
     id: 'rcx-series',
     title: 'RCX Series',
     spec: '83.3 RPM Rapid Cam Indexer',
-    img: '/images/products_detron/4th_axis.png'
+    img: '/images/products_detron/4th_axis.jpg'
   },
   {
     num: '05',
     id: 'auto-pallet-changer',
     title: 'Auto Pallet Changer',
     spec: '3.5s Dual-Pallet Exchange (APC)',
-    img: '/images/products_detron/Auto-Pallet-changer.png'
+    img: '/images/products_detron/Auto-Pallet-changer.jpg'
   },
   {
     num: '06',
     id: 'accessories',
     title: 'Accessories',
     spec: 'Tailstocks, Chucks & Boosters',
-    img: '/images/products_detron/Accessories.png'
+    img: '/images/products_detron/Accessories.jpg'
   },
   {
     num: '07',
     id: 'intelligent-control',
     title: 'Smart Controls',
     spec: 'SAC/MAC Drives & I4.0 Monitoring',
-    img: '/images/products_detron/Intelligent-control.png'
+    img: '/images/products_detron/Intelligent-control.jpg'
   },
   {
     num: '08',
     id: 'special-application',
     title: 'Special Applications',
     spec: 'Custom Multi-Axis & DDR Cells',
-    img: '/images/products_detron/Special-Application.png'
+    img: '/images/products_detron/Special-Application.jpg'
   }
 ];
 

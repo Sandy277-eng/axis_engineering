@@ -157,7 +157,7 @@ export default function ContactPage() {
               {/* FEATURED IMAGE CONTAINER (SLIDES FROM LEFT) */}
               <div ref={imageRef} style={styles.imageCard}>
                 <img
-                  src="/logo_axis/axis_industry image.png"
+                  src="/logo_axis/axis_industry image.jpg"
                   alt="Axis Engineering Solutions Industry Showcase"
                   style={styles.featuredImage}
                 />

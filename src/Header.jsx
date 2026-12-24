@@ -426,7 +426,7 @@ export default function Header({ activePage }) {
           name: '4 Axis Rotary Tables',
           link: '/products/detron/4-axis',
           products: [
-            { name: 'GXA-125S', badge: 'Pneumatic 140 N.m', image: '/images/products_detron/4th_axis.png', categoryId: '4-axis' },
+            { name: 'GXA-125S', badge: 'Pneumatic 140 N.m', image: '/images/products_detron/4th_axis.jpg', categoryId: '4-axis' },
             { name: 'GXA-170S / GXA-170H', badge: 'Pneumatic 300 / Hydraulic 450 N.m', image: '/images/products_detron/4th_axis_pics/170mm/GXA-170S.jpg', categoryId: '4-axis' },
             { name: 'GXA-210S / GXA-210H', badge: 'Pneumatic 400 / Hydraulic 600 N.m', image: '/images/products_detron/4th_axis_pics/210mm/GXA-210S.jpg', categoryId: '4-axis' },
             { name: 'GXA-255S / GXA-255H', badge: 'Pneumatic 700 / Hydraulic 1000 N.m', image: '/images/products_detron/4th_axis_pics/255mm/GXA-255S.jpg', categoryId: '4-axis' },
@@ -449,33 +449,33 @@ export default function Header({ activePage }) {
           name: 'RCF Series (Roller Gear Cam)',
           link: '/products/detron/rcf-series',
           products: [
-            { name: 'RCF-170S / RCF-170H', badge: 'Backlash Roller Cam', image: '/images/products_detron/5th_axis.png', categoryId: 'rcf-series' },
-            { name: 'RCF-210S / RCF-210H', badge: 'Roller Cam Tilt Table', image: '/images/products_detron/5th_axis.png', categoryId: 'rcf-series' },
-            { name: 'RCF-255H', badge: 'Hydraulic 1000/1270 N.m', image: '/images/products_detron/5th_axis.png', categoryId: 'rcf-series' },
-            { name: 'RCF-320H', badge: 'Hydraulic 1270/1600 N.m', image: '/images/products_detron/5th_axis.png', categoryId: 'rcf-series' }
+            { name: 'RCF-170S / RCF-170H', badge: 'Backlash Roller Cam', image: '/images/products_detron/5th_axis.jpg', categoryId: 'rcf-series' },
+            { name: 'RCF-210S / RCF-210H', badge: 'Roller Cam Tilt Table', image: '/images/products_detron/5th_axis.jpg', categoryId: 'rcf-series' },
+            { name: 'RCF-255H', badge: 'Hydraulic 1000/1270 N.m', image: '/images/products_detron/5th_axis.jpg', categoryId: 'rcf-series' },
+            { name: 'RCF-320H', badge: 'Hydraulic 1270/1600 N.m', image: '/images/products_detron/5th_axis.jpg', categoryId: 'rcf-series' }
           ]
         },
         {
           name: 'RCX Series (Roller Cam 4th Axis)',
           link: '/products/detron/rcx-series',
           products: [
-            { name: 'RCX-170S / RCX-170H', badge: 'Backlash Roller Cam 83.3 RPM', image: '/images/products_detron/4th_axis.png', categoryId: 'rcx-series' },
-            { name: 'RCX-210S / RCX-210H', badge: 'Roller Cam 400/600 N.m', image: '/images/products_detron/4th_axis.png', categoryId: 'rcx-series' },
-            { name: 'RCX-250ES / RCX-250EH', badge: 'Enlarged Ø255mm 83.3 RPM', image: '/images/products_detron/4th_axis.png', categoryId: 'rcx-series' },
-            { name: 'RCX-255H', badge: 'Hydraulic 1270 N.m (Ø100 Thru)', image: '/images/products_detron/4th_axis.png', categoryId: 'rcx-series' },
-            { name: 'RCX-320H', badge: 'Hydraulic 1600 N.m (Ø140 Thru)', image: '/images/products_detron/4th_axis.png', categoryId: 'rcx-series' },
-            { name: 'RCX-400H', badge: 'Hydraulic 3000 N.m (Ø180 Thru)', image: '/images/products_detron/4th_axis.png', categoryId: 'rcx-series' },
-            { name: 'RCX-500H / RCX-500HL', badge: 'Hydraulic 3600 N.m (Ø220 Thru)', image: '/images/products_detron/4th_axis.png', categoryId: 'rcx-series' }
+            { name: 'RCX-170S / RCX-170H', badge: 'Backlash Roller Cam 83.3 RPM', image: '/images/products_detron/4th_axis.jpg', categoryId: 'rcx-series' },
+            { name: 'RCX-210S / RCX-210H', badge: 'Roller Cam 400/600 N.m', image: '/images/products_detron/4th_axis.jpg', categoryId: 'rcx-series' },
+            { name: 'RCX-250ES / RCX-250EH', badge: 'Enlarged Ø255mm 83.3 RPM', image: '/images/products_detron/4th_axis.jpg', categoryId: 'rcx-series' },
+            { name: 'RCX-255H', badge: 'Hydraulic 1270 N.m (Ø100 Thru)', image: '/images/products_detron/4th_axis.jpg', categoryId: 'rcx-series' },
+            { name: 'RCX-320H', badge: 'Hydraulic 1600 N.m (Ø140 Thru)', image: '/images/products_detron/4th_axis.jpg', categoryId: 'rcx-series' },
+            { name: 'RCX-400H', badge: 'Hydraulic 3000 N.m (Ø180 Thru)', image: '/images/products_detron/4th_axis.jpg', categoryId: 'rcx-series' },
+            { name: 'RCX-500H / RCX-500HL', badge: 'Hydraulic 3600 N.m (Ø220 Thru)', image: '/images/products_detron/4th_axis.jpg', categoryId: 'rcx-series' }
           ]
         },
         {
           name: 'Auto Pallet Changers (APC)',
           link: '/products/detron/auto-pallet-changer',
           products: [
-            { name: 'AP-400', badge: 'Dual Pallet 400mm Table', image: '/images/products_detron/Auto-Pallet-changer.png', categoryId: 'auto-pallet-changer' },
-            { name: 'AP-500', badge: 'Dual Pallet 500mm Table', image: '/images/products_detron/Auto-Pallet-changer.png', categoryId: 'auto-pallet-changer' },
-            { name: 'APC-630', badge: 'Heavy Hydraulic APC 630mm', image: '/images/products_detron/Auto-Pallet-changer.png', categoryId: 'auto-pallet-changer' },
-            { name: 'APC-800', badge: 'Heavy Hydraulic APC 800mm', image: '/images/products_detron/Auto-Pallet-changer.png', categoryId: 'auto-pallet-changer' }
+            { name: 'AP-400', badge: 'Dual Pallet 400mm Table', image: '/images/products_detron/Auto-Pallet-changer.jpg', categoryId: 'auto-pallet-changer' },
+            { name: 'AP-500', badge: 'Dual Pallet 500mm Table', image: '/images/products_detron/Auto-Pallet-changer.jpg', categoryId: 'auto-pallet-changer' },
+            { name: 'APC-630', badge: 'Heavy Hydraulic APC 630mm', image: '/images/products_detron/Auto-Pallet-changer.jpg', categoryId: 'auto-pallet-changer' },
+            { name: 'APC-800', badge: 'Heavy Hydraulic APC 800mm', image: '/images/products_detron/Auto-Pallet-changer.jpg', categoryId: 'auto-pallet-changer' }
           ]
         },
         {
@@ -501,9 +501,9 @@ export default function Header({ activePage }) {
           name: 'Special Applications & DDR',
           link: '/products/detron/special-application',
           products: [
-            { name: 'Turnkey DDR Direct Drive Systems', badge: 'Backlash DDR', image: '/images/products_detron/Special-Application.png', categoryId: 'special-application' },
-            { name: 'Multi-Spindle Custom 4-Axis', badge: 'Production Solutions', image: '/images/products_detron/Special-Application.png', categoryId: 'special-application' },
-            { name: 'Custom Tilting Trunnion Tables', badge: 'Heavy 5-Axis Solutions', image: '/images/products_detron/Special-Application.png', categoryId: 'special-application' }
+            { name: 'Turnkey DDR Direct Drive Systems', badge: 'Backlash DDR', image: '/images/products_detron/Special-Application.jpg', categoryId: 'special-application' },
+            { name: 'Multi-Spindle Custom 4-Axis', badge: 'Production Solutions', image: '/images/products_detron/Special-Application.jpg', categoryId: 'special-application' },
+            { name: 'Custom Tilting Trunnion Tables', badge: 'Heavy 5-Axis Solutions', image: '/images/products_detron/Special-Application.jpg', categoryId: 'special-application' }
           ]
         }
       ]
@@ -518,7 +518,7 @@ export default function Header({ activePage }) {
           name: 'GXA-S Series (Pneumatic)',
           link: '/products/detron/4-axis',
           products: [
-            { name: 'GXA-125S', badge: 'Pneumatic 140 N.m', image: '/images/products_detron/4th_axis.png', categoryId: '4-axis' },
+            { name: 'GXA-125S', badge: 'Pneumatic 140 N.m', image: '/images/products_detron/4th_axis.jpg', categoryId: '4-axis' },
             { name: 'GXA-170S', badge: 'Pneumatic 300 N.m', image: '/images/products_detron/4th_axis_pics/170mm/GXA-170S.jpg', categoryId: '4-axis' },
             { name: 'GXA-210S', badge: 'Pneumatic 400 N.m', image: '/images/products_detron/4th_axis_pics/210mm/GXA-210S.jpg', categoryId: '4-axis' },
             { name: 'GXA-255S', badge: 'Pneumatic 700 N.m', image: '/images/products_detron/4th_axis_pics/255mm/GXA-255S.jpg', categoryId: '4-axis' },
@@ -601,13 +601,13 @@ export default function Header({ activePage }) {
           name: 'RCX Series (Roller Gear Cam 4th Axis)',
           link: '/products/detron/rcx-series',
           products: [
-            { name: 'RCX-170S / RCX-170H', badge: 'Backlash Roller Cam 83.3 RPM', image: '/images/products_detron/4th_axis.png', categoryId: 'rcx-series' },
-            { name: 'RCX-210S / RCX-210H', badge: 'Roller Cam 400/600 N.m', image: '/images/products_detron/4th_axis.png', categoryId: 'rcx-series' },
-            { name: 'RCX-250ES / RCX-250EH', badge: 'Enlarged Ø255mm 83.3 RPM', image: '/images/products_detron/4th_axis.png', categoryId: 'rcx-series' },
-            { name: 'RCX-255H', badge: 'Hydraulic 1270 N.m (Ø100 Thru)', image: '/images/products_detron/4th_axis.png', categoryId: 'rcx-series' },
-            { name: 'RCX-320H', badge: 'Hydraulic 1600 N.m (Ø140 Thru)', image: '/images/products_detron/4th_axis.png', categoryId: 'rcx-series' },
-            { name: 'RCX-400H', badge: 'Hydraulic 3000 N.m (Ø180 Thru)', image: '/images/products_detron/4th_axis.png', categoryId: 'rcx-series' },
-            { name: 'RCX-500H / RCX-500HL', badge: 'Hydraulic 3600 N.m (Ø220 Thru)', image: '/images/products_detron/4th_axis.png', categoryId: 'rcx-series' }
+            { name: 'RCX-170S / RCX-170H', badge: 'Backlash Roller Cam 83.3 RPM', image: '/images/products_detron/4th_axis.jpg', categoryId: 'rcx-series' },
+            { name: 'RCX-210S / RCX-210H', badge: 'Roller Cam 400/600 N.m', image: '/images/products_detron/4th_axis.jpg', categoryId: 'rcx-series' },
+            { name: 'RCX-250ES / RCX-250EH', badge: 'Enlarged Ø255mm 83.3 RPM', image: '/images/products_detron/4th_axis.jpg', categoryId: 'rcx-series' },
+            { name: 'RCX-255H', badge: 'Hydraulic 1270 N.m (Ø100 Thru)', image: '/images/products_detron/4th_axis.jpg', categoryId: 'rcx-series' },
+            { name: 'RCX-320H', badge: 'Hydraulic 1600 N.m (Ø140 Thru)', image: '/images/products_detron/4th_axis.jpg', categoryId: 'rcx-series' },
+            { name: 'RCX-400H', badge: 'Hydraulic 3000 N.m (Ø180 Thru)', image: '/images/products_detron/4th_axis.jpg', categoryId: 'rcx-series' },
+            { name: 'RCX-500H / RCX-500HL', badge: 'Hydraulic 3600 N.m (Ø220 Thru)', image: '/images/products_detron/4th_axis.jpg', categoryId: 'rcx-series' }
           ]
         }
       ]
@@ -675,10 +675,10 @@ export default function Header({ activePage }) {
           name: 'RCF Series (Roller Gear Cam)',
           link: '/products/detron/rcf-series',
           products: [
-            { name: 'RCF-170S / RCF-170H', badge: 'Backlash Roller Cam', image: '/images/products_detron/5th_axis.png', categoryId: 'rcf-series' },
-            { name: 'RCF-210S / RCF-210H', badge: 'Roller Cam Tilt Table', image: '/images/products_detron/5th_axis.png', categoryId: 'rcf-series' },
-            { name: 'RCF-255H', badge: 'Hydraulic 1000/1270 N.m', image: '/images/products_detron/5th_axis.png', categoryId: 'rcf-series' },
-            { name: 'RCF-320H', badge: 'Hydraulic 1270/1600 N.m', image: '/images/products_detron/5th_axis.png', categoryId: 'rcf-series' }
+            { name: 'RCF-170S / RCF-170H', badge: 'Backlash Roller Cam', image: '/images/products_detron/5th_axis.jpg', categoryId: 'rcf-series' },
+            { name: 'RCF-210S / RCF-210H', badge: 'Roller Cam Tilt Table', image: '/images/products_detron/5th_axis.jpg', categoryId: 'rcf-series' },
+            { name: 'RCF-255H', badge: 'Hydraulic 1000/1270 N.m', image: '/images/products_detron/5th_axis.jpg', categoryId: 'rcf-series' },
+            { name: 'RCF-320H', badge: 'Hydraulic 1270/1600 N.m', image: '/images/products_detron/5th_axis.jpg', categoryId: 'rcf-series' }
           ]
         }
       ]
@@ -693,24 +693,24 @@ export default function Header({ activePage }) {
           name: 'Dual Pallet APC Series',
           link: '/products/detron/auto-pallet-changer',
           products: [
-            { name: 'AP-400', badge: 'Dual Pallet 400mm Table', image: '/images/products_detron/Auto-Pallet-changer.png', categoryId: 'auto-pallet-changer' },
-            { name: 'AP-500', badge: 'Dual Pallet 500mm Table', image: '/images/products_detron/Auto-Pallet-changer.png', categoryId: 'auto-pallet-changer' }
+            { name: 'AP-400', badge: 'Dual Pallet 400mm Table', image: '/images/products_detron/Auto-Pallet-changer.jpg', categoryId: 'auto-pallet-changer' },
+            { name: 'AP-500', badge: 'Dual Pallet 500mm Table', image: '/images/products_detron/Auto-Pallet-changer.jpg', categoryId: 'auto-pallet-changer' }
           ]
         },
         {
           name: 'Hydraulic Turnkey APC',
           link: '/products/detron/auto-pallet-changer',
           products: [
-            { name: 'APC-630', badge: 'Heavy Hydraulic APC 630mm', image: '/images/products_detron/Auto-Pallet-changer.png', categoryId: 'auto-pallet-changer' },
-            { name: 'APC-800', badge: 'Heavy Hydraulic APC 800mm', image: '/images/products_detron/Auto-Pallet-changer.png', categoryId: 'auto-pallet-changer' }
+            { name: 'APC-630', badge: 'Heavy Hydraulic APC 630mm', image: '/images/products_detron/Auto-Pallet-changer.jpg', categoryId: 'auto-pallet-changer' },
+            { name: 'APC-800', badge: 'Heavy Hydraulic APC 800mm', image: '/images/products_detron/Auto-Pallet-changer.jpg', categoryId: 'auto-pallet-changer' }
           ]
         },
         {
           name: 'Fast-Cycle Pallet Changers',
           link: '/products/detron/auto-pallet-changer',
           products: [
-            { name: 'Fast-Cycle 2-Pallet System', badge: 'Ultra Fast Indexing Cycle', image: '/images/products_detron/Auto-Pallet-changer.png', categoryId: 'auto-pallet-changer' },
-            { name: 'Turnkey VMC Automation Cell', badge: 'Complete Robot / APC Setup', image: '/images/products_detron/Auto-Pallet-changer.png', categoryId: 'auto-pallet-changer' }
+            { name: 'Fast-Cycle 2-Pallet System', badge: 'Ultra Fast Indexing Cycle', image: '/images/products_detron/Auto-Pallet-changer.jpg', categoryId: 'auto-pallet-changer' },
+            { name: 'Turnkey VMC Automation Cell', badge: 'Complete Robot / APC Setup', image: '/images/products_detron/Auto-Pallet-changer.jpg', categoryId: 'auto-pallet-changer' }
           ]
         }
       ]
@@ -798,16 +798,16 @@ export default function Header({ activePage }) {
           name: 'Turnkey DDR Integration',
           link: '/products/detron/special-application',
           products: [
-            { name: 'Direct-Drive Large Turnkey Table', badge: 'Backlash DDR Solution', image: '/images/products_detron/Special-Application.png', categoryId: 'special-application' },
-            { name: 'High-Speed DDR Indexer', badge: '500+ RPM Spindle Indexing', image: '/images/products_detron/Special-Application.png', categoryId: 'special-application' }
+            { name: 'Direct-Drive Large Turnkey Table', badge: 'Backlash DDR Solution', image: '/images/products_detron/Special-Application.jpg', categoryId: 'special-application' },
+            { name: 'High-Speed DDR Indexer', badge: '500+ RPM Spindle Indexing', image: '/images/products_detron/Special-Application.jpg', categoryId: 'special-application' }
           ]
         },
         {
           name: 'Multi-Axis CNC Solutions',
           link: '/products/detron/special-application',
           products: [
-            { name: 'Multi-Spindle 4-Axis Fixture System', badge: 'Production Machining Solution', image: '/images/products_detron/Special-Application.png', categoryId: 'special-application' },
-            { name: 'Custom Tilting Trunnion Table', badge: 'Heavy 5-Axis Fixture System', image: '/images/products_detron/Special-Application.png', categoryId: 'special-application' }
+            { name: 'Multi-Spindle 4-Axis Fixture System', badge: 'Production Machining Solution', image: '/images/products_detron/Special-Application.jpg', categoryId: 'special-application' },
+            { name: 'Custom Tilting Trunnion Table', badge: 'Heavy 5-Axis Fixture System', image: '/images/products_detron/Special-Application.jpg', categoryId: 'special-application' }
           ]
         },
         {
@@ -815,7 +815,7 @@ export default function Header({ activePage }) {
           link: '/products/detron/special-application',
           products: [
             { name: 'GFA-H BT-40/50 Fixture Interface', badge: 'BT Interface Clamping', image: '/images/products_detron/special_application/GFA-H-with-BT-4050-fixture-interface.jpg', categoryId: 'special-application' },
-            { name: 'Automated Hydraulic Clamping Fixture', badge: 'Turnkey Auto Clamping', image: '/images/products_detron/Special-Application.png', categoryId: 'special-application' }
+            { name: 'Automated Hydraulic Clamping Fixture', badge: 'Turnkey Auto Clamping', image: '/images/products_detron/Special-Application.jpg', categoryId: 'special-application' }
           ]
         }
       ]
