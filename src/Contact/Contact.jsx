@@ -163,7 +163,7 @@ export default function ContactPage() {
                 />
                 <div style={styles.imageOverlayGradient} />
                 <div style={styles.imageTag}>
-                  <span><DetronText>AUTHORIZED DETRON DEALER</DetronText></span>
+                  <span><DetronText color="#000000">AUTHORIZED DETRON DEALER</DetronText></span>
                 </div>
               </div>
 

@@ -560,7 +560,7 @@ export default function About() {
                     <span style={styles.hqDetailLabel}>DIRECT TELEPHONE &amp; LANDLINE</span>
                   </div>
                   <p style={styles.hqDetailText}>
-                    <strong>Mobile:</strong> +91 90032 24117 &middot; +91 98849 12280 &middot; +91 98946 96637
+                    <strong>Mobile:</strong> +91 90032 24117 &middot; +91 98849 12280
                     <br />
                     <strong>Landline:</strong> 044 - 4746 8749
                   </p>

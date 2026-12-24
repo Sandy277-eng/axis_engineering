@@ -159,6 +159,12 @@ function HeaderSvgIcon({ name, size = 16, color = 'currentColor', strokeWidth = 
         <circle cx="12" cy="10" r="3" />
       </>
     ),
+    clock: (
+      <>
+        <circle cx="12" cy="12" r="10" />
+        <polyline points="12 6 12 12 16 14" />
+      </>
+    ),
     download: (
       <>
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -1032,6 +1038,18 @@ export default function Header({ activePage }) {
         .axis-phone-ticker-viewport:hover .axis-phone-ticker-track {
           animation-play-state: paused;
         }
+        .axis-topbar-static-meta {
+          display: inline-flex;
+          align-items: center;
+          gap: 16px;
+          flex-shrink: 0;
+          white-space: nowrap;
+        }
+        @media (max-width: 960px) {
+          .axis-topbar-static-meta {
+            display: none;
+          }
+        }
         .axis-panel-reveal {
           animation: axisNavReveal 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
@@ -1211,21 +1229,39 @@ export default function Header({ activePage }) {
       {/* ─── TOP BAR ─── */}
       <div style={styles.topBar}>
         <div style={styles.topBarLeft}>
-          <span style={{ ...styles.contactItem, width: '100%' }}>
+          <div className="axis-topbar-static-meta">
+            <span style={styles.topBarMetaItem}>
+              <HeaderSvgIcon name="clock" size={13} color="#ffffff" strokeWidth={2} style={{ flexShrink: 0 }} />
+              <span>Mon &ndash; Sat: 9:00 AM &ndash; 6:30 PM</span>
+            </span>
+            <span style={styles.topBarMetaItem}>
+              <HeaderSvgIcon name="mapPin" size={13} color="#ffffff" strokeWidth={2} style={{ flexShrink: 0 }} />
+              <span>Chennai, India</span>
+            </span>
+            <span style={styles.topBarDivider} aria-hidden="true" />
+          </div>
+
+          <span style={{ ...styles.contactItem, flex: 1, minWidth: 0 }}>
             <HeaderSvgIcon name="phone" size={12} color="#E30613" strokeWidth={2.2} style={{ marginRight: '8px', flexShrink: 0 }} />
-            <span className="axis-phone-ticker-viewport" aria-label="+91 90032 24117, +91 98849 12280, +91 98946 96637">
+            <span className="axis-phone-ticker-viewport" aria-label="+91 90032 24117, +91 98849 12280">
               <span className="axis-phone-ticker-track">
                 {[
-                  '+91 90032 24117', '+91 98946 96637', '+91 98849 12280',
-                  '+91 90032 24117', '+91 98946 96637', '+91 98849 12280'
+                  '+91 90032 24117',
+                  '+91 98849 12280',
+                  'Axis Engineering Solutions — CNC Rotary Tables India',
+                  '+91 90032 24117',
+                  '+91 98849 12280'
                 ].map((num, idx) => (
                   <strong key={`p1-${idx}`} style={styles.phoneTickerChunk}>
                     {num}
                   </strong>
                 ))}
                 {[
-                  '+91 90032 24117', '+91 98946 96637', '+91 98849 12280',
-                  '+91 90032 24117', '+91 98946 96637', '+91 98849 12280'
+                  '+91 90032 24117',
+                  '+91 98849 12280',
+                  'Axis Engineering Solutions — CNC Rotary Tables India',
+                  '+91 90032 24117',
+                  '+91 98849 12280'
                 ].map((num, idx) => (
                   <strong key={`p2-${idx}`} style={styles.phoneTickerChunk} aria-hidden="true">
                     {num}
@@ -1844,7 +1880,22 @@ const styles = {
     borderBottom: '1px solid #1c1c1c',
     fontFamily: "var(--font-sans, 'Inter', sans-serif)"
   },
-  topBarLeft: { display: 'flex', flex: 1, minWidth: 0, alignItems: 'center' },
+  topBarLeft: { display: 'flex', flex: 1, minWidth: 0, alignItems: 'center', gap: '16px' },
+  topBarMetaItem: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '6px',
+    color: '#ffffff',
+    fontWeight: '600',
+    fontSize: '12px',
+    letterSpacing: '0.01em'
+  },
+  topBarDivider: {
+    width: '1px',
+    height: '13px',
+    backgroundColor: '#2e2e2e',
+    display: 'inline-block'
+  },
   topBarRight: { display: 'flex', gap: '16px', alignItems: 'center', flexShrink: 0 },
   contactItem: { color: '#f8fafc', display: 'inline-flex', alignItems: 'center', minWidth: 0 },
   phoneTickerChunk: {
