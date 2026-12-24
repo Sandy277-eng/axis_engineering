@@ -1,0 +1,23 @@
+{
+  "event": "IMTEX 2027",
+  "fullTitle": "International Machine Tool & Manufacturing Technology Exhibition 2027",
+  "dates": "21–27 January 2027",
+  "startDate": "2027-01-21",
+  "endDate": "2027-01-27",
+  "venue": "BIEC, Bengaluru, India",
+  "hall": "Hall No. 04",
+  "booth": "Booth No. C134",
+  "exhibitors": "Axis Engineering Solutions × Detron",
+  "posterImage": "/images/exhibitions/2027-01-21_to_2027-01-27_IMTEX_2027.jpg",
+  "showcase": [
+    "4-Axis CNC Rotary Tables",
+    "5-Axis CNC Rotary Tables",
+    "Multi-Spindle Solutions",
+    "Customized Machining Technologies"
+  ],
+  "contact": {
+    "email": "info@axisengineeringsolutions.in",
+    "phones": ["+91 98849 12280", "+91 90032 24117"],
+    "website": "https://axisengineeringsolutions.in/"
+  }
+}

@@ -6,6 +6,7 @@ import './App.css';
 import HomePage from './Home/HomePage';
 import IntroSplash from './IntroSplash';
 import AxisChatbot from './Chatbot/AxisChatbot';
+import ExhibitionPopup from './components/ExhibitionPopup';
 
 // Import error handling, transition, and fallback components
 import ErrorBoundary from './components/ErrorBoundary';
@@ -32,6 +33,7 @@ const IntelligentControl = lazy(() => import('./products/IntelligentControl'));
 const DetronModelDetailPage = lazy(() => import('./products/DetronModelDetailPage'));
 const ServiceGallery = lazy(() => import('./services/ServiceGallery'));
 const GalleryComingSoon = lazy(() => import('./services/GalleryComingSoon'));
+const ExhibitionsPage = lazy(() => import('./services/ExhibitionsPage'));
 
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 const TimeoutPage = lazy(() => import('./pages/TimeoutPage'));
@@ -98,6 +100,7 @@ function App() {
     <ErrorBoundary>
       <BrowserRouter>
         {showSplash && <IntroSplash key={splashKey} onComplete={handleSplashComplete} />}
+        <ExhibitionPopup active={!showSplash} />
         <ScrollToTop />
         <OfflineNotifier />
         <AxisChatbot />
@@ -122,8 +125,9 @@ function App() {
               <Route path="/services/service-gallery-2026" element={<ServiceGallery />} />
               <Route path="/gallery/technical-seminar" element={<GalleryComingSoon type="seminar" />} />
               <Route path="/services/technical-seminar" element={<GalleryComingSoon type="seminar" />} />
-              <Route path="/gallery/exhibitions" element={<GalleryComingSoon type="exhibitions" />} />
-              <Route path="/services/exhibitions" element={<GalleryComingSoon type="exhibitions" />} />
+              <Route path="/gallery/exhibitions" element={<ExhibitionsPage />} />
+              <Route path="/services/exhibitions" element={<ExhibitionsPage />} />
+              <Route path="/exhibitions" element={<ExhibitionsPage />} />
               
               {/* Discover Detron company profile & range overview */}
               <Route path="/products/detron" element={<DetronProducts />} />

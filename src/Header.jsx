@@ -1724,9 +1724,9 @@ export default function Header({ activePage }) {
                     <div style={styles.itemTextWrap}>
                       <div style={styles.itemTitleRow}>
                         <span className="axis-drop-title" style={styles.itemTitle}>Exhibitions</span>
-                        <span style={styles.badgeSoon}>COMING SOON</span>
+                        <span style={styles.badgeActive}>IMTEX 2027</span>
                       </div>
-                      <span style={styles.itemSubtitle}>IMTEX, Engimach &amp; Machine Tool Expos</span>
+                      <span style={styles.itemSubtitle}>21&ndash;27 Jan 2027 &bull; BIEC, Bengaluru</span>
                     </div>
                     <span className="axis-drop-arrow" style={styles.itemArrow}>
                       <HeaderSvgIcon name="chevronRight" size={14} strokeWidth={2.2} />
